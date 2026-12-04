@@ -1,7 +1,7 @@
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial, Raycaster } from "three";
 import type { Camera, Vector2 } from "three";
 import type { Floor } from "../spatial/floors";
-import { shelvesOn } from "../spatial/floors";
+import { sampleFloorSize, shelvesOn } from "../spatial/floors";
 
 export function makeFloor(floor: Floor) {
   const root = new Group();
@@ -24,10 +24,11 @@ export function makeFloor(floor: Floor) {
     root.add(mesh);
     return mesh;
   }
-  box(0, -0.2, 0, 20, 0.4, 12, paper);
-  box(0, 0.45, -6, 20, 0.9, 0.18, wall);
-  box(-10, 0.45, 0, 0.18, 0.9, 12, wall);
-  box(10, 0.45, 0, 0.18, 0.9, 12, wall);
+  const { width, depth } = sampleFloorSize;
+  box(0, -0.2, 0, width, 0.4, depth, paper);
+  box(0, 0.45, -depth / 2, width, 0.9, 0.18, wall);
+  box(-width / 2, 0.45, 0, 0.18, 0.9, depth, wall);
+  box(width / 2, 0.45, 0, 0.18, 0.9, depth, wall);
   for (const shelf of shelvesOn(floor)) {
     const material = new MeshStandardMaterial({ color: 0x477369 });
     const mesh = box(shelf.x, 0.8, shelf.z, 5.5, 1.6, 1.4, material);
