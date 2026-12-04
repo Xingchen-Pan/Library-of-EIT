@@ -13,6 +13,8 @@ import { useGuide } from "../stores/guide";
 import { FloorPlan } from "./FloorPlan";
 import { makeFloor } from "./scene";
 
+const shelfClickTolerancePx = 5;
+
 export default function ModelView({ floor }: { floor: Floor }) {
   const mount = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -67,7 +69,7 @@ export default function ModelView({ floor }: { floor: Floor }) {
     function move(e: PointerEvent) {
       if (
         start?.pointerId === e.pointerId &&
-        Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 5
+        Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > shelfClickTolerancePx
       )
         start = null;
     }
@@ -80,7 +82,7 @@ export default function ModelView({ floor }: { floor: Floor }) {
       if (
         !origin ||
         e.pointerId !== origin.pointerId ||
-        Math.hypot(e.clientX - origin.clientX, e.clientY - origin.clientY) > 5
+        Math.hypot(e.clientX - origin.clientX, e.clientY - origin.clientY) > shelfClickTolerancePx
       )
         return;
       const rect = canvas.getBoundingClientRect();

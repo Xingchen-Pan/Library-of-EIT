@@ -98,7 +98,6 @@ h2 {
 .plan-room {
   position: relative;
   width: 85%;
-  aspect-ratio: 5 / 3;
   border: 4px double #687b6f;
   background: #faf9f0;
   box-shadow: 6px 6px 0 #c6cfc2;
