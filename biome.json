@@ -7,7 +7,12 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!!dist", "!!node_modules"]
+    "includes": [
+      "**",
+      "!!dist",
+      "!!node_modules",
+      "!!assets/models/eit-library/cad-v1/floor-data.json"
+    ]
   },
   "formatter": {
     "enabled": true,

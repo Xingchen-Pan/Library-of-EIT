@@ -1,0 +1,5 @@
+filename,floor,cell,x_mm,y_mm,shelf_id,room,facing,notes
+IMG_0001.jpg,3F,D5,,,,数字工作坊,N,示例：站在 D5 格朝北拍数字工作坊
+IMG_0002.jpg,3F,,,,3F-B07,,NE,示例：正对 3F-B07 书架朝东北
+IMG_0003.jpg,5F,C3,,,,经典阅览室,S,示例：经典阅览室内朝南
+IMG_0004.jpg,2F,,,,,,E,示例：仅给楼层与朝向，位置待 EXIF 或补充

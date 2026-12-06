@@ -1,6 +1,6 @@
 # Library-of-EIT
 
-东方理工大学图书馆 Web 三维导览前端。目标是让读者从馆藏副本定位到具体书架，并按楼层查看室内路线。当前 React + TypeScript 7 版本提供两层示意书架、馆藏检索和二维 / 三维联动。页面使用本地样例，实际馆藏位置与路线待服务端联调。
+东方理工大学图书馆 Web 三维导览前端。目标是让读者从馆藏副本定位到具体书架，并按楼层查看室内路线。当前 React + TypeScript 7 版本提供两层示意书架、馆藏检索和二维 / 三维联动。页面使用本地样例，实际馆藏位置与路线待服务端联调。2F、3F、5F 的 CAD 楼层模型、二维平面图和版本化清单已作为静态资产交付，接入 Viewer 由后续任务完成。
 
 | 文档 | 用途 |
 | --- | --- |
@@ -21,6 +21,13 @@ bun run dev
 
 常用命令和依赖说明见[开发指南](ai-docs/development.md)。
 
-## Dart 平面图源码
+## 楼层模型与图纸
 
-[`assets/dart/`](assets/dart/) 保存从 Flutter `library_app` 移植的图书馆 2F、3F、5F 平面图 Dart 源码，包含地图绘制、标签、锚点和缩放交互，并保留原有的 part 文件结构。
+| 路径 | 内容 |
+| --- | --- |
+| [`cad/`](cad/) | 2F、3F、5F 室内平面布置图原始 DWG（AutoCAD 2007，毫米）。 |
+| [`assets/models/eit-library/cad-v1/`](assets/models/eit-library/cad-v1/) | Blender 源文件、未优化 GLB 和由图纸派生的楼层几何数据。 |
+| [`public/models/eit-library/cad-v1/`](public/models/eit-library/cad-v1/) | 发布用优化 GLB、二维平面图 SVG 和版本化楼层清单。 |
+| [`tools/cad/`](tools/cad/) | 从 DWG 生成楼层几何的一次性提取工具与命令。 |
+
+资产版本为 `eit-cad-v1`，坐标约定、构建/优化命令、语义节点和标定说明见[资产说明](assets/models/eit-library/cad-v1/README.md)。5F 风格优化后的预览：整体、中庭、阅览区（`cad/plans/model-5f-*.png`），由 `tools/cad/render_model.py` 渲染。

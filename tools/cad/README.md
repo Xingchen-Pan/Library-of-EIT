@@ -1,0 +1,125 @@
+# CAD 图纸提取工具
+
+本目录保存从 `cad/` 下的 DWG 图纸生成 `assets/models/eit-library/cad-v1/floor-data.json` 的一次性工具。它们不属于应用运行时依赖，也不在 CI 中执行。
+
+## 环境
+
+- Node.js 20 及以上。
+- `@mlightcad/libredwg-web@0.9.8`（基于 LibreDWG 的 WASM 解析器，GPL-3.0，仅作为本地预处理工具使用，不随应用分发）。
+- 数据源为 AutoCAD 2007 格式（AC1021）的三层室内平面布置图，单位为毫米（`INSUNITS = 4`）。
+
+```sh
+npm install --no-save @mlightcad/libredwg-web@0.9.8
+```
+
+## 步骤
+
+从仓库根目录执行：
+
+```sh
+node tools/cad/extract_dwg.mjs "cad/I-10-02-二层平面布置、索引图(1).dwg" cad/probe-2F.json
+node tools/cad/extract_dwg.mjs "cad/I-10-03-三层平面布置、索引图(1).dwg" cad/probe-3F.json
+node tools/cad/extract_dwg.mjs "cad/I-10-05-五层平面布置、索引图(1).dwg" cad/probe-5F.json
+node tools/cad/extract_doors.mjs "cad/I-10-02-二层平面布置、索引图(1).dwg" cad/doors-2F.json
+node tools/cad/extract_doors.mjs "cad/I-10-03-三层平面布置、索引图(1).dwg" cad/doors-3F.json
+node tools/cad/extract_doors.mjs "cad/I-10-05-五层平面布置、索引图(1).dwg" cad/doors-5F.json
+node tools/cad/build_floor_data.mjs
+```
+
+`extract_dwg.mjs` 展开图块引用（含嵌套块与镜像变换），把模型空间中的线、多段线、圆弧、文字和填充边界转换到世界坐标；`extract_doors.mjs` 提取门扇图块（`$DorLib2D$`、`门套门单扇/对开/子母` 等）的世界位置、朝向和宽度；`build_floor_data.mjs` 按墙层、书架矩形和房间文字归类，按门洞断开墙段，并提取中庭圆、桌椅矩形和楼梯中心，生成楼层几何、书架 ID、入口/竖向交通点、门扇、细节要素和三个标定点。
+
+`cad/probe-*.json` 与 `cad/doors-*.json` 是中间产物，已在 `.gitignore` 中忽略；权威派生结果是提交入库的 `floor-data.json`。
+
+生成后的 Blender 构建、glTF 优化和清单校验见[资产目录说明](../../assets/models/eit-library/cad-v1/README.md)。
+
+## 平面图渲染（PNG）
+
+`render_plan.py` 直接把图纸渲染成高分辨率平面图，供查看与打印。它读取 `cad/probe-*.json`（原始世界坐标几何与文字）和 `floor-data.json`（楼板轮廓、书架排、中庭），按图层着色绘制墙体、隔墙、门窗、楼梯电梯、家具、洁具和房间名，并叠加书架（按 `type` 着色、支持任意角度与弧形/环形书架，页眉附“书架类型×数量”图例）与中庭洞口，附图名、指北针和比例尺。渲染用的是图纸原始几何（门口按建筑师所绘断开），不依赖三维模型的墙段裁剪。
+
+需要 Pillow（`python -m pip install pillow`）和系统中文字体（Windows 微软雅黑）。从仓库根目录执行：
+
+```sh
+python tools/cad/render_plan.py                 # 三层，输出 cad/plans/floor-<id>-plan.png
+python tools/cad/render_plan.py --floor 3F --width 4200
+python tools/cad/render_plan.py --grid          # 叠加 A–H / 1–8 参照网格，输出 floor-<id>-grid.png
+```
+
+输出为约 4200 px 宽的 PNG。`cad/plans/` 是渲染产物，可按需重新生成。网格列 A–H 自西向东、行 1–8 自北向南，覆盖 `source.plan_bbox_mm`，每格约 9 m；`grid_spec`/`cell_center` 与照片定位工具共用同一套网格定义。
+
+## 三维模型预览渲染
+
+`render_model.py` 用 Blender Cycles 渲染已构建 `.blend` 的快速预览，便于与照片对照检查风格：
+
+```sh
+blender -b --python tools/cad/render_model.py -- \
+  --blend assets/models/eit-library/cad-v1/floor-5f.blend \
+  --out cad/plans/model-5f-atrium.png --view atrium --samples 16
+```
+
+预设视角：`overview`（整体俯视）、`atrium`（中庭）、`tabletop`（阅览区俯视）、`north`、`top`（正交顶视）；也可用 `--eye=x,y,z --target=x,y,z` 指定任意相机。产物在 `cad/plans/`，用于和现场照片比较材质、比例与风格。
+
+## 5F 精简与补全、书架重提（refine_5f.mjs）
+
+在 `build_floor_data.mjs` 之后运行，仅对 `floor-data.json` 的 5F 做后处理（可重复：先重跑 build_floor_data 再跑本工具）：
+
+```sh
+node tools/cad/build_floor_data.mjs
+node tools/cad/refine_5f.mjs
+```
+
+- 删 `facade` 外包柱墩与贴外轮廓的结构柱/短墙墩；
+- 占用网格洪泛填充识别闭合房间，写入房间轮廓 `details.roofs`（2.8 m 体块），并隐藏内部隔墙/家具/门；两侧玻璃研讨室按墙体包络手动补入；
+- 补 ≤300 mm 的悬空墙端断口（不封门洞）；
+- 删墙已删而残留的门扇、靠外轮廓的孤立小墙碎片；置 `show_doors=false` 不渲染开启门扇；
+- 置 `show_dome=false`、`show_plants=false`；
+- **重建书架清单**：按旋转无关的最小外接矩形识别全部 1000×450 书架底矩形（含 45°/135° 斜向排），沿排向以 1000 mm 间距串成 3 跨书架排；按手写分布图判型（斜向 5 排组=1号、斜向 3/4 排组=2号、东西两侧=3号、南侧=1号）；识别贴墙“带叉矩形”为单面书架；再按手写图与照片新增 8 个微弧形古典书架（`arc.kind=arc`）、2 个环形书柜（`arc.kind=ring`）、北侧经典阅览室的 2 组斜墙古典书柜与 11 段长墙古典书柜。每条书架带 `type`/`type_name`/`tiers`/`double_sided`/`arc`。手写图对齐与坐标换算见 `annotated_plan.py`，配准见 `align_annotation.py`。
+
+## 手写分布图的配准与读取（一次性）
+
+用户把书架类型标注在 `cad/plans/floor-5f-plan.png` 的打印件上（蓝色笔迹）。两个辅助脚本只在需要重新读取手写图时使用：
+
+```sh
+python tools/cad/align_annotation.py <标注截图>     # FFT 互相关求 scale/offset
+python tools/cad/annotated_plan.py clusters         # 蓝墨聚类并按平面 mm 输出最近书架
+python tools/cad/annotated_plan.py regions 2.2      # 按平面坐标裁剪标注图（带红色书架框）
+```
+
+`align_annotation.py` 输出的 `SCALE`/`DX`/`DY` 常量写在 `annotated_plan.py` 顶部；换一张标注图时按输出更新。`annotated_plan.py` 的坐标换算为 `plan_px = (plan_mm - view_origin) * render_scale * SCALE + offset`，与 `render_plan.py` 的 4200 px 渲染一致。
+
+## 室内照片定位
+
+`map_photos.py` 把 `photos/<楼层>/` 下的照片对应到平面位置。定位依据是 `photos/manifest.csv` 里的位置线索（网格编号 / 书架号 / 房间名 / 显式坐标）加照片 EXIF（GPS、罗盘朝向、时间）；若会话模型可读图，我也会直接查看画面内容辅助判断。该工具不读像素，只做可复现的坐标解析、最近要素匹配与标注图输出。
+
+```sh
+python tools/cad/map_photos.py                  # 读 photos/ + photos/manifest.csv
+```
+
+产出 `cad/plans/floor-<id>-photos.png`（站位标记 + 视锥，绿=已定位、红=未定位）、`photos/resolved.csv` 与 `resolved.json`（每张照片的坐标、最近书架/房间/电梯楼梯及距离、EXIF 摘要）。定位优先级：显式坐标 > 书架号 > 网格 > 房间名 > EXIF GPS。HEIC 需先转 JPG/PNG。照片目录与填写说明见 [photos/README.md](../../photos/README.md)。
+
+## 按拍摄路线推断照片位置
+
+只知道拍摄路线、没有逐张标注时，用 `route_map.py`：它不读画面像素，只按「内圈逆时针 → 外圈逆时针」的声明路线、时间顺序和 GPS 聚类，把照片沿平面路径均分，并给出最近竖向交通/书架与置信度。
+
+```sh
+python tools/cad/route_map.py --floor 5F --inner-count 22
+python tools/cad/route_map.py --floor 5F --inner-count 22 \
+    --anchors "1=60700,45300;7=42666,21000;23=67550,49500"
+```
+
+产出 `cad/plans/floor-<id>-route.png`（内圈绿线、外圈棕线、照片编号点）、`photos/route-<id>-provisional.csv` 与 `route-<id>-review.md`（按内/外圈分组的核对表）。结果明确标注为推断；给出少量锚点照片编号后，`--anchors` 会把锚点钉住、其余按段插值。
+
+Windows 自带 OCR 可用 `ocr_photos.ps1`（Windows PowerShell 5.1，`Windows.Media.Ocr`）尝试识别照片中的房间名/架号：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/cad/ocr_photos.ps1 -Folder "photos/5F"
+```
+
+注意：远景/夜景照片的 OCR 命中率很低（书架孔洞、灯带会被误识别）；但对**近距、正对、受光均匀的标识**有效（用「东电梯厅 / 5F-C07 / A—B」合成标牌验证，可正确识别）。因此重拍时把房间名牌、书架端头牌、电梯编号拍清楚，OCR 就能自动提取这些定位锚点。
+
+## 已知约定与限制
+
+- 墙体按图层语义给定厚度与高度（结构墙 0.24 m、幕墙 0.16 m、隔墙 0.10–0.12 m、玻璃隔断 0.05 m），与图纸双线轮廓近似，不重建精确墙厚；门洞按门扇图块宽度在墙段中断开。
+- 书架由平面图中 1000 × 450 mm 的书架底部矩形识别，按 1 m 间距聚合成书架排；阅览桌（1800×600）与座椅（450×400）按 layer 0 矩形落位。
+- 楼板取结构墙与幕墙点的凸包；3F/5F 按 `A-看线` 圆开出中庭洞口并设玻璃栏杆，2F 不开洞。
+- 楼梯中心取图纸成对 r=1400 扶手弧的中点，Blender 端建模为螺旋踏步近似；电梯为井道内轿厢示意。
+- 原始图纸中另有多份未与主平面坐标对齐的家具/书架详图副本，本流程只使用与建筑主平面同坐标的矩形，避免把出图副本误当成实馆位置。

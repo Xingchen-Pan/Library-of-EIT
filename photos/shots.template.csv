@@ -1,0 +1,4 @@
+file,floor,zone,landmark,facing,time_range,type,notes
+IMG_0001.jpg,5F,东电梯厅,DT3 电梯号,N,,photo,起点
+IMG_0002.jpg,5F,东电梯厅,楼层牌 5F,N,,photo,
+VID_001.mp4,5F,东电梯厅→北回廊,DT3→LT4,逆时针,0:00-0:20,video,内圈第一段
