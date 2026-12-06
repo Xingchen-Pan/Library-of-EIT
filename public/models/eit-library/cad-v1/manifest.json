@@ -1,0 +1,2751 @@
+{
+  "building_id": "eit-library",
+  "model_version": "eit-cad-v1",
+  "units": "m",
+  "up_axis": "Y",
+  "plan_units": "mm",
+  "generated_from": "assets/models/eit-library/cad-v1/floor-data.json",
+  "created": "2026-12-04",
+  "source": {
+    "kind": "cad-dwg",
+    "units": "mm",
+    "note": "由 cad/ 目录中的 DWG 平面布置图提取；比例 1:1，INSUNITS=4(mm)。"
+  },
+  "floors": [
+    {
+      "floor_id": "2F",
+      "name": "二层",
+      "elevation_m": 5.4,
+      "glb_url": "./floor-2f.glb",
+      "plan": {
+        "image_url": "./floor-2f.plan.svg",
+        "view_box": [6300, 12900, 73800, 73200],
+        "units": "mm",
+        "north": "up"
+      },
+      "transform": {
+        "plan_origin": [43200, 49500],
+        "meters_per_unit": 0.001,
+        "rotation_deg": 0,
+        "axes": {
+          "plan_x": "+X",
+          "plan_y": "+Z",
+          "up": "+Y"
+        }
+      },
+      "shelves": [],
+      "entrances": [
+        {
+          "entrance_id": "2F-ENTRANCE-01",
+          "kind": "main-entrance",
+          "node": "EIT-Library/2F/Entrances/2F-ENTRANCE-01",
+          "plan": [43200, 16475],
+          "model": [0, 5.4, -33.025],
+          "width_m": 10.7
+        }
+      ],
+      "connectors": [
+        {
+          "connector_id": "2F-ELEV-01",
+          "kind": "freight-elevator",
+          "label": "客梯兼货梯",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-01",
+          "plan": [56186, 40458],
+          "model": [12.986, 5.4, -9.042]
+        },
+        {
+          "connector_id": "2F-ELEV-02",
+          "kind": "fire-elevator",
+          "label": "消防电梯",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-02",
+          "plan": [56680, 40508],
+          "model": [13.48, 5.4, -8.992]
+        },
+        {
+          "connector_id": "2F-ELEV-03",
+          "kind": "fire-elevator",
+          "label": "无障碍消防电梯",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-03",
+          "plan": [33929, 63215],
+          "model": [-9.271, 5.4, 13.715]
+        },
+        {
+          "connector_id": "2F-ELEV-DT1",
+          "kind": "elevator",
+          "label": "DT1",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT1",
+          "plan": [23735, 45359],
+          "model": [-19.465, 5.4, -4.141]
+        },
+        {
+          "connector_id": "2F-ELEV-DT2",
+          "kind": "elevator",
+          "label": "DT2",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT2",
+          "plan": [26825, 45388],
+          "model": [-16.375, 5.4, -4.112]
+        },
+        {
+          "connector_id": "2F-ELEV-DT3",
+          "kind": "elevator",
+          "label": "DT3",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT3",
+          "plan": [59327, 45330],
+          "model": [16.127, 5.4, -4.17]
+        },
+        {
+          "connector_id": "2F-ELEV-DT4",
+          "kind": "elevator",
+          "label": "DT4",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT4",
+          "plan": [62115, 45344],
+          "model": [18.915, 5.4, -4.156]
+        },
+        {
+          "connector_id": "2F-ELEV-DT5",
+          "kind": "elevator",
+          "label": "DT5",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT5",
+          "plan": [34130, 63114],
+          "model": [-9.07, 5.4, 13.614]
+        },
+        {
+          "connector_id": "2F-ELEV-DT6",
+          "kind": "elevator",
+          "label": "DT6",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT6",
+          "plan": [56847, 41031],
+          "model": [13.647, 5.4, -8.469]
+        },
+        {
+          "connector_id": "2F-ELEV-DT7",
+          "kind": "elevator",
+          "label": "DT7",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT7",
+          "plan": [26825, 52659],
+          "model": [-16.375, 5.4, 3.159]
+        },
+        {
+          "connector_id": "2F-ELEV-DT8",
+          "kind": "elevator",
+          "label": "DT8",
+          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT8",
+          "plan": [59153, 52824],
+          "model": [15.953, 5.4, 3.324]
+        },
+        {
+          "connector_id": "2F-STAIR-LT1",
+          "kind": "stair",
+          "label": "LT1",
+          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT1",
+          "plan": [29434, 58628],
+          "model": [-13.766, 5.4, 9.128]
+        },
+        {
+          "connector_id": "2F-STAIR-LT2",
+          "kind": "stair",
+          "label": "LT2",
+          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT2",
+          "plan": [58737, 55848],
+          "model": [15.537, 5.4, 6.348]
+        },
+        {
+          "connector_id": "2F-STAIR-LT3",
+          "kind": "stair",
+          "label": "LT3",
+          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT3",
+          "plan": [33713, 35960],
+          "model": [-9.487, 5.4, -13.54]
+        },
+        {
+          "connector_id": "2F-STAIR-LT4",
+          "kind": "stair",
+          "label": "LT4",
+          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT4",
+          "plan": [52390, 36161],
+          "model": [9.19, 5.4, -13.339]
+        }
+      ],
+      "areas": [
+        {
+          "name": "展览空间",
+          "plan": [42789, 22447],
+          "area_m2": 880
+        },
+        {
+          "name": "杂物间",
+          "plan": [28581, 40451]
+        },
+        {
+          "name": "研习大厅",
+          "plan": [42799, 45614],
+          "area_m2": 400
+        },
+        {
+          "name": "休息区",
+          "plan": [14865, 47186]
+        },
+        {
+          "name": "储藏间",
+          "plan": [24052, 55753]
+        },
+        {
+          "name": "储藏",
+          "plan": [24052, 55753]
+        },
+        {
+          "name": "茶水间",
+          "plan": [54624, 60850],
+          "area_m2": 3.5
+        },
+        {
+          "name": "女卫",
+          "plan": [59512, 60850],
+          "area_m2": 20
+        },
+        {
+          "name": "水管井",
+          "plan": [60988, 62831]
+        },
+        {
+          "name": "无障碍",
+          "plan": [58630, 63710],
+          "area_m2": 5.2
+        },
+        {
+          "name": "男卫",
+          "plan": [52879, 64994],
+          "area_m2": 23
+        },
+        {
+          "name": "工具间",
+          "plan": [31774, 65826]
+        }
+      ],
+      "calibration": {
+        "tolerance_m": 0.05,
+        "method": "从优化后 GLB 的可拾取节点与楼板网格回算三维位置，与二维底图变换比较；实馆现场复核待外部条件。",
+        "control_area_m2": 595.5161,
+        "points": [
+          {
+            "id": "CP-1",
+            "feature": "entrance:2F-ENTRANCE-01",
+            "plan": [43200, 16475],
+            "expected_model": [0, 5.4, -33.025],
+            "measured_model": [0, 5.4, -33.025],
+            "error_m": 0
+          },
+          {
+            "id": "CP-2",
+            "feature": "connector:2F-ELEV-02",
+            "plan": [56680, 40508],
+            "expected_model": [13.48, 5.4, -8.992],
+            "measured_model": [13.48, 5.4, -8.992],
+            "error_m": 0
+          },
+          {
+            "id": "CP-3",
+            "feature": "slab:corner-0",
+            "plan": [8800, 43500],
+            "expected_model": [-34.4, 5.4, -6],
+            "measured_model": [-34.4, 5.4, -6],
+            "error_m": 0
+          }
+        ]
+      },
+      "source": {
+        "dwg": "I-10-02-二层平面布置、索引图(1).dwg",
+        "plan_bbox_mm": [7550, 14087, 78850, 84900],
+        "raw_entities": 42100
+      },
+      "floor_node": "EIT-Library/2F"
+    },
+    {
+      "floor_id": "3F",
+      "name": "三层",
+      "elevation_m": 9.6,
+      "glb_url": "./floor-3f.glb",
+      "plan": {
+        "image_url": "./floor-3f.plan.svg",
+        "view_box": [6300, 12900, 73800, 73200],
+        "units": "mm",
+        "north": "up"
+      },
+      "transform": {
+        "plan_origin": [43200, 49500],
+        "meters_per_unit": 0.001,
+        "rotation_deg": 0,
+        "axes": {
+          "plan_x": "+X",
+          "plan_y": "+Z",
+          "up": "+Y"
+        }
+      },
+      "shelves": [
+        {
+          "shelf_id": "3F-B01",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B01",
+          "plan": [33066, 25150],
+          "model": [-10.134, 9.6, -24.35],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B02",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B02",
+          "plan": [53334, 25150],
+          "model": [10.134, 9.6, -24.35],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B03",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B03",
+          "plan": [34716, 25151],
+          "model": [-8.484, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B04",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B04",
+          "plan": [51684, 25151],
+          "model": [8.484, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B05",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B05",
+          "plan": [31416, 25151],
+          "model": [-11.784, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B06",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B06",
+          "plan": [54984, 25151],
+          "model": [11.784, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B07",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B07",
+          "plan": [36366, 25151],
+          "model": [-6.834, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B08",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B08",
+          "plan": [50034, 25151],
+          "model": [6.834, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B09",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B09",
+          "plan": [29766, 25151],
+          "model": [-13.434, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B10",
+          "section": "北侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B10",
+          "plan": [56634, 25151],
+          "model": [13.434, 9.6, -24.349],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B11",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B11",
+          "plan": [47400, 78580],
+          "model": [4.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B12",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B12",
+          "plan": [39000, 78580],
+          "model": [-4.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B13",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B13",
+          "plan": [48900, 78580],
+          "model": [5.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B14",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B14",
+          "plan": [37500, 78580],
+          "model": [-5.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B15",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B15",
+          "plan": [50400, 78580],
+          "model": [7.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B16",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B16",
+          "plan": [36000, 78580],
+          "model": [-7.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B17",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B17",
+          "plan": [51900, 78580],
+          "model": [8.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B18",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B18",
+          "plan": [34500, 78580],
+          "model": [-8.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B19",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B19",
+          "plan": [53400, 78580],
+          "model": [10.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B20",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B20",
+          "plan": [33000, 78580],
+          "model": [-10.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B21",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B21",
+          "plan": [54900, 78580],
+          "model": [11.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B22",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B22",
+          "plan": [31500, 78580],
+          "model": [-11.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B23",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B23",
+          "plan": [56400, 78580],
+          "model": [13.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B24",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B24",
+          "plan": [30000, 78580],
+          "model": [-13.2, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B25",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B25",
+          "plan": [28500, 78580],
+          "model": [-14.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "3F-B26",
+          "section": "南侧书架区 · 双面书架",
+          "node": "EIT-Library/3F/Shelves/3F-B26",
+          "plan": [57900, 78580],
+          "model": [14.7, 9.6, 29.08],
+          "length_m": 6,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 90
+        }
+      ],
+      "entrances": [
+        {
+          "entrance_id": "3F-ENTRY-01",
+          "kind": "floor-entry",
+          "node": "EIT-Library/3F/Entrances/3F-ENTRY-01",
+          "plan": [25013, 49437],
+          "model": [-18.187, 9.6, -0.063],
+          "width_m": 3
+        }
+      ],
+      "connectors": [
+        {
+          "connector_id": "3F-ELEV-01",
+          "kind": "fire-elevator",
+          "label": "消防电梯",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-01",
+          "plan": [56294, 39859],
+          "model": [13.094, 9.6, -9.641]
+        },
+        {
+          "connector_id": "3F-ELEV-02",
+          "kind": "freight-elevator",
+          "label": "客梯兼货梯",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-02",
+          "plan": [56186, 40458],
+          "model": [12.986, 9.6, -9.042]
+        },
+        {
+          "connector_id": "3F-ELEV-03",
+          "kind": "fire-elevator",
+          "label": "消防电梯",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-03",
+          "plan": [34390, 62483],
+          "model": [-8.81, 9.6, 12.983]
+        },
+        {
+          "connector_id": "3F-ELEV-04",
+          "kind": "fire-elevator",
+          "label": "无障碍消防电梯",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-04",
+          "plan": [33246, 63000],
+          "model": [-9.954, 9.6, 13.5]
+        },
+        {
+          "connector_id": "3F-ELEV-DT1",
+          "kind": "elevator",
+          "label": "DT1",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT1",
+          "plan": [23735, 45359],
+          "model": [-19.465, 9.6, -4.141]
+        },
+        {
+          "connector_id": "3F-ELEV-DT2",
+          "kind": "elevator",
+          "label": "DT2",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT2",
+          "plan": [26825, 45388],
+          "model": [-16.375, 9.6, -4.112]
+        },
+        {
+          "connector_id": "3F-ELEV-DT3",
+          "kind": "elevator",
+          "label": "DT3",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT3",
+          "plan": [59327, 45330],
+          "model": [16.127, 9.6, -4.17]
+        },
+        {
+          "connector_id": "3F-ELEV-DT4",
+          "kind": "elevator",
+          "label": "DT4",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT4",
+          "plan": [62115, 45344],
+          "model": [18.915, 9.6, -4.156]
+        },
+        {
+          "connector_id": "3F-ELEV-DT5",
+          "kind": "elevator",
+          "label": "DT5",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT5",
+          "plan": [34130, 63114],
+          "model": [-9.07, 9.6, 13.614]
+        },
+        {
+          "connector_id": "3F-ELEV-DT6",
+          "kind": "elevator",
+          "label": "DT6",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT6",
+          "plan": [56847, 41031],
+          "model": [13.647, 9.6, -8.469]
+        },
+        {
+          "connector_id": "3F-ELEV-DT7",
+          "kind": "elevator",
+          "label": "DT7",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT7",
+          "plan": [26825, 52659],
+          "model": [-16.375, 9.6, 3.159]
+        },
+        {
+          "connector_id": "3F-ELEV-DT8",
+          "kind": "elevator",
+          "label": "DT8",
+          "node": "EIT-Library/3F/Connectors/3F-ELEV-DT8",
+          "plan": [59153, 52824],
+          "model": [15.953, 9.6, 3.324]
+        },
+        {
+          "connector_id": "3F-STAIR-LT1",
+          "kind": "stair",
+          "label": "LT1",
+          "node": "EIT-Library/3F/Connectors/3F-STAIR-LT1",
+          "plan": [29913, 58653],
+          "model": [-13.287, 9.6, 9.153]
+        },
+        {
+          "connector_id": "3F-STAIR-LT2",
+          "kind": "stair",
+          "label": "LT2",
+          "node": "EIT-Library/3F/Connectors/3F-STAIR-LT2",
+          "plan": [58737, 55848],
+          "model": [15.537, 9.6, 6.348]
+        },
+        {
+          "connector_id": "3F-STAIR-LT3",
+          "kind": "stair",
+          "label": "LT3",
+          "node": "EIT-Library/3F/Connectors/3F-STAIR-LT3",
+          "plan": [36359, 33463],
+          "model": [-6.841, 9.6, -16.037]
+        },
+        {
+          "connector_id": "3F-STAIR-LT4",
+          "kind": "stair",
+          "label": "LT4",
+          "node": "EIT-Library/3F/Connectors/3F-STAIR-LT4",
+          "plan": [52210, 35921],
+          "model": [9.01, 9.6, -13.579]
+        }
+      ],
+      "areas": [
+        {
+          "name": "阅览区",
+          "plan": [42591, 23728],
+          "area_m2": 1695
+        },
+        {
+          "name": "讨论室",
+          "plan": [46613, 31455],
+          "area_m2": 12
+        },
+        {
+          "name": "杂物间",
+          "plan": [29080, 40401],
+          "area_m2": 6.6
+        },
+        {
+          "name": "茶水间",
+          "plan": [29285, 40570],
+          "area_m2": 6.6
+        },
+        {
+          "name": "电梯厅",
+          "plan": [25013, 49437],
+          "area_m2": 30
+        },
+        {
+          "name": "中庭上空",
+          "plan": [42541, 50604]
+        },
+        {
+          "name": "储藏",
+          "plan": [23697, 52891],
+          "area_m2": 7.8
+        },
+        {
+          "name": "清洁间",
+          "plan": [55236, 60644],
+          "area_m2": 3.5
+        },
+        {
+          "name": "女卫",
+          "plan": [59354, 60720],
+          "area_m2": 20
+        },
+        {
+          "name": "无障碍",
+          "plan": [33285, 62483]
+        },
+        {
+          "name": "男卫",
+          "plan": [52861, 64962],
+          "area_m2": 23
+        },
+        {
+          "name": "特藏专用机房",
+          "plan": [31864, 66864]
+        },
+        {
+          "name": "数字工作坊",
+          "plan": [14238, 67533],
+          "area_m2": 98
+        },
+        {
+          "name": "教室",
+          "plan": [23147, 72132],
+          "area_m2": 125
+        },
+        {
+          "name": "教参室",
+          "plan": [64957, 74287],
+          "area_m2": 125
+        },
+        {
+          "name": "特藏展示区",
+          "plan": [42212, 75187],
+          "area_m2": 385
+        }
+      ],
+      "calibration": {
+        "tolerance_m": 0.05,
+        "method": "从优化后 GLB 的可拾取节点与楼板网格回算三维位置，与二维底图变换比较；实馆现场复核待外部条件。",
+        "control_area_m2": 391.5812,
+        "points": [
+          {
+            "id": "CP-1",
+            "feature": "shelf:3F-B01",
+            "plan": [33066, 25150],
+            "expected_model": [-10.134, 9.6, -24.35],
+            "measured_model": [-10.134, 9.6, -24.35],
+            "error_m": 0
+          },
+          {
+            "id": "CP-2",
+            "feature": "connector:3F-ELEV-01",
+            "plan": [56294, 39859],
+            "expected_model": [13.094, 9.6, -9.641],
+            "measured_model": [13.094, 9.6, -9.641],
+            "error_m": 0
+          },
+          {
+            "id": "CP-3",
+            "feature": "slab:corner-0",
+            "plan": [8800, 43500],
+            "expected_model": [-34.4, 9.6, -6],
+            "measured_model": [-34.4, 9.6, -6],
+            "error_m": 0
+          }
+        ]
+      },
+      "source": {
+        "dwg": "I-10-03-三层平面布置、索引图(1).dwg",
+        "plan_bbox_mm": [7550, 14087, 78850, 84900],
+        "raw_entities": 44427
+      },
+      "floor_node": "EIT-Library/3F"
+    },
+    {
+      "floor_id": "5F",
+      "name": "五层",
+      "elevation_m": 18,
+      "glb_url": "./floor-5f.glb",
+      "plan": {
+        "image_url": "./floor-5f.plan.svg",
+        "view_box": [6600, 12900, 73200, 73200],
+        "units": "mm",
+        "north": "up"
+      },
+      "transform": {
+        "plan_origin": [43200, 49500],
+        "meters_per_unit": 0.001,
+        "rotation_deg": 0,
+        "axes": {
+          "plan_x": "+X",
+          "plan_y": "+Z",
+          "up": "+Y"
+        }
+      },
+      "shelves": [
+        {
+          "shelf_id": "5F-C01",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C01",
+          "plan": [36540, 16475],
+          "model": [-6.66, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C02",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C02",
+          "plan": [34580, 16475],
+          "model": [-8.62, 18, -33.025],
+          "length_m": 1.78,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C03",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C03",
+          "plan": [32620, 16475],
+          "model": [-10.58, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C04",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C04",
+          "plan": [38460, 16475],
+          "model": [-4.74, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C05",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C05",
+          "plan": [40420, 16475],
+          "model": [-2.78, 18, -33.025],
+          "length_m": 1.78,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C06",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C06",
+          "plan": [47940, 16475],
+          "model": [4.74, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C07",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C07",
+          "plan": [45980, 16475],
+          "model": [2.78, 18, -33.025],
+          "length_m": 1.78,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C08",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C08",
+          "plan": [43200, 16475],
+          "model": [0, 18, -33.025],
+          "length_m": 2.86,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C09",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C09",
+          "plan": [49860, 16475],
+          "model": [6.66, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C10",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C10",
+          "plan": [51820, 16475],
+          "model": [8.62, 18, -33.025],
+          "length_m": 1.78,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C11",
+          "section": "北侧经典阅览室 · 古典长墙书柜",
+          "type": "classic-long",
+          "type_name": "古典书柜（5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C11",
+          "plan": [53780, 16475],
+          "model": [10.58, 18, -33.025],
+          "length_m": 1.22,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C12",
+          "section": "北侧经典阅览室 · 古典斜墙书柜",
+          "type": "classic",
+          "type_name": "古典书柜（3列5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C12",
+          "plan": [26166, 17736],
+          "model": [-17.034, 18, -31.764],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C13",
+          "section": "北侧经典阅览室 · 古典斜墙书柜",
+          "type": "classic",
+          "type_name": "古典书柜（3列5行）",
+          "tiers": 5,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C13",
+          "plan": [60234, 17736],
+          "model": [17.034, 18, -31.764],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C14",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C14",
+          "plan": [22208, 25333],
+          "model": [-20.992, 18, -24.167],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C15",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C15",
+          "plan": [64192, 25333],
+          "model": [20.992, 18, -24.167],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C16",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C16",
+          "plan": [26530, 28162],
+          "model": [-16.67, 18, -21.338],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C17",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C17",
+          "plan": [59870, 28162],
+          "model": [16.67, 18, -21.338],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C18",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C18",
+          "plan": [67366, 28508],
+          "model": [24.166, 18, -20.992],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C19",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C19",
+          "plan": [19034, 28508],
+          "model": [-24.166, 18, -20.992],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C20",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C20",
+          "plan": [25363, 29329],
+          "model": [-17.837, 18, -20.171],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C21",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C21",
+          "plan": [61037, 29329],
+          "model": [17.837, 18, -20.171],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C22",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C22",
+          "plan": [62204, 30496],
+          "model": [19.004, 18, -19.004],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C23",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C23",
+          "plan": [24196, 30496],
+          "model": [-19.004, 18, -19.004],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C24",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C24",
+          "plan": [23029, 31662],
+          "model": [-20.171, 18, -17.838],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C25",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C25",
+          "plan": [63371, 31662],
+          "model": [20.171, 18, -17.838],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C26",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C26",
+          "plan": [15873, 31669],
+          "model": [-27.327, 18, -17.831],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C27",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C27",
+          "plan": [70527, 31669],
+          "model": [27.327, 18, -17.831],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C28",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C28",
+          "plan": [21863, 32829],
+          "model": [-21.337, 18, -16.671],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C29",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C29",
+          "plan": [64537, 32829],
+          "model": [21.337, 18, -16.671],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C30",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C30",
+          "plan": [21863, 66169],
+          "model": [-21.337, 18, 16.669],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C31",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C31",
+          "plan": [64537, 66169],
+          "model": [21.337, 18, 16.669],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C32",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C32",
+          "plan": [15873, 67330],
+          "model": [-27.327, 18, 17.83],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C33",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C33",
+          "plan": [70527, 67330],
+          "model": [27.327, 18, 17.83],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C34",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C34",
+          "plan": [23029, 67336],
+          "model": [-20.171, 18, 17.836],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C35",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C35",
+          "plan": [63371, 67336],
+          "model": [20.171, 18, 17.836],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C36",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C36",
+          "plan": [24196, 68503],
+          "model": [-19.004, 18, 19.003],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C37",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C37",
+          "plan": [62204, 68503],
+          "model": [19.004, 18, 19.003],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C38",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C38",
+          "plan": [25363, 69669],
+          "model": [-17.837, 18, 20.169],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C39",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C39",
+          "plan": [61037, 69669],
+          "model": [17.837, 18, 20.169],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C40",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C40",
+          "plan": [19034, 70491],
+          "model": [-24.166, 18, 20.991],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C41",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C41",
+          "plan": [67366, 70491],
+          "model": [24.166, 18, 20.991],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C42",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C42",
+          "plan": [26530, 70836],
+          "model": [-16.67, 18, 21.336],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C43",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C43",
+          "plan": [59870, 70836],
+          "model": [16.67, 18, 21.336],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C44",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C44",
+          "plan": [22208, 73666],
+          "model": [-20.992, 18, 24.166],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C45",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C45",
+          "plan": [64192, 73666],
+          "model": [20.992, 18, 24.166],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C46",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C46",
+          "plan": [25302, 76901],
+          "model": [-17.898, 18, 27.401],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "5F-C47",
+          "section": "对角书架区 · 2号双面书柜",
+          "type": "no2",
+          "type_name": "2号书柜",
+          "tiers": 4,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C47",
+          "plan": [61098, 76901],
+          "model": [17.898, 18, 27.401],
+          "length_m": 3,
+          "depth_m": 0.56,
+          "bays": 3,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "5F-C48",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C48",
+          "plan": [18850, 36824],
+          "model": [-24.35, 18, -12.676],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C49",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C49",
+          "plan": [67550, 36824],
+          "model": [24.35, 18, -12.676],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C50",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C50",
+          "plan": [18849, 38474],
+          "model": [-24.351, 18, -11.026],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C51",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C51",
+          "plan": [67551, 38474],
+          "model": [24.351, 18, -11.026],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C52",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C52",
+          "plan": [18850, 40124],
+          "model": [-24.35, 18, -9.376],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C53",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C53",
+          "plan": [67550, 40124],
+          "model": [24.35, 18, -9.376],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C54",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C54",
+          "plan": [18850, 41774],
+          "model": [-24.35, 18, -7.726],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C55",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C55",
+          "plan": [67550, 41774],
+          "model": [24.35, 18, -7.726],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C56",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C56",
+          "plan": [18850, 57224],
+          "model": [-24.35, 18, 7.724],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C57",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C57",
+          "plan": [67550, 57224],
+          "model": [24.35, 18, 7.724],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C58",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C58",
+          "plan": [18850, 58874],
+          "model": [-24.35, 18, 9.374],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C59",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C59",
+          "plan": [67550, 58874],
+          "model": [24.35, 18, 9.374],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C60",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C60",
+          "plan": [18849, 60524],
+          "model": [-24.351, 18, 11.024],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C61",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C61",
+          "plan": [67551, 60524],
+          "model": [24.351, 18, 11.024],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C62",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C62",
+          "plan": [18850, 62174],
+          "model": [-24.35, 18, 12.674],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C63",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C63",
+          "plan": [67550, 62174],
+          "model": [24.35, 18, 12.674],
+          "length_m": 3,
+          "depth_m": 0.45,
+          "bays": 3,
+          "rotation_deg": 180
+        },
+        {
+          "shelf_id": "5F-C64",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C64",
+          "plan": [29766, 73848],
+          "model": [-13.434, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C65",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C65",
+          "plan": [31416, 73848],
+          "model": [-11.784, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C66",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C66",
+          "plan": [33066, 73849],
+          "model": [-10.134, 18, 24.349],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C67",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C67",
+          "plan": [34716, 73848],
+          "model": [-8.484, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C68",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C68",
+          "plan": [36366, 73848],
+          "model": [-6.834, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C69",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C69",
+          "plan": [50034, 73848],
+          "model": [6.834, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C70",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C70",
+          "plan": [51684, 73848],
+          "model": [8.484, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C71",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C71",
+          "plan": [53334, 73849],
+          "model": [10.134, 18, 24.349],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C72",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C72",
+          "plan": [54984, 73848],
+          "model": [11.784, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C73",
+          "section": "对角·南侧书架区 · 1号双面书柜",
+          "type": "no1",
+          "type_name": "1号书柜",
+          "tiers": 6,
+          "double_sided": true,
+          "node": "EIT-Library/5F/Shelves/5F-C73",
+          "plan": [56634, 73848],
+          "model": [13.434, 18, 24.348],
+          "length_m": 3,
+          "depth_m": 0.58,
+          "bays": 3,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C74",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C74",
+          "plan": [63890, 40990],
+          "model": [20.69, 18, -8.51],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C75",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C75",
+          "plan": [22510, 42238],
+          "model": [-20.69, 18, -7.262],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C76",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C76",
+          "plan": [22510, 59446],
+          "model": [-20.69, 18, 9.946],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C77",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C77",
+          "plan": [59499, 65466],
+          "model": [16.299, 18, 15.966],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C78",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C78",
+          "plan": [55165, 61824],
+          "model": [11.965, 18, 12.324],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C79",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C79",
+          "plan": [33425, 70090],
+          "model": [-9.775, 18, 20.59],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C80",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C80",
+          "plan": [33978, 29510],
+          "model": [-9.222, 18, -19.99],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C81",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C81",
+          "plan": [61087, 57299],
+          "model": [17.887, 18, 7.799],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C82",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C82",
+          "plan": [53675, 38677],
+          "model": [10.475, 18, -10.823],
+          "length_m": 0.658,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C83",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C83",
+          "plan": [55904, 29939],
+          "model": [12.704, 18, -19.561],
+          "length_m": 0.658,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C84",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C84",
+          "plan": [22510, 52125],
+          "model": [-20.69, 18, 2.625],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C85",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C85",
+          "plan": [63890, 52125],
+          "model": [20.69, 18, 2.625],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C86",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C86",
+          "plan": [33131, 60100],
+          "model": [-10.069, 18, 10.6],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C87",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C87",
+          "plan": [34378, 38191],
+          "model": [-8.822, 18, -11.309],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C88",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C88",
+          "plan": [52022, 38191],
+          "model": [8.822, 18, -11.309],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C89",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C89",
+          "plan": [31891, 58322],
+          "model": [-11.309, 18, 8.822],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C90",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C90",
+          "plan": [54509, 58322],
+          "model": [11.309, 18, 8.822],
+          "length_m": 0.622,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C91",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C91",
+          "plan": [28274, 25160],
+          "model": [-14.926, 18, -24.34],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C92",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C92",
+          "plan": [58136, 25160],
+          "model": [14.936, 18, -24.34],
+          "length_m": 0.75,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C93",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C93",
+          "plan": [58407, 64153],
+          "model": [15.207, 18, 14.653],
+          "length_m": 0.025,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C94",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C94",
+          "plan": [59105, 64852],
+          "model": [15.905, 18, 15.352],
+          "length_m": 0.025,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 90
+        },
+        {
+          "shelf_id": "5F-C95",
+          "section": "东西两侧 · 3号单面书柜",
+          "type": "no3",
+          "type_name": "3号书柜",
+          "tiers": 6,
+          "double_sided": false,
+          "node": "EIT-Library/5F/Shelves/5F-C95",
+          "plan": [58112, 63754],
+          "model": [14.912, 18, 14.254],
+          "length_m": 0.071,
+          "depth_m": 0.45,
+          "bays": 1,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C96",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 15.399018768504591,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C96",
+          "plan": [53401, 54476],
+          "model": [10.201, 18, 4.976],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 26
+        },
+        {
+          "shelf_id": "5F-C97",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 53.39901876850459,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C97",
+          "plan": [48176, 59701],
+          "model": [4.976, 18, 10.201],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 64
+        },
+        {
+          "shelf_id": "5F-C98",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 105.39901876850459,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C98",
+          "plan": [38224, 59701],
+          "model": [-4.976, 18, 10.201],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 116
+        },
+        {
+          "shelf_id": "5F-C99",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 143.3990187685046,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C99",
+          "plan": [32999, 54476],
+          "model": [-10.201, 18, 4.976],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 154
+        },
+        {
+          "shelf_id": "5F-C100",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 195.3990187685046,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C100",
+          "plan": [32999, 44524],
+          "model": [-10.201, 18, -4.976],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 206
+        },
+        {
+          "shelf_id": "5F-C101",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 233.3990187685046,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C101",
+          "plan": [38224, 39299],
+          "model": [-4.976, 18, -10.201],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 244
+        },
+        {
+          "shelf_id": "5F-C102",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 285.3990187685046,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C102",
+          "plan": [48176, 39299],
+          "model": [4.976, 18, -10.201],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 296
+        },
+        {
+          "shelf_id": "5F-C103",
+          "section": "中庭回廊 · 微弧形古典书架",
+          "type": "curved-classic",
+          "type_name": "微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 11.35,
+            "start_deg": 323.3990187685046,
+            "span_deg": 21.201962462990817,
+            "facing": "outward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C103",
+          "plan": [53401, 44524],
+          "model": [10.201, 18, -4.976],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 334
+        },
+        {
+          "shelf_id": "5F-C104",
+          "section": "角部阅读区 · 环形书柜",
+          "type": "ring",
+          "type_name": "环形书柜",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "ring",
+            "center": [14000, 35500],
+            "radius_m": 1.9,
+            "start_deg": 0,
+            "span_deg": 360,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C104",
+          "plan": [14000, 35500],
+          "model": [-29.2, 18, -14],
+          "length_m": 11.938,
+          "depth_m": 0.35,
+          "bays": 10,
+          "rotation_deg": 0
+        },
+        {
+          "shelf_id": "5F-C105",
+          "section": "角部阅读区 · 环形书柜",
+          "type": "ring",
+          "type_name": "环形书柜",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "ring",
+            "center": [72400, 35500],
+            "radius_m": 1.9,
+            "start_deg": 0,
+            "span_deg": 360,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/5F/Shelves/5F-C105",
+          "plan": [72400, 35500],
+          "model": [29.2, 18, -14],
+          "length_m": 11.938,
+          "depth_m": 0.35,
+          "bays": 8,
+          "rotation_deg": 0
+        }
+      ],
+      "entrances": [
+        {
+          "entrance_id": "5F-ENTRY-01",
+          "kind": "floor-entry",
+          "node": "EIT-Library/5F/Entrances/5F-ENTRY-01",
+          "plan": [24676, 49612],
+          "model": [-18.524, 18, 0.112],
+          "width_m": 3
+        }
+      ],
+      "connectors": [
+        {
+          "connector_id": "5F-ELEV-01",
+          "kind": "fire-elevator",
+          "label": "消防电梯",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-01",
+          "plan": [56294, 39859],
+          "model": [13.094, 18, -9.641]
+        },
+        {
+          "connector_id": "5F-ELEV-02",
+          "kind": "freight-elevator",
+          "label": "客梯兼货梯",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-02",
+          "plan": [56186, 40458],
+          "model": [12.986, 18, -9.042]
+        },
+        {
+          "connector_id": "5F-ELEV-03",
+          "kind": "fire-elevator",
+          "label": "消防电梯",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-03",
+          "plan": [34390, 62483],
+          "model": [-8.81, 18, 12.983]
+        },
+        {
+          "connector_id": "5F-ELEV-04",
+          "kind": "fire-elevator",
+          "label": "无障碍消防电梯",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-04",
+          "plan": [33285, 62962],
+          "model": [-9.915, 18, 13.462]
+        },
+        {
+          "connector_id": "5F-ELEV-DT1",
+          "kind": "elevator",
+          "label": "DT1",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT1",
+          "plan": [23735, 45359],
+          "model": [-19.465, 18, -4.141]
+        },
+        {
+          "connector_id": "5F-ELEV-DT2",
+          "kind": "elevator",
+          "label": "DT2",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT2",
+          "plan": [26825, 45388],
+          "model": [-16.375, 18, -4.112]
+        },
+        {
+          "connector_id": "5F-ELEV-DT3",
+          "kind": "elevator",
+          "label": "DT3",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT3",
+          "plan": [59327, 45330],
+          "model": [16.127, 18, -4.17]
+        },
+        {
+          "connector_id": "5F-ELEV-DT4",
+          "kind": "elevator",
+          "label": "DT4",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT4",
+          "plan": [62115, 45344],
+          "model": [18.915, 18, -4.156]
+        },
+        {
+          "connector_id": "5F-ELEV-DT5",
+          "kind": "elevator",
+          "label": "DT5",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT5",
+          "plan": [34130, 63114],
+          "model": [-9.07, 18, 13.614]
+        },
+        {
+          "connector_id": "5F-ELEV-DT6",
+          "kind": "elevator",
+          "label": "DT6",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT6",
+          "plan": [56847, 41031],
+          "model": [13.647, 18, -8.469]
+        },
+        {
+          "connector_id": "5F-ELEV-DT7",
+          "kind": "elevator",
+          "label": "DT7",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT7",
+          "plan": [26825, 52659],
+          "model": [-16.375, 18, 3.159]
+        },
+        {
+          "connector_id": "5F-ELEV-DT8",
+          "kind": "elevator",
+          "label": "DT8",
+          "node": "EIT-Library/5F/Connectors/5F-ELEV-DT8",
+          "plan": [59153, 52824],
+          "model": [15.953, 18, 3.324]
+        },
+        {
+          "connector_id": "5F-STAIR-LT1",
+          "kind": "stair",
+          "label": "LT1",
+          "node": "EIT-Library/5F/Connectors/5F-STAIR-LT1",
+          "plan": [29913, 58653],
+          "model": [-13.287, 18, 9.153]
+        },
+        {
+          "connector_id": "5F-STAIR-LT2",
+          "kind": "stair",
+          "label": "LT2",
+          "node": "EIT-Library/5F/Connectors/5F-STAIR-LT2",
+          "plan": [58737, 55848],
+          "model": [15.537, 18, 6.348]
+        },
+        {
+          "connector_id": "5F-STAIR-LT3",
+          "kind": "stair",
+          "label": "LT3",
+          "node": "EIT-Library/5F/Connectors/5F-STAIR-LT3",
+          "plan": [36359, 33463],
+          "model": [-6.841, 18, -16.037]
+        },
+        {
+          "connector_id": "5F-STAIR-LT4",
+          "kind": "stair",
+          "label": "LT4",
+          "node": "EIT-Library/5F/Connectors/5F-STAIR-LT4",
+          "plan": [52210, 35921],
+          "model": [9.01, 18, -13.579]
+        }
+      ],
+      "areas": [
+        {
+          "name": "经典阅览室",
+          "plan": [42666, 20417],
+          "area_m2": 360
+        },
+        {
+          "name": "讨论室",
+          "plan": [46613, 31455],
+          "area_m2": 12
+        },
+        {
+          "name": "杂物间",
+          "plan": [29080, 40401],
+          "area_m2": 6.6
+        },
+        {
+          "name": "茶水间",
+          "plan": [29285, 40570],
+          "area_m2": 6.6
+        },
+        {
+          "name": "电梯厅",
+          "plan": [24676, 49612],
+          "area_m2": 30
+        },
+        {
+          "name": "中庭上空",
+          "plan": [42636, 50604]
+        },
+        {
+          "name": "储藏",
+          "plan": [23735, 52852],
+          "area_m2": 7.8
+        },
+        {
+          "name": "清洁间",
+          "plan": [55236, 60644],
+          "area_m2": 3.5
+        },
+        {
+          "name": "女卫",
+          "plan": [59393, 60681],
+          "area_m2": 20
+        },
+        {
+          "name": "回廊",
+          "plan": [42790, 61557],
+          "area_m2": 248
+        },
+        {
+          "name": "无障碍",
+          "plan": [33285, 62483]
+        },
+        {
+          "name": "男卫",
+          "plan": [53114, 64980],
+          "area_m2": 23
+        },
+        {
+          "name": "阅览区",
+          "plan": [42677, 76304],
+          "area_m2": 2050
+        }
+      ],
+      "calibration": {
+        "tolerance_m": 0.05,
+        "method": "从优化后 GLB 的可拾取节点与楼板网格回算三维位置，与二维底图变换比较；实馆现场复核待外部条件。",
+        "control_area_m2": 706.2784,
+        "points": [
+          {
+            "id": "CP-1",
+            "feature": "shelf:5F-C01",
+            "plan": [36540, 16475],
+            "expected_model": [-6.66, 18, -33.025],
+            "measured_model": [-6.66, 18, -33.025],
+            "error_m": 0
+          },
+          {
+            "id": "CP-2",
+            "feature": "connector:5F-ELEV-01",
+            "plan": [56294, 39859],
+            "expected_model": [13.094, 18, -9.641],
+            "measured_model": [13.094, 18, -9.641],
+            "error_m": 0
+          },
+          {
+            "id": "CP-3",
+            "feature": "slab:corner-0",
+            "plan": [9100, 55500],
+            "expected_model": [-34.1, 18, 6],
+            "measured_model": [-34.1, 18, 6],
+            "error_m": 0
+          }
+        ]
+      },
+      "source": {
+        "dwg": "I-10-05-五层平面布置、索引图(1).dwg",
+        "plan_bbox_mm": [7787, 14087, 78613, 84900],
+        "raw_entities": 44062
+      },
+      "floor_node": "EIT-Library/5F"
+    }
+  ]
+}

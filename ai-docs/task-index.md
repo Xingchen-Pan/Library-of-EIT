@@ -27,7 +27,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 001 | 文档 | [Web 架构与任务系统](task/001-web-design-docs.md) | P0 | — | S | done |
 | 002 | 工具链 | [React 与 TypeScript 7 迁移](task/002-react-ts7.md) | P0 | 001 | M | done |
-| 003 | 空间数据 | [单层模型与空间标定](task/003-floor-assets.md) | P0 | 001、楼层资料 | M | planned |
+| 003 | 空间数据 | [单层模型与空间标定](task/003-floor-assets.md) | P0 | 001、楼层资料 | M | implemented |
 | 004 | 交互 | [楼层与书架 Viewer](task/004-shelf-viewer.md) | P1 | 002、003 | M | in-progress |
 | 005 | 服务适配 | [馆藏定位与 Go 契约](task/005-go-location.md) | P1 | 002、library-go 契约 | M | planned |
 | 006 | 导航 | [跨层路线与移动浏览器验收](task/006-navigation.md) | P1 | 004、005、路线样本 | L | planned |
