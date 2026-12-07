@@ -1,0 +1,203 @@
+{
+  "5F-C101": {
+    "columns": 10,
+    "radius_m": 2.374,
+    "arc_min_m": 1.118721,
+    "arc_max_m": 1.118721,
+    "arc_spread_mm": 0.0,
+    "parts": [
+      {
+        "name": "SHELF-RING-C101-C1",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [34, 30, 36],
+        "book_groups": 100,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2743
+      },
+      {
+        "name": "SHELF-RING-C101-C2",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [42, 36, 42],
+        "book_groups": 120,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2765
+      },
+      {
+        "name": "SHELF-RING-C101-C3",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [30, 32, 34],
+        "book_groups": 96,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2768
+      },
+      {
+        "name": "SHELF-RING-C101-C4",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [32, 30, 32],
+        "book_groups": 94,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2756
+      },
+      {
+        "name": "SHELF-RING-C101-C5",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [34, 30, 28],
+        "book_groups": 92,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2753
+      },
+      {
+        "name": "SHELF-RING-C101-C6",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [36, 36, 38],
+        "book_groups": 110,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2761
+      },
+      {
+        "name": "SHELF-RING-C101-C7",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [32, 36, 36],
+        "book_groups": 104,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2763
+      },
+      {
+        "name": "SHELF-RING-C101-C8",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [34, 30, 36],
+        "book_groups": 100,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2759
+      },
+      {
+        "name": "SHELF-RING-C101-C9",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [32, 36, 34],
+        "book_groups": 102,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2739
+      },
+      {
+        "name": "SHELF-RING-C101-C10",
+        "arc_m": 1.118721,
+        "bad": 0,
+        "tiers": [40, 38, 30],
+        "book_groups": 108,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 2.2775
+      }
+    ]
+  },
+  "5F-C102": {
+    "columns": 8,
+    "radius_m": 1.9,
+    "arc_min_m": 1.119192,
+    "arc_max_m": 1.119192,
+    "arc_spread_mm": 0.0,
+    "parts": [
+      {
+        "name": "SHELF-RING-C102-C1",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [30, 34, 36],
+        "book_groups": 100,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.7998
+      },
+      {
+        "name": "SHELF-RING-C102-C2",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [42, 36, 36],
+        "book_groups": 114,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8015
+      },
+      {
+        "name": "SHELF-RING-C102-C3",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [38, 32, 38],
+        "book_groups": 108,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8023
+      },
+      {
+        "name": "SHELF-RING-C102-C4",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [40, 40, 32],
+        "book_groups": 112,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8006
+      },
+      {
+        "name": "SHELF-RING-C102-C5",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [40, 32, 24],
+        "book_groups": 96,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8
+      },
+      {
+        "name": "SHELF-RING-C102-C6",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [32, 32, 36],
+        "book_groups": 100,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8013
+      },
+      {
+        "name": "SHELF-RING-C102-C7",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [30, 32, 34],
+        "book_groups": 96,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.8006
+      },
+      {
+        "name": "SHELF-RING-C102-C8",
+        "arc_m": 1.119192,
+        "bad": 0,
+        "tiers": [32, 32, 36],
+        "book_groups": 100,
+        "zmin": 18.0,
+        "zmax": 19.05,
+        "book_radius_mean": 1.802
+      }
+    ]
+  },
+  "arc_between_rings_mm": 0.4709999999998882,
+  "errors": [],
+  "ok": true
+}

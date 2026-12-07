@@ -116,6 +116,101 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cad/ocr_photos.ps1 -Fo
 
 注意：远景/夜景照片的 OCR 命中率很低（书架孔洞、灯带会被误识别）；但对**近距、正对、受光均匀的标识**有效（用「东电梯厅 / 5F-C07 / A—B」合成标牌验证，可正确识别）。因此重拍时把房间名牌、书架端头牌、电梯编号拍清楚，OCR 就能自动提取这些定位锚点。
 
+## 5F 室内贴合后处理与自检（第六轮）
+
+`refine_5f_interior.py` 在 `refine_5f.mjs` 之后运行，只改 5F：补 `Classic_North_Wall`（经典阅览室北侧外墙内表面，含两段斜墙）与 `Atrium_Ring_Wall_00…07`（中庭回廊 r 13.8–14.2 m 的 8 段弧形实墙）；把 28 个中间环无关房间改为逐间封闭体块并按 003 术语命名（CAD 无文字时 `ROOM-UNKNOWN-xx`），统一写进 `details.room_blocks` / `details.room_block_collection`；按房间墙与体块把墙挂 3 号重贴（书口朝开放侧、背板与墙 8 mm）、经典长墙与斜墙书架贴新内墙、微弧形书架贴弧形实墙并朝中庭、环形书柜书脊朝外；补建 4 个三联 3 号并重排 `5F-Cxx` 序号。5F 重建流程变为：
+
+```sh
+node tools/cad/build_floor_data.mjs
+node tools/cad/refine_5f.mjs
+python tools/cad/refine_5f_interior.py
+blender -b --python assets/models/eit-library/cad-v1/build_floor.py -- \
+  --data assets/models/eit-library/cad-v1/floor-data.json --floor 5F \
+  --blend assets/models/eit-library/cad-v1/floor-5f.blend \
+  --glb assets/models/eit-library/cad-v1/floor-5f.source.glb
+```
+
+`check_5f.py` 是数据端自检：输出靠墙书架普查（书架、类型、房间、贴的墙、朝向向量、缝隙 mm）、微弧形书架贴合度、补建 3 号碰撞与房间体块清单；结果写入 `cad/plans/floor-5f-shelf-survey.json` 与 `cad/plans/floor-5f-selfcheck.md`。
+
+```sh
+python tools/cad/check_5f.py
+```
+
+`check_5f_model.py` 是成品 `.blend` 的几何自检：书架网格与高度、背板到记录面的投影（8 mm 缝）、环形书柜书脊顶点半径、微弧形书架书页深度带、房间体块底面/顶面/集合；结果写入 `cad/plans/floor-5f-model-check.json`。
+
+```sh
+blender -b --python tools/cad/check_5f_model.py -- \
+  --blend assets/models/eit-library/cad-v1/floor-5f.blend \
+  --data assets/models/eit-library/cad-v1/floor-data.json \
+  --out cad/plans/floor-5f-model-check.json
+```
+
+`render_model.py` 第六轮新增视角：`classic_top`（经典阅览室正交顶视）、`classic_wide`（经典阅览室透视角）、`ring`（环形书柜特写）。
+
+## 5F 网格对照图（第七轮）
+
+`render_grid_base.py` 把 `floor-5f.blend` 渲染成三张无标注的正射俯视底图（+Y 朝北，与 CAD 平面同向）：
+
+- `main`：整层 69 × 69 m，60 px/m，4140 × 4140；
+- `atrium`：中庭书架区 32 × 32 m，110 px/m，3520 × 3520；
+- `classic`：经典阅览室 41 × 12 m，90 px/m，3690 × 1080。
+
+渲染用 EEVEE + 纯 Emission 平涂材质（无阴影、泛光、景深），并把栏杆染成蓝色、室内墙内表面染成橙色，便于识别“实墙界线/栏杆界线”。为使书脊朝向在俯视图中可辨，渲染时按书架顶盖高度做剖切：隐藏各书架的顶盖/檐口与环形书柜台面，让书顶和空书架板露出（墙体和房间体块保持完整高度）；同时隐藏楼下中庭鼓形墙与标牌。
+
+```sh
+blender -b --python tools/cad/render_grid_base.py -- \
+  --blend assets/models/eit-library/cad-v1/floor-5f.blend \
+  --data assets/models/eit-library/cad-v1/floor-data.json \
+  --out-dir cad/plans
+```
+
+`annotate_grid_plan.py` 在底图上叠加网格、列标/行标、指北针、0–10 m 比例尺、5F 标高、半透明房间名与最小字号书架编号，并做像素级自检：
+
+```sh
+python tools/cad/annotate_grid_plan.py
+```
+
+输出 `cad/plans/floor-5f-grid.png`（主图）、`floor-5f-grid-atrium.png`（中庭局部）、`floor-5f-grid-classic.png`（经典阅览室局部）与自检报告 `floor-5f-grid-check.json`。主图 3 m 网格（楼层 68.2 m，2 m 网格为 34 格 > 12 格，按规则改用 3 m），23 × 23 格，列标顺延 A–W、行标 1–23；局部图 1 m 网格，分别 32 × 32（A–AF / 1–32）与 41 × 12（A–AO / 1–12）。网格线为 35% 深灰细线，列标/行标在画布白边内；房间名字号小于网格标注、书架编号最小并带白描边。底图为中间产物，脚本可随时重生成（仓库只保留带标注成品）。
+
+## 5F revised 增量建模与按列拆分（第八轮）
+
+`augment_revised_5f.py` 以 `floor-5f-revised.blend` 为输入，新增 8 个 RoomPlaster 体块、4 面 WoodPanel 墙和 4 组 8 列 3 号，并把场景中实际存在的书架网格按原跨数/面数切开、封口、保留原书；两个环形柜切出朝中庭的 90° 缺口。 revised 文件不保存，结果覆盖 `floor-5f.blend` 并导出同目录 GLB。
+
+```sh
+blender -b --python tools/cad/augment_revised_5f.py -- \
+  --source assets/models/eit-library/cad-v1/floor-5f-revised.blend \
+  --data assets/models/eit-library/cad-v1/floor-data.json \
+  --out assets/models/eit-library/cad-v1/floor-5f.blend \
+  --glb assets/models/eit-library/cad-v1/floor-5f.glb
+blender -b --python tools/cad/check_revised_increment.py -- \
+  --source assets/models/eit-library/cad-v1/floor-5f-revised.blend \
+  --final assets/models/eit-library/cad-v1/floor-5f.blend \
+  --data assets/models/eit-library/cad-v1/floor-data.json \
+  --out cad/plans/floor-5f-increment-check.json
+```
+
+`render_increment.py` 的 `top/middle/wall/contact/ring` 视角输出交付与自检截图。`tests/unit/floor-5f-increment.test.ts` 对成品 GLB 的节点名、8 体块、4 墙、32 个新 3 号列、拆分数量、90° 环形缺口及书脊朝向作回归检查。
+
+## 5F 标注切除与自然书列（第九轮）
+
+`refine_round9_5f.py` 读取当前 `floor-5f.blend`，以 `floor-5f-revised.blend` 中完整环形书盒为内容来源，执行绿叉组删除、粉色组双面化、中间体块竖直切除、四段弧形木板补齐、方块统一尺寸、经典斜墙柜朝向修正。环形柜不用等角切分：先合并所有层书盒的角度区间，只在完全无书的间隙设置列边界。
+
+```sh
+blender -b --python tools/cad/refine_round9_5f.py -- \
+  --source assets/models/eit-library/cad-v1/floor-5f.pre-round9.blend \
+  --original assets/models/eit-library/cad-v1/floor-5f-revised.blend \
+  --data assets/models/eit-library/cad-v1/floor-data.json \
+  --out assets/models/eit-library/cad-v1/floor-5f.blend \
+  --glb assets/models/eit-library/cad-v1/floor-5f.glb \
+  --report cad/plans/floor-5f-round9-build.json
+blender -b --python tools/cad/check_round9_5f.py -- \
+  --blend assets/models/eit-library/cad-v1/floor-5f.blend \
+  --build-report cad/plans/floor-5f-round9-build.json \
+  --out cad/plans/floor-5f-round9-check.json
+```
+
+`render_round9.py` 输出 top/ring-left/ring-right/middle/classic 五个视角；最终 rings 和 classic 用左右两幅合成。注意 `BVHTree.FromObject` 使用对象局部坐标，墙距测量必须先乘 `wall.matrix_world.inverted()`，否则会把父级标高误算为墙缝。
+
 ## 已知约定与限制
 
 - 墙体按图层语义给定厚度与高度（结构墙 0.24 m、幕墙 0.16 m、隔墙 0.10–0.12 m、玻璃隔断 0.05 m），与图纸双线轮廓近似，不重建精确墙厚；门洞按门扇图块宽度在墙段中断开。

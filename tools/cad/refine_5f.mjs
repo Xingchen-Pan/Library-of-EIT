@@ -727,20 +727,71 @@ const southRows = rows.filter((r) => isVert(r.ang)).sort((a, b) => a.cx - b.cx);
 for (const r of southRows) addShelf("no1", [r.cx, r.cy], r.ang, r.bays, r.bays * 1.0);
 
 // c) wall-adjacent X-in-rectangle symbols -> single-sided runs
+//
+// The CAD draw block for a wall-mounted 3号 shelf is a 700/750 x 180 rectangle
+// with an X, exported as two right-triangle polylines. Its axis-aligned
+// bounding box is therefore not the shelf footprint (and a 45° symbol has a
+// 622-657 mm square bbox), so recover the right triangle's two legs instead:
+// the long leg is the shelf length/rotation, the hypotenuse midpoint is the
+// rectangle centre.
 const lines = probe.worldEntities.filter(
   (e) => e.type === "LINE" && e.layer.split("$0$").pop() === "0",
 );
 const near = (a, b, tol = 60) => Math.abs(a.x - b.x) < tol && Math.abs(a.y - b.y) < tol;
+function symbolLegs(vs) {
+  const unique = [];
+  for (const v of vs) {
+    if (!unique.some((u) => Math.hypot(u.x - v.x, u.y - v.y) < 1)) unique.push(v);
+  }
+  if (unique.length !== 3) return null;
+  let best = null;
+  for (let i = 0; i < 3; i++) {
+    const a = unique[i],
+      b = unique[(i + 1) % 3],
+      c = unique[(i + 2) % 3];
+    const abx = b.x - a.x,
+      aby = b.y - a.y;
+    const acx = c.x - a.x,
+      acy = c.y - a.y;
+    const lab = Math.hypot(abx, aby),
+      lac = Math.hypot(acx, acy);
+    if (lab < 1 || lac < 1) continue;
+    const cos = Math.abs((abx * acx + aby * acy) / (lab * lac));
+    // a right-angle triangle has a right angle between the two legs
+    if (!best || cos < best.cos)
+      best = {
+        cos,
+        a,
+        b,
+        c,
+        lab,
+        lac,
+        legs: [lab, lac],
+        edges: [
+          [abx, aby],
+          [acx, acy],
+        ],
+      };
+  }
+  if (!best || best.cos > 0.25) return null;
+  const longLeg = Math.max(best.lab, best.lac),
+    shortLeg = Math.min(best.lab, best.lac);
+  const longEdge = best.lab >= best.lac ? best.edges[0] : best.edges[1];
+  const angle = ((Math.atan2(longEdge[1], longEdge[0]) * 180) / Math.PI + 180) % 180;
+  // `best.a` is the right-angle corner, so the other two vertices end the
+  // hypotenuse; its midpoint is the rectangle centre.
+  const cx = (best.b.x + best.c.x) / 2,
+    cy = (best.b.y + best.c.y) / 2;
+  return { longLeg, shortLeg, angle, cx, cy };
+}
 const xrects = [];
 for (const e of probe.worldEntities) {
   if (e.type !== "LWPOLYLINE" || e.layer.split("$0$").pop() !== "0") continue;
   const vs = e.verts;
   if (vs?.length !== 4) continue;
-  const xs = vs.map((v) => v.x),
-    ys = vs.map((v) => v.y);
-  const w = Math.max(...xs) - Math.min(...xs),
-    h = Math.max(...ys) - Math.min(...ys);
-  if (!(300 < w < 2000 && 200 < h < 2000)) continue;
+  const sym = symbolLegs(vs);
+  if (!sym) continue;
+  if (sym.longLeg < 550 || sym.longLeg > 850 || sym.shortLeg < 120 || sym.shortLeg > 280) continue;
   let diag = 0;
   for (const L of lines) {
     for (let i = 0; i < 4; i++)
@@ -750,35 +801,26 @@ for (const e of probe.worldEntities) {
       }
   }
   if (diag < 2) continue;
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2,
-    cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   let against = false;
   for (const wl of f.walls)
     for (const s of wl.segments) {
-      if (distPointSeg([cx, cy], s[0], s[1]).d < 700) {
+      if (distPointSeg([sym.cx, sym.cy], s[0], s[1]).d < 700) {
         against = true;
         break;
       }
       if (against) break;
     }
   if (!against) continue;
-  if (xrects.some((r) => Math.hypot(r.cx - cx, r.cy - cy) < 400)) continue;
-  xrects.push({ cx, cy, w, h });
+  if (xrects.some((r) => Math.hypot(r.cx - sym.cx, r.cy - sym.cy) < 400)) continue;
+  xrects.push(sym);
 }
 for (const r of xrects) {
-  const len = Math.max(r.w, r.h);
-  addShelf(
-    "no3",
-    [r.cx, r.cy],
-    r.h > r.w ? 90 : 0,
-    Math.max(1, Math.round(len / 1000)),
-    len / 1000,
-  );
+  addShelf("no3", [r.cx, r.cy], r.angle, 1, r.longLeg / 1000);
 }
 
 // d3) eight micro-curved classical units around the atrium, two per quadrant
 const ATRIUM = f.details.atrium;
-const CURVE_R_M = 11.35;
+const CURVE_R_M = 13.8;
 const CURVE_R = CURVE_R_M * 1000;
 const CURVE_LEN = 4 * 1.05;
 const CURVE_SPAN = (CURVE_LEN / CURVE_R_M) * (180 / Math.PI);
@@ -797,8 +839,11 @@ for (const q of [45, 135, 225, 315]) {
         radius_m: CURVE_R_M,
         start_deg: mid - CURVE_SPAN / 2,
         span_deg: CURVE_SPAN,
-        facing: "outward",
+        // the corridor wall is at r = 13.8 m; the unit backs onto it and its
+        // book faces look inward towards the atrium (round-6 correction)
+        facing: "inward",
       },
+      wall_gap_mm: 8,
     });
   }
 }
@@ -817,7 +862,8 @@ for (const nook of ringNooks) {
       radius_m: RING_R,
       start_deg: 0,
       span_deg: 360,
-      facing: "inward",
+      // spines face the outer walkway, back panel faces the ring centre
+      facing: "outward",
     },
   });
 }
@@ -894,7 +940,7 @@ f.details.roofs = roofs;
 f.details.show_dome = false;
 f.details.show_plants = false;
 f.details.show_doors = false;
-writeFileSync(PATH, JSON.stringify(data, null, 2) + "\n");
+writeFileSync(PATH, `${JSON.stringify(data, null, 2)}\n`);
 console.log(
   "refined 5F: walls",
   f.walls.map((w) => `${w.kind}:${w.segments.length}`).join(" "),

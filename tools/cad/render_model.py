@@ -112,6 +112,22 @@ elif args.view == "top":
     target = Vector((0.0, 0.0, floor_y))
     cam_data.type = "ORTHO"
     cam_data.ortho_scale = 78
+elif args.view == "classic_top":
+    # orthographic top view over the classical reading room (round 6)
+    cam.location = (0.0, 28.6, floor_y + 40.0)
+    target = Vector((0.0, 28.6, floor_y))
+    cam_data.type = "ORTHO"
+    cam_data.ortho_scale = 36
+elif args.view == "classic_wide":
+    # stand at the south edge of the classical reading room and look north
+    cam.location = (0.0, 25.5, floor_y + 1.65)
+    target = Vector((0.0, 33.0, floor_y + 1.30))
+    cam_data.lens = 24
+elif args.view == "ring":
+    # close-up of the north-west ring bookcase (plan 14000,35500)
+    cam.location = (-25.3, 16.8, floor_y + 1.65)
+    target = Vector((-29.2, 14.0, floor_y + 0.8))
+    cam_data.lens = 26
 elif args.view == "tabletop":
     cam.location = (-10.5, -28.5, floor_y + 4.8)
     target = Vector((-10.5, -28.5, floor_y + 0.8))

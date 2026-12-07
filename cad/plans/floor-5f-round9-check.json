@@ -1,0 +1,392 @@
+{
+  "ok": true,
+  "rings": {
+    "5F-C101": {
+      "columns": 10,
+      "rows": 3,
+      "details": [
+        {
+          "name": "SHELF-RING-C101-C1",
+          "books": 72,
+          "tier_counts": [18, 30, 24],
+          "bad_components": 0,
+          "arc_length_m": 0.9393
+        },
+        {
+          "name": "SHELF-RING-C101-C2",
+          "books": 30,
+          "tier_counts": [10, 10, 10],
+          "bad_components": 0,
+          "arc_length_m": 0.5012
+        },
+        {
+          "name": "SHELF-RING-C101-C3",
+          "books": 104,
+          "tier_counts": [40, 34, 30],
+          "bad_components": 0,
+          "arc_length_m": 1.2279
+        },
+        {
+          "name": "SHELF-RING-C101-C4",
+          "books": 82,
+          "tier_counts": [24, 24, 34],
+          "bad_components": 0,
+          "arc_length_m": 1.0028
+        },
+        {
+          "name": "SHELF-RING-C101-C5",
+          "books": 80,
+          "tier_counts": [24, 28, 28],
+          "bad_components": 0,
+          "arc_length_m": 0.8356
+        },
+        {
+          "name": "SHELF-RING-C101-C6",
+          "books": 34,
+          "tier_counts": [12, 12, 10],
+          "bad_components": 0,
+          "arc_length_m": 0.6247
+        },
+        {
+          "name": "SHELF-RING-C101-C7",
+          "books": 94,
+          "tier_counts": [32, 34, 28],
+          "bad_components": 0,
+          "arc_length_m": 0.9129
+        },
+        {
+          "name": "SHELF-RING-C101-C8",
+          "books": 114,
+          "tier_counts": [36, 38, 40],
+          "bad_components": 0,
+          "arc_length_m": 1.2318
+        },
+        {
+          "name": "SHELF-RING-C101-C9",
+          "books": 76,
+          "tier_counts": [28, 24, 24],
+          "bad_components": 0,
+          "arc_length_m": 0.7738
+        },
+        {
+          "name": "SHELF-RING-C101-C10",
+          "books": 72,
+          "tier_counts": [22, 26, 24],
+          "bad_components": 0,
+          "arc_length_m": 0.9034
+        }
+      ],
+      "arc_length_min_m": 0.5012,
+      "arc_length_max_m": 1.2318
+    },
+    "5F-C102": {
+      "columns": 8,
+      "rows": 3,
+      "details": [
+        {
+          "name": "SHELF-RING-C102-C1",
+          "books": 78,
+          "tier_counts": [24, 30, 24],
+          "bad_components": 0,
+          "arc_length_m": 0.9511
+        },
+        {
+          "name": "SHELF-RING-C102-C2",
+          "books": 120,
+          "tier_counts": [36, 42, 42],
+          "bad_components": 0,
+          "arc_length_m": 1.442
+        },
+        {
+          "name": "SHELF-RING-C102-C3",
+          "books": 90,
+          "tier_counts": [28, 30, 32],
+          "bad_components": 0,
+          "arc_length_m": 0.9283
+        },
+        {
+          "name": "SHELF-RING-C102-C4",
+          "books": 120,
+          "tier_counts": [34, 48, 38],
+          "bad_components": 0,
+          "arc_length_m": 1.4206
+        },
+        {
+          "name": "SHELF-RING-C102-C5",
+          "books": 56,
+          "tier_counts": [20, 18, 18],
+          "bad_components": 0,
+          "arc_length_m": 0.8361
+        },
+        {
+          "name": "SHELF-RING-C102-C6",
+          "books": 126,
+          "tier_counts": [42, 36, 48],
+          "bad_components": 0,
+          "arc_length_m": 1.252
+        },
+        {
+          "name": "SHELF-RING-C102-C7",
+          "books": 100,
+          "tier_counts": [26, 36, 38],
+          "bad_components": 0,
+          "arc_length_m": 1.0816
+        },
+        {
+          "name": "SHELF-RING-C102-C8",
+          "books": 74,
+          "tier_counts": [26, 24, 24],
+          "bad_components": 0,
+          "arc_length_m": 1.0419
+        }
+      ],
+      "arc_length_min_m": 0.8361,
+      "arc_length_max_m": 1.442
+    }
+  },
+  "cuts": {
+    "BLOCK-MID-NW": {
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 558.008075,
+      "removed_m3": 14.318266,
+      "planes": [
+        {
+          "axis": "X",
+          "target_m": -3.2,
+          "full_height": true
+        },
+        {
+          "axis": "Y",
+          "target_m": 3.25,
+          "full_height": true
+        }
+      ],
+      "top_z_m": 20.799999237060547
+    },
+    "BLOCK-MID-NE": {
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 550.557555,
+      "removed_m3": 13.52848,
+      "planes": [
+        {
+          "axis": "X",
+          "target_m": 3.025,
+          "full_height": true
+        },
+        {
+          "axis": "Y",
+          "target_m": 3.25,
+          "full_height": true
+        }
+      ],
+      "top_z_m": 20.799999237060547
+    },
+    "BLOCK-MID-SW": {
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 582.760885,
+      "removed_m3": 19.140602,
+      "planes": [
+        {
+          "axis": "Y",
+          "target_m": -1.971,
+          "full_height": true
+        },
+        {
+          "axis": "X",
+          "target_m": -3.175,
+          "full_height": true
+        }
+      ],
+      "top_z_m": 20.799999237060547
+    },
+    "BLOCK-MID-SE": {
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 554.688555,
+      "removed_m3": 15.811606,
+      "planes": [
+        {
+          "axis": "Y",
+          "target_m": -2.084,
+          "full_height": true
+        },
+        {
+          "axis": "X",
+          "target_m": 3.025,
+          "full_height": true
+        }
+      ],
+      "top_z_m": 20.799999237060547
+    }
+  },
+  "arc_fills": {
+    "WALL-ARC-FILL-NW": {
+      "radius_min_m": 13.8,
+      "radius_max_m": 14.2,
+      "joint_gap_mm": 0.0,
+      "radius_error_mm": 0.0,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 3.4378
+    },
+    "WALL-ARC-FILL-NE": {
+      "radius_min_m": 13.8,
+      "radius_max_m": 14.2,
+      "joint_gap_mm": 0.0,
+      "radius_error_mm": 0.0,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 3.4378
+    },
+    "WALL-ARC-FILL-SW": {
+      "radius_min_m": 13.8,
+      "radius_max_m": 14.2,
+      "joint_gap_mm": 0.0,
+      "radius_error_mm": 0.0,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 3.4378
+    },
+    "WALL-ARC-FILL-SE": {
+      "radius_min_m": 13.8,
+      "radius_max_m": 14.2,
+      "joint_gap_mm": 0.0,
+      "radius_error_mm": 0.0,
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 3.4378
+    }
+  },
+  "side_blocks": {
+    "BLOCK-SIDE-WN": {
+      "dims_m": [5.614, 3.454, 2.8],
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 54.294083
+    },
+    "BLOCK-SIDE-WS": {
+      "dims_m": [5.614, 3.454, 2.8],
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 54.294083
+    },
+    "BLOCK-SIDE-EN": {
+      "dims_m": [5.614, 3.454, 2.8],
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 54.294083
+    },
+    "BLOCK-SIDE-ES": {
+      "dims_m": [5.614, 3.454, 2.8],
+      "non_manifold_edges": 0,
+      "boundary_edges": 0,
+      "closed": true,
+      "normals_outward": true,
+      "volume_m3": 54.294083
+    }
+  },
+  "side_dimension_max_error_m": [0.0, 0.0, 0.0],
+  "wall_contacts": {
+    "WALL-RED-WN": {
+      "block": "BLOCK-SIDE-WN",
+      "gap_mm": 0.0
+    },
+    "WALL-RED-WS": {
+      "block": "BLOCK-SIDE-WS",
+      "gap_mm": 0.0
+    },
+    "WALL-RED-EN": {
+      "block": "BLOCK-SIDE-EN",
+      "gap_mm": 0.0
+    },
+    "WALL-RED-ES": {
+      "block": "BLOCK-SIDE-ES",
+      "gap_mm": 0.0
+    }
+  },
+  "classics": {
+    "5F-C12": {
+      "columns": 3,
+      "min_wall_gap_mm": 1.586,
+      "location": [-19.375913619995117, 27.624067306518555, 0.0]
+    },
+    "5F-C13": {
+      "columns": 3,
+      "min_wall_gap_mm": 8.003,
+      "location": [18.411893844604492, 27.421724319458008, 0.0]
+    },
+    "black_cross_empty_placeholders": []
+  },
+  "pink_no1": {
+    "5F-C56": {
+      "parts": 6,
+      "face_counts": {
+        "F": 3,
+        "B": 3
+      },
+      "bad_book_faces": 0,
+      "type": "no1",
+      "tiers": 6
+    },
+    "5F-C58": {
+      "parts": 6,
+      "face_counts": {
+        "F": 3,
+        "B": 3
+      },
+      "bad_book_faces": 0,
+      "type": "no1",
+      "tiers": 6
+    },
+    "5F-C60": {
+      "parts": 6,
+      "face_counts": {
+        "F": 3,
+        "B": 3
+      },
+      "bad_book_faces": 0,
+      "type": "no1",
+      "tiers": 6
+    },
+    "5F-C62": {
+      "parts": 6,
+      "face_counts": {
+        "F": 3,
+        "B": 3
+      },
+      "bad_book_faces": 0,
+      "type": "no1",
+      "tiers": 6
+    }
+  },
+  "green_parent_remnants": [],
+  "new_no3_columns": 32,
+  "floor_z_m": 18.0,
+  "wall_top_z_m": 20.8,
+  "failures": []
+}
