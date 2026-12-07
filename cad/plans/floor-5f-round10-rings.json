@@ -1,0 +1,24 @@
+[
+  {
+    "shelf_id": "5F-C101",
+    "columns": 10,
+    "radius_m": 2.374,
+    "depth_m": 0.35,
+    "span_deg": 27.0,
+    "arc_length_m": 1.1187211439433253,
+    "gap_center_plan_deg": 25.615484320642167,
+    "gap_span_deg": 90.0,
+    "parts": 10
+  },
+  {
+    "shelf_id": "5F-C102",
+    "columns": 8,
+    "radius_m": 1.9,
+    "depth_m": 0.35,
+    "span_deg": 33.75,
+    "arc_length_m": 1.1191923828413637,
+    "gap_center_plan_deg": 154.38451567935783,
+    "gap_span_deg": 90.0,
+    "parts": 8
+  }
+]

@@ -66,6 +66,9 @@ SHOW_DOME = FLOOR.get("details", {}).get("show_dome", True)
 SHOW_PLANTS = FLOOR.get("details", {}).get("show_plants", True)
 SHOW_DOORS = FLOOR.get("details", {}).get("show_doors", True)
 ROOFS = FLOOR.get("details", {}).get("roofs", [])
+ROOM_BLOCKS = FLOOR.get("details", {}).get("room_blocks", [])
+INTERIOR_WALLS = FLOOR.get("details", {}).get("interior_walls", [])
+ROOM_BLOCK_COLLECTION = FLOOR.get("details", {}).get("room_block_collection", "Room_Blocks")
 
 
 def to_blender(plan):
@@ -214,6 +217,32 @@ def add_ring(verts, faces, cx, cy, r_in, r_out, z0, z1, segments=64):
         faces.append((idx(0, 0, i), idx(0, 0, j), idx(0, 1, j), idx(0, 1, i)))  # bottom
         faces.append((idx(0, 0, i), idx(1, 0, i), idx(1, 0, j), idx(0, 0, j)))  # inner
         faces.append((idx(0, 1, i), idx(0, 1, j), idx(1, 1, j), idx(1, 1, i)))  # outer
+
+
+def add_arc_sector(verts, faces, cx, cy, r_in, r_out, a0, a1, z0, z1, segments=12):
+    """closed annular sector prism between angles a0..a1 (radians)."""
+    r_in, r_out = min(r_in, r_out), max(r_in, r_out)
+    z0, z1 = min(z0, z1), max(z0, z1)
+    segments = max(1, int(segments))
+    n = segments + 1
+    base = len(verts)
+    for z in (z0, z1):
+        for r in (r_in, r_out):
+            for i in range(n):
+                a = a0 + (a1 - a0) * i / segments
+                verts.append((cx + r * math.cos(a), cy + r * math.sin(a), z))
+
+    def idx(level, side, i):
+        return base + level * 2 * n + side * n + i
+
+    for i in range(segments):
+        j = i + 1
+        faces.append((idx(1, 0, i), idx(1, 1, i), idx(1, 1, j), idx(1, 0, j)))
+        faces.append((idx(0, 0, i), idx(0, 0, j), idx(0, 1, j), idx(0, 1, i)))
+        faces.append((idx(0, 0, i), idx(1, 0, i), idx(1, 0, j), idx(0, 0, j)))
+        faces.append((idx(0, 1, i), idx(0, 1, j), idx(1, 1, j), idx(1, 1, i)))
+    faces.append((idx(0, 0, 0), idx(0, 1, 0), idx(1, 1, 0), idx(1, 0, 0)))
+    faces.append((idx(0, 1, segments), idx(0, 0, segments), idx(1, 0, segments), idx(1, 1, segments)))
 
 
 def add_wall_box(verts, faces, p0, p1, thickness_m, height_m, z0=0.0):
@@ -578,6 +607,10 @@ def shelf_wall_side(shelf):
     stype = shelf.get("type")
     if stype in ("curved-classic", "ring"):
         return 0.0
+    # round-6 data records the wall side explicitly (computed in
+    # tools/cad/refine_5f_interior.py from the CAD door/wall layout)
+    if shelf.get("wall_side"):
+        return float(shelf["wall_side"])
     if stype == "classic-long":
         # north long wall of the classical reading room: books open south
         return 1.0
@@ -769,7 +802,8 @@ def build_no3(bm, shelf, rng):
             x0 = -length / 2 + k * bw + 0.03
             x1 = -length / 2 + (k + 1) * bw - 0.03
             add_book_row_straight(bm, rng, MAT["books"], x0, x1, f * (depth / 2 - 0.03), -f, z, max_h)
-    bm.box(charcoal, -length / 2, -depth / 2 - 0.004, length / 2, depth / 2 + 0.004, height, height + 0.02)
+    bm.box(charcoal, -length / 2, min(wall * depth / 2, f * (depth / 2 + 0.004)),
+           length / 2, max(wall * depth / 2, f * (depth / 2 + 0.004)), height, height + 0.02)
 
 
 def build_classic(bm, shelf, rng):
@@ -841,37 +875,43 @@ def build_classic(bm, shelf, rng):
 
 
 def build_curved_classic(bm, shelf, rng):
-    """微弧形古典书架: single-sided arc-swept walnut unit, 2.70 m."""
+    """微弧形古典书架: single-sided arc-swept walnut unit, 2.70 m.
+
+    Round-6 layout: the unit backs onto the curved corridor wall
+    (r = arc.radius_m) and its book spines face inward, towards the atrium.
+    """
     arc = shelf["arc"]
-    radius = float(arc["radius_m"])
+    radius = float(arc["radius_m"])  # wall inner face radius (13.8 m)
     depth = float(shelf["depth_m"])
+    gap = float(shelf.get("wall_gap_mm", 8.0)) / 1000.0
     bays = max(1, int(shelf["bays"]))
     tiers = max(1, int(shelf["tiers"]))
     height = 2.70
     span = math.radians(float(arc["span_deg"]))
     half = span / 2.0
     cx, cy = -radius, 0.0
+    r_back = radius - gap  # back panel sits against the wall
+    r_front = r_back - depth  # open face towards the atrium
     segments = max(6, 3 * bays)
     walnut, dark, shelf_wood = MAT["wood_panel"], MAT["walnut_dark"], MAT["wood_shelf"]
-    r_back = radius - depth
-    # curved back panel (atrium side)
-    bm.arc_sector(dark, cx, cy, r_back, r_back + 0.02, -half, half, 0.0, height, segments)
+    # curved back panel (wall side)
+    bm.arc_sector(dark, cx, cy, r_back - 0.02, r_back, -half, half, 0.0, height, segments)
     # curved plinth, stepped
-    bm.arc_sector(walnut, cx, cy, r_back - 0.03, radius + 0.02, -half, half, 0.0, 0.06, segments)
-    bm.arc_sector(walnut, cx, cy, r_back, radius - 0.01, -half, half, 0.06, 0.16, segments)
+    bm.arc_sector(walnut, cx, cy, r_front - 0.03, r_back, -half, half, 0.0, 0.06, segments)
+    bm.arc_sector(walnut, cx, cy, r_front, r_back, -half, half, 0.06, 0.16, segments)
     # curved shelf boards
     step = (height - 0.28 - 0.16) / tiers
     levels = []
     for i in range(tiers):
         z = 0.16 + i * step
         levels.append(z)
-        bm.arc_sector(shelf_wood, cx, cy, r_back + 0.02, radius, -half, half, z - 0.02, z, segments)
+        bm.arc_sector(shelf_wood, cx, cy, r_front, r_back - 0.02, -half, half, z - 0.02, z, segments)
     # radial divisions and end panels
     for k in range(bays + 1):
         ang = -half + span * k / bays
         thickness = 0.02 if k in (0, bays) else 0.012
-        bm.arc_box(walnut, cx, cy, ang, r_back + 0.02, radius - 0.01, -thickness, thickness, 0.16, height - 0.02)
-    # books standing radially, spines towards the arc outside
+        bm.arc_box(walnut, cx, cy, ang, r_front, r_back - 0.01, -thickness, thickness, 0.16, height - 0.02)
+    # books stand on the boards with their spines at the open (atrium) face
     delta = span / bays
     pad = 0.035 / max(0.5, radius - 0.1)
     max_h = min(0.27, step - 0.05)
@@ -879,17 +919,18 @@ def build_curved_classic(bm, shelf, rng):
         a0 = -half + k * delta + pad
         a1 = -half + (k + 1) * delta - pad
         for z in levels:
-            add_book_row_arc(bm, rng, MAT["classic_books"], cx, cy, a0, a1, radius - 0.02, -1.0, z, max_h)
-    # curved stepped cornice
+            add_book_row_arc(bm, rng, MAT["classic_books"], cx, cy, a0, a1, r_front + 0.02, 1.0, z, max_h)
+    # curved stepped cornice projecting over the open face
     for out, z0, z1 in ((0.02, height - 0.16, height - 0.10), (0.05, height - 0.10, height - 0.04), (0.08, height - 0.04, height)):
-        bm.arc_sector(walnut, cx, cy, r_back - 0.01, radius + out, -half, half, z0, z1, segments)
+        bm.arc_sector(walnut, cx, cy, r_front - out, r_back, -half, half, z0, z1, segments)
     # thin brass picture-light bar + emissive strip under the cornice
-    bm.arc_sector(MAT["brass"], cx, cy, radius - 0.17, radius - 0.12, -half, half, height - 0.26, height - 0.22, segments)
-    bm.arc_sector(MAT["picture_light"], cx, cy, radius - 0.16, radius - 0.125, -half, half, height - 0.22, height - 0.205, segments)
+    bm.arc_sector(MAT["brass"], cx, cy, r_front + 0.12, r_front + 0.17, -half, half, height - 0.26, height - 0.22, segments)
+    bm.arc_sector(MAT["picture_light"], cx, cy, r_front + 0.12, r_front + 0.155, -half, half, height - 0.22, height - 0.205, segments)
 
 
 def build_ring(bm, shelf, rng):
-    """环形书柜: 1.05 m full ring, dark body, open faces inward."""
+    """环形书柜: 1.05 m full ring; spines face the outer walkway, back panel
+    faces the ring centre."""
     arc = shelf["arc"]
     radius = float(arc["radius_m"])
     depth = float(shelf["depth_m"])
@@ -902,21 +943,22 @@ def build_ring(bm, shelf, rng):
     for i in range(8):
         a = 2 * math.pi * (i + 0.5) / 8
         bm.cylinder(MAT["white_metal"], (radius - 0.18) * math.cos(a), (radius - 0.18) * math.sin(a), 0.0, 0.06, 0.045, 8)
-    # body base band, solid outer back panel
+    # body base band
     bm.ring(charcoal, r_in, radius, 0.06, 0.10, 48)
-    bm.ring(charcoal, radius - 0.02, radius, 0.06, 1.00, 48)
+    # solid inner back panel, visible from the ring centre
+    bm.ring(charcoal, r_in, r_in + 0.02, 0.06, 1.00, 48)
     # three book tiers
     step = 0.28
     levels = []
     for i in range(tiers):
         z = 0.12 + i * step
         levels.append(z)
-        bm.ring(charcoal, r_in, radius - 0.01, z - 0.02, z, 48)
+        bm.ring(charcoal, r_in + 0.01, radius, z - 0.02, z, 48)
     # radial dividers
     for k in range(bays):
         ang = 2 * math.pi * k / bays
-        bm.arc_box(charcoal, 0.0, 0.0, ang, r_in, radius - 0.02, -0.012, 0.012, 0.06, 1.00)
-    # books facing the ring centre
+        bm.arc_box(charcoal, 0.0, 0.0, ang, r_in + 0.01, radius - 0.02, -0.012, 0.012, 0.06, 1.00)
+    # books facing the outer walkway (spines at the outer radius)
     delta = 2 * math.pi / bays
     pad = 0.04 / max(0.5, radius - 0.1)
     max_h = min(0.27, step - 0.06)
@@ -924,9 +966,9 @@ def build_ring(bm, shelf, rng):
         a0 = k * delta + pad
         a1 = (k + 1) * delta - pad
         for z in levels:
-            add_book_row_arc(bm, rng, MAT["books"], 0.0, 0.0, a0, a1, r_in + 0.02, 1.0, z, max_h)
+            add_book_row_arc(bm, rng, MAT["books"], 0.0, 0.0, a0, a1, radius - 0.02, -1.0, z, max_h)
     # overhanging flat annular countertop
-    bm.ring(charcoal, r_in - 0.06, radius + 0.06, 0.99, height, 48)
+    bm.ring(charcoal, r_in - 0.02, radius + 0.06, 0.99, height, 48)
 
 
 def build_ring_nook(shelf_id, collection, node):
@@ -1209,15 +1251,83 @@ def build():
         skirt = add_mesh_object("Wall_Skirting", skirt_v, skirt_f, wood_panel, collection, {"kind": "skirting", "floor_id": FLOOR_ID})
         parent_to(skirt, wall_group)
 
-    # ---- enclosed rooms become simple massing blocks ---------------------
-    if ROOFS:
+    # ---- interior wall linings (classical room exterior face, atrium ring) --
+    if INTERIOR_WALLS:
         from mathutils.geometry import tessellate_polygon as _tess
-        room_group = add_empty("Room_Blocks", collection, extras={"kind": "room_blocks", "floor_id": FLOOR_ID})
+        iw_group = add_empty(
+            "Interior_Walls", collection,
+            extras={"kind": "interior_walls", "floor_id": FLOOR_ID},
+        )
+        parent_to(iw_group, floor)
+        for spec in INTERIOR_WALLS:
+            height = float(spec.get("height_m", 2.8))
+            wall_id = spec.get("id", "Interior_Wall")
+            if spec.get("kind") == "classic-north":
+                poly = [to_blender(p) for p in spec["outline"]]
+                cleaned = []
+                for p in poly:
+                    if not cleaned or math.hypot(p[0] - cleaned[-1][0], p[1] - cleaned[-1][1]) > 1e-4:
+                        cleaned.append(p)
+                while len(cleaned) > 1 and math.hypot(
+                    cleaned[0][0] - cleaned[-1][0], cleaned[0][1] - cleaned[-1][1]
+                ) < 1e-4:
+                    cleaned.pop()
+                if len(cleaned) < 3:
+                    continue
+                area2 = sum(
+                    cleaned[i][0] * cleaned[(i + 1) % len(cleaned)][1]
+                    - cleaned[(i + 1) % len(cleaned)][0] * cleaned[i][1]
+                    for i in range(len(cleaned))
+                )
+                if area2 < 0:
+                    cleaned.reverse()
+                tris = _tess([cleaned])
+                if not tris:
+                    continue
+                n = len(cleaned)
+                verts = [(x, y, height) for x, y in cleaned] + [(x, y, 0.0) for x, y in cleaned]
+                faces = []
+                for a, b, c in tris:
+                    faces.append((a, b, c))
+                    faces.append((n + c, n + b, n + a))
+                for i in range(n):
+                    j = (i + 1) % n
+                    faces.append((i, j, n + j, n + i))
+                obj = add_mesh_object(
+                    wall_id, verts, faces, wood_panel, collection,
+                    {"kind": "interior_wall", "floor_id": FLOOR_ID, "wall_id": wall_id},
+                )
+                parent_to(obj, iw_group)
+            elif spec.get("kind") == "atrium-ring":
+                center = to_blender(spec["center"])
+                r_in = float(spec["r_in_mm"]) * SCALE
+                r_out = float(spec["r_out_mm"]) * SCALE
+                for arc_index, arc in enumerate(spec.get("arcs", [])):
+                    a0 = math.radians(-float(arc["start_deg"]) - float(arc["span_deg"]))
+                    a1 = math.radians(-float(arc["start_deg"]))
+                    verts, faces = [], []
+                    add_arc_sector(verts, faces, center[0], center[1], r_in, r_out, a0, a1, 0.0, height, 16)
+                    obj = add_mesh_object(
+                        f"{wall_id}_{arc_index:02d}", verts, faces, wood_panel, collection,
+                        {
+                            "kind": "interior_wall", "floor_id": FLOOR_ID, "wall_id": wall_id,
+                            "start_deg": float(arc["start_deg"]), "span_deg": float(arc["span_deg"]),
+                        },
+                    )
+                    parent_to(obj, iw_group)
+
+    # ---- enclosed rooms become per-room massing blocks -------------------
+    if ROOM_BLOCKS:
+        from mathutils.geometry import tessellate_polygon as _tess
+        room_collection = bpy.data.collections.new(ROOM_BLOCK_COLLECTION)
+        collection.children.link(room_collection)
+        room_group = add_empty(
+            "Room_Blocks", room_collection,
+            extras={"kind": "room_blocks", "floor_id": FLOOR_ID, "collection": ROOM_BLOCK_COLLECTION},
+        )
         parent_to(room_group, floor)
-        rv, rf = [], []
-        for roof_index, roof in enumerate(ROOFS):
-            poly = [to_blender(p) for p in roof["outline"]]
-            # drop duplicated closing points / near-identical vertices
+        for block_index, block in enumerate(ROOM_BLOCKS):
+            poly = [to_blender(p) for p in block["outline"]]
             cleaned = []
             for p in poly:
                 if not cleaned or math.hypot(p[0] - cleaned[-1][0], p[1] - cleaned[-1][1]) > 1e-4:
@@ -1235,32 +1345,35 @@ def build():
             )
             if area2 < 0:
                 cleaned.reverse()
-            poly = cleaned
-            tris = _tess([poly])
+            tris = _tess([cleaned])
             if not tris:
                 continue
-            # neighbouring massing blocks sometimes overlap; nudge each top by a
-            # sub-millimetre amount so the coplanar caps do not z-fight.
-            z0 = 0.02
-            z1 = float(roof.get("height_m", 2.8)) - 0.0009 * roof_index
-            n = len(poly)
-            base = len(rv)
-            for x, y in poly:
-                rv.append((x, y, z1))
-            for x, y in poly:
-                rv.append((x, y, z0))
+            # solid mass from the slab (z=0) to the storey height (2.8 m); a
+            # 0.7 mm per-block step (<20 mm total) keeps overlapping coplanar
+            # caps from z-fighting without leaving the storey height
+            z0 = 0.0
+            z1 = float(block.get("height_m", 2.8)) - 0.0007 * block_index
+            n = len(cleaned)
+            verts = [(x, y, z1) for x, y in cleaned] + [(x, y, z0) for x, y in cleaned]
+            faces = []
             for a, b, c in tris:
-                rf.append((base + a, base + b, base + c))
-                rf.append((base + n + c, base + n + b, base + n + a))
+                faces.append((a, b, c))
+                faces.append((n + c, n + b, n + a))
             for i in range(n):
                 j = (i + 1) % n
-                rf.append((base + i, base + j, base + n + j, base + n + i))
-        if rv:
-            blocks_obj = add_mesh_object(
-                "Room_Blocks_mesh", rv, rf, plaster_mat, collection,
-                {"kind": "room_block", "floor_id": FLOOR_ID},
+                faces.append((i, j, n + j, n + i))
+            obj = add_mesh_object(
+                block["room_id"], verts, faces, plaster_mat, room_collection,
+                {
+                    "kind": "room_block",
+                    "floor_id": FLOOR_ID,
+                    "room_id": block["room_id"],
+                    "room_name": block.get("room_name", block["room_id"]),
+                    "area_m2": block.get("area_m2"),
+                    "height_m": block.get("height_m", 2.8),
+                },
             )
-            parent_to(blocks_obj, room_group)
+            parent_to(obj, room_group)
 
     # ---- atrium: brass + wood railing, stone floor inlay -----------------
     if has_atrium:
@@ -1409,6 +1522,14 @@ def build():
         if stype:
             extras["type"] = stype
             extras["type_name"] = shelf.get("type_name", "")
+        if shelf.get("wall_mount"):
+            extras["wall_mount"] = True
+            extras["wall_gap_mm"] = float(shelf.get("wall_gap_mm", 0.0))
+            attach = shelf.get("attach") or {}
+            if attach.get("kind"):
+                extras["attach_kind"] = attach["kind"]
+            if attach.get("ref"):
+                extras["attach_ref"] = attach["ref"]
         parent = add_empty(
             shelf["shelf_id"], collection, location=(bx, by, 0.0),
             rotation_z=-math.radians(shelf["rotation_deg"]),
