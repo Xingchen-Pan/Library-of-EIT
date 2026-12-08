@@ -14,12 +14,12 @@
   "floors": [
     {
       "floor_id": "2F",
-      "name": "二层",
+      "name": "二层中庭研习大厅",
       "elevation_m": 5.4,
       "glb_url": "./floor-2f.glb",
       "plan": {
         "image_url": "./floor-2f.plan.svg",
-        "view_box": [6300, 12900, 73800, 73200],
+        "view_box": [26350, 32650, 33700, 33700],
         "units": "mm",
         "north": "up"
       },
@@ -33,222 +33,780 @@
           "up": "+Y"
         }
       },
-      "shelves": [],
-      "entrances": [
+      "shelves": [
         {
-          "entrance_id": "2F-ENTRANCE-01",
-          "kind": "main-entrance",
-          "node": "EIT-Library/2F/Entrances/2F-ENTRANCE-01",
-          "plan": [43200, 16475],
-          "model": [0, 5.4, -33.025],
-          "width_m": 10.7
+          "shelf_id": "2F-R1-01",
+          "section": "中庭研习大厅 · 第一圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行6列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 4.4275,
+            "start_deg": 278.1185,
+            "span_deg": 73.7631,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R1-01",
+          "plan": [46330.7, 46369.3],
+          "model": [3.1307, 5.4, -3.1307],
+          "length_m": 5.7,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 315
+        },
+        {
+          "shelf_id": "2F-R1-02",
+          "section": "中庭研习大厅 · 第一圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行6列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 4.4275,
+            "start_deg": 8.1185,
+            "span_deg": 73.7631,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R1-02",
+          "plan": [46330.7, 52630.7],
+          "model": [3.1307, 5.4, 3.1307],
+          "length_m": 5.7,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 45
+        },
+        {
+          "shelf_id": "2F-R1-03",
+          "section": "中庭研习大厅 · 第一圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行6列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 4.4275,
+            "start_deg": 98.1185,
+            "span_deg": 73.7631,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R1-03",
+          "plan": [40069.3, 52630.7],
+          "model": [-3.1307, 5.4, 3.1307],
+          "length_m": 5.7,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 135
+        },
+        {
+          "shelf_id": "2F-R1-04",
+          "section": "中庭研习大厅 · 第一圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行6列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 4.4275,
+            "start_deg": 188.1185,
+            "span_deg": 73.7631,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R1-04",
+          "plan": [40069.3, 46369.3],
+          "model": [-3.1307, 5.4, -3.1307],
+          "length_m": 5.7,
+          "depth_m": 0.45,
+          "bays": 6,
+          "rotation_deg": 225
+        },
+        {
+          "shelf_id": "2F-R2-01",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 285.5956,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-01",
+          "plan": [47047.8, 42712.3],
+          "model": [3.8478, 5.4, -6.7877],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 299.5478
+        },
+        {
+          "shelf_id": "2F-R2-02",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 316.5,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-02",
+          "plan": [49987.7, 45652.2],
+          "model": [6.7877, 5.4, -3.8478],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 330.4522
+        },
+        {
+          "shelf_id": "2F-R2-03",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 15.5956,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-03",
+          "plan": [49987.7, 53347.8],
+          "model": [6.7877, 5.4, 3.8478],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 29.5478
+        },
+        {
+          "shelf_id": "2F-R2-04",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 46.5,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-04",
+          "plan": [47047.8, 56287.7],
+          "model": [3.8478, 5.4, 6.7877],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 60.4522
+        },
+        {
+          "shelf_id": "2F-R2-05",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 105.5956,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-05",
+          "plan": [39352.2, 56287.7],
+          "model": [-3.8478, 5.4, 6.7877],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 119.5478
+        },
+        {
+          "shelf_id": "2F-R2-06",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 136.5,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-06",
+          "plan": [36412.3, 53347.8],
+          "model": [-6.7877, 5.4, 3.8478],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 150.4522
+        },
+        {
+          "shelf_id": "2F-R2-07",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 195.5956,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-07",
+          "plan": [36412.3, 45652.2],
+          "model": [-6.7877, 5.4, -3.8478],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 209.5478
+        },
+        {
+          "shelf_id": "2F-R2-08",
+          "section": "中庭研习大厅 · 第二圈书架",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（3行4列）",
+          "tiers": 3,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 7.8025,
+            "start_deg": 226.5,
+            "span_deg": 27.9044,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R2-08",
+          "plan": [39352.2, 42712.3],
+          "model": [-3.8478, 5.4, -6.7877],
+          "length_m": 3.8,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 240.4522
+        },
+        {
+          "shelf_id": "2F-R3-01",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 300.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-01",
+          "plan": [49577.5, 40722.2],
+          "model": [6.3775, 5.4, -8.7778],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 306
+        },
+        {
+          "shelf_id": "2F-R3-02",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 318.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-02",
+          "plan": [51977.8, 43122.5],
+          "model": [8.7778, 5.4, -6.3775],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 324
+        },
+        {
+          "shelf_id": "2F-R3-03",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 336.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-03",
+          "plan": [53519, 46147.2],
+          "model": [10.319, 5.4, -3.3528],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 342
+        },
+        {
+          "shelf_id": "2F-R3-04",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 30.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-04",
+          "plan": [51977.8, 55877.5],
+          "model": [8.7778, 5.4, 6.3775],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 36
+        },
+        {
+          "shelf_id": "2F-R3-05",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 48.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-05",
+          "plan": [49577.5, 58277.8],
+          "model": [6.3775, 5.4, 8.7778],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 54
+        },
+        {
+          "shelf_id": "2F-R3-06",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 66.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-06",
+          "plan": [46552.8, 59819],
+          "model": [3.3528, 5.4, 10.319],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 72
+        },
+        {
+          "shelf_id": "2F-R3-07",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 120.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-07",
+          "plan": [36822.5, 58277.8],
+          "model": [-6.3775, 5.4, 8.7778],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 126
+        },
+        {
+          "shelf_id": "2F-R3-08",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 138.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-08",
+          "plan": [34422.2, 55877.5],
+          "model": [-8.7778, 5.4, 6.3775],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 144
+        },
+        {
+          "shelf_id": "2F-R3-09",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 156.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-09",
+          "plan": [32881, 52852.8],
+          "model": [-10.319, 5.4, 3.3528],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 162
+        },
+        {
+          "shelf_id": "2F-R3-10",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 192.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-10",
+          "plan": [32881, 46147.2],
+          "model": [-10.319, 5.4, -3.3528],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 198
+        },
+        {
+          "shelf_id": "2F-R3-11",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 210.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-11",
+          "plan": [34422.2, 43122.5],
+          "model": [-8.7778, 5.4, -6.3775],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 216
+        },
+        {
+          "shelf_id": "2F-R3-12",
+          "section": "中庭研习大厅 · 第三圈书架（拱券下）",
+          "type": "arc-low",
+          "type_name": "微弧形古典书架（2行2列）",
+          "tiers": 2,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 10.85,
+            "start_deg": 228.9833,
+            "span_deg": 10.0334,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-R3-12",
+          "plan": [36822.5, 40722.2],
+          "model": [-6.3775, 5.4, -8.7778],
+          "length_m": 1.9,
+          "depth_m": 0.4,
+          "bays": 2,
+          "rotation_deg": 234
+        },
+        {
+          "shelf_id": "2F-W1-01",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层2列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 295.9974,
+            "span_deg": 8.7252,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-01",
+          "plan": [50169.9, 37601.1],
+          "model": [6.9699, 5.4, -11.8989],
+          "length_m": 2.1,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 300.36
+        },
+        {
+          "shelf_id": "2F-W1-02",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 325.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-02",
+          "plan": [55594.4, 43454.9],
+          "model": [12.3944, 5.4, -6.0451],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 334
+        },
+        {
+          "shelf_id": "2F-W1-03",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 17.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-03",
+          "plan": [55594.4, 55545.1],
+          "model": [12.3944, 5.4, 6.0451],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 26
+        },
+        {
+          "shelf_id": "2F-W1-04",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 55.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-04",
+          "plan": [49245.1, 61894.4],
+          "model": [6.0451, 5.4, 12.3944],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 64
+        },
+        {
+          "shelf_id": "2F-W1-05",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 107.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-05",
+          "plan": [37154.9, 61894.4],
+          "model": [-6.0451, 5.4, 12.3944],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 116
+        },
+        {
+          "shelf_id": "2F-W1-06",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 145.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-06",
+          "plan": [30805.6, 55545.1],
+          "model": [-12.3944, 5.4, 6.0451],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 154
+        },
+        {
+          "shelf_id": "2F-W1-07",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层4列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 197.2748,
+            "span_deg": 17.4505,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-07",
+          "plan": [30805.6, 43454.9],
+          "model": [-12.3944, 5.4, -6.0451],
+          "length_m": 4.2,
+          "depth_m": 0.45,
+          "bays": 4,
+          "rotation_deg": 206
+        },
+        {
+          "shelf_id": "2F-W1-08",
+          "section": "中庭研习大厅 · 贴墙书架",
+          "type": "arc-wall",
+          "type_name": "贴墙微弧形古典书架（6层2列）",
+          "tiers": 6,
+          "double_sided": false,
+          "arc": {
+            "kind": "arc",
+            "center": [43200, 49500],
+            "radius_m": 13.79,
+            "start_deg": 235.2774,
+            "span_deg": 8.7252,
+            "facing": "inward"
+          },
+          "node": "EIT-Library/2F/Shelves/2F-W1-08",
+          "plan": [36230.1, 37601.1],
+          "model": [-6.9699, 5.4, -11.8989],
+          "length_m": 2.1,
+          "depth_m": 0.45,
+          "bays": 2,
+          "rotation_deg": 239.64
         }
       ],
-      "connectors": [
-        {
-          "connector_id": "2F-ELEV-01",
-          "kind": "freight-elevator",
-          "label": "客梯兼货梯",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-01",
-          "plan": [56186, 40458],
-          "model": [12.986, 5.4, -9.042]
-        },
-        {
-          "connector_id": "2F-ELEV-02",
-          "kind": "fire-elevator",
-          "label": "消防电梯",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-02",
-          "plan": [56680, 40508],
-          "model": [13.48, 5.4, -8.992]
-        },
-        {
-          "connector_id": "2F-ELEV-03",
-          "kind": "fire-elevator",
-          "label": "无障碍消防电梯",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-03",
-          "plan": [33929, 63215],
-          "model": [-9.271, 5.4, 13.715]
-        },
-        {
-          "connector_id": "2F-ELEV-DT1",
-          "kind": "elevator",
-          "label": "DT1",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT1",
-          "plan": [23735, 45359],
-          "model": [-19.465, 5.4, -4.141]
-        },
-        {
-          "connector_id": "2F-ELEV-DT2",
-          "kind": "elevator",
-          "label": "DT2",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT2",
-          "plan": [26825, 45388],
-          "model": [-16.375, 5.4, -4.112]
-        },
-        {
-          "connector_id": "2F-ELEV-DT3",
-          "kind": "elevator",
-          "label": "DT3",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT3",
-          "plan": [59327, 45330],
-          "model": [16.127, 5.4, -4.17]
-        },
-        {
-          "connector_id": "2F-ELEV-DT4",
-          "kind": "elevator",
-          "label": "DT4",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT4",
-          "plan": [62115, 45344],
-          "model": [18.915, 5.4, -4.156]
-        },
-        {
-          "connector_id": "2F-ELEV-DT5",
-          "kind": "elevator",
-          "label": "DT5",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT5",
-          "plan": [34130, 63114],
-          "model": [-9.07, 5.4, 13.614]
-        },
-        {
-          "connector_id": "2F-ELEV-DT6",
-          "kind": "elevator",
-          "label": "DT6",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT6",
-          "plan": [56847, 41031],
-          "model": [13.647, 5.4, -8.469]
-        },
-        {
-          "connector_id": "2F-ELEV-DT7",
-          "kind": "elevator",
-          "label": "DT7",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT7",
-          "plan": [26825, 52659],
-          "model": [-16.375, 5.4, 3.159]
-        },
-        {
-          "connector_id": "2F-ELEV-DT8",
-          "kind": "elevator",
-          "label": "DT8",
-          "node": "EIT-Library/2F/Connectors/2F-ELEV-DT8",
-          "plan": [59153, 52824],
-          "model": [15.953, 5.4, 3.324]
-        },
-        {
-          "connector_id": "2F-STAIR-LT1",
-          "kind": "stair",
-          "label": "LT1",
-          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT1",
-          "plan": [29434, 58628],
-          "model": [-13.766, 5.4, 9.128]
-        },
-        {
-          "connector_id": "2F-STAIR-LT2",
-          "kind": "stair",
-          "label": "LT2",
-          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT2",
-          "plan": [58737, 55848],
-          "model": [15.537, 5.4, 6.348]
-        },
-        {
-          "connector_id": "2F-STAIR-LT3",
-          "kind": "stair",
-          "label": "LT3",
-          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT3",
-          "plan": [33713, 35960],
-          "model": [-9.487, 5.4, -13.54]
-        },
-        {
-          "connector_id": "2F-STAIR-LT4",
-          "kind": "stair",
-          "label": "LT4",
-          "node": "EIT-Library/2F/Connectors/2F-STAIR-LT4",
-          "plan": [52390, 36161],
-          "model": [9.19, 5.4, -13.339]
-        }
-      ],
+      "entrances": [],
+      "connectors": [],
       "areas": [
         {
-          "name": "展览空间",
-          "plan": [42789, 22447],
-          "area_m2": 880
-        },
-        {
-          "name": "杂物间",
-          "plan": [28581, 40451]
-        },
-        {
-          "name": "研习大厅",
-          "plan": [42799, 45614],
-          "area_m2": 400
-        },
-        {
-          "name": "休息区",
-          "plan": [14865, 47186]
-        },
-        {
-          "name": "储藏间",
-          "plan": [24052, 55753]
-        },
-        {
-          "name": "储藏",
-          "plan": [24052, 55753]
-        },
-        {
-          "name": "茶水间",
-          "plan": [54624, 60850],
-          "area_m2": 3.5
-        },
-        {
-          "name": "女卫",
-          "plan": [59512, 60850],
-          "area_m2": 20
-        },
-        {
-          "name": "水管井",
-          "plan": [60988, 62831]
-        },
-        {
-          "name": "无障碍",
-          "plan": [58630, 63710],
-          "area_m2": 5.2
-        },
-        {
-          "name": "男卫",
-          "plan": [52879, 64994],
-          "area_m2": 23
-        },
-        {
-          "name": "工具间",
-          "plan": [31774, 65826]
+          "name": "中庭研习大厅",
+          "plan": [43200, 49500],
+          "area_m2": 646.9
         }
       ],
       "calibration": {
         "tolerance_m": 0.05,
         "method": "从优化后 GLB 的可拾取节点与楼板网格回算三维位置，与二维底图变换比较；实馆现场复核待外部条件。",
-        "control_area_m2": 595.5161,
+        "control_area_m2": 87.1611,
         "points": [
           {
-            "id": "CP-1",
-            "feature": "entrance:2F-ENTRANCE-01",
-            "plan": [43200, 16475],
-            "expected_model": [0, 5.4, -33.025],
-            "measured_model": [0, 5.4, -33.025],
+            "id": "CP1",
+            "feature": "shelf:2F-R1-01",
+            "plan": [46330.7, 46369.3],
+            "expected_model": [3.1307, 5.4, -3.1307],
+            "measured_model": [3.1307, 5.4, -3.1307],
             "error_m": 0
           },
           {
-            "id": "CP-2",
-            "feature": "connector:2F-ELEV-02",
-            "plan": [56680, 40508],
-            "expected_model": [13.48, 5.4, -8.992],
-            "measured_model": [13.48, 5.4, -8.992],
+            "id": "CP2",
+            "feature": "shelf:2F-R2-05",
+            "plan": [39352.2, 56287.7],
+            "expected_model": [-3.8478, 5.4, 6.7877],
+            "measured_model": [-3.8478, 5.4, 6.7877],
             "error_m": 0
           },
           {
-            "id": "CP-3",
-            "feature": "slab:corner-0",
-            "plan": [8800, 43500],
-            "expected_model": [-34.4, 5.4, -6],
-            "measured_model": [-34.4, 5.4, -6],
+            "id": "CP3",
+            "feature": "shelf:2F-W1-07",
+            "plan": [30805.6, 43454.9],
+            "expected_model": [-12.3944, 5.4, -6.0451],
+            "measured_model": [-12.3944, 5.4, -6.0451],
             "error_m": 0
           }
         ]

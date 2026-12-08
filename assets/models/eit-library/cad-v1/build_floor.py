@@ -548,6 +548,23 @@ class ShelfMesh:
         ])
         self._mats(material, 6)
 
+    def tube(self, material, p0, p1, radius, segments=8):
+        start = len(self.faces)
+        add_tube(self.verts, self.faces, p0, p1, radius, segments)
+        self._mats(material, len(self.faces) - start)
+
+    def quad(self, material, p0, p1, p2, p3):
+        base = len(self.verts)
+        self.verts.extend([p0, p1, p2, p3])
+        self.faces.append((base, base + 1, base + 2, base + 3))
+        self._mats(material, 1)
+
+    def tri(self, material, p0, p1, p2):
+        base = len(self.verts)
+        self.verts.extend([p0, p1, p2])
+        self.faces.append((base, base + 1, base + 2))
+        self._mats(material, 1)
+
     def rot_box(self, material, cx, cy, angle, x0, y0, x1, y1, z0, z1):
         x0, x1 = min(x0, x1), max(x0, x1)
         y0, y1 = min(y0, y1), max(y0, y1)
@@ -875,7 +892,7 @@ def build_classic(bm, shelf, rng):
 
 
 def build_curved_classic(bm, shelf, rng):
-    """微弧形古典书架: single-sided arc-swept walnut unit, 2.70 m.
+    """微弧形古典书架: single-sided arc-swept walnut unit.
 
     Round-6 layout: the unit backs onto the curved corridor wall
     (r = arc.radius_m) and its book spines face inward, towards the atrium.
@@ -886,7 +903,8 @@ def build_curved_classic(bm, shelf, rng):
     gap = float(shelf.get("wall_gap_mm", 8.0)) / 1000.0
     bays = max(1, int(shelf["bays"]))
     tiers = max(1, int(shelf["tiers"]))
-    height = 2.70
+    height = float(shelf.get("height_m", 2.70))
+    book_pool = MAT["grey_books"] if shelf.get("book") == "grey" else MAT["classic_books"]
     span = math.radians(float(arc["span_deg"]))
     half = span / 2.0
     cx, cy = -radius, 0.0
@@ -919,7 +937,7 @@ def build_curved_classic(bm, shelf, rng):
         a0 = -half + k * delta + pad
         a1 = -half + (k + 1) * delta - pad
         for z in levels:
-            add_book_row_arc(bm, rng, MAT["classic_books"], cx, cy, a0, a1, r_front + 0.02, 1.0, z, max_h)
+            add_book_row_arc(bm, rng, book_pool, cx, cy, a0, a1, r_front + 0.02, 1.0, z, max_h)
     # curved stepped cornice projecting over the open face
     for out, z0, z1 in ((0.02, height - 0.16, height - 0.10), (0.05, height - 0.10, height - 0.04), (0.08, height - 0.04, height)):
         bm.arc_sector(walnut, cx, cy, r_front - out, r_back, -half, half, z0, z1, segments)
@@ -969,6 +987,793 @@ def build_ring(bm, shelf, rng):
             add_book_row_arc(bm, rng, MAT["books"], 0.0, 0.0, a0, a1, radius - 0.02, -1.0, z, max_h)
     # overhanging flat annular countertop
     bm.ring(charcoal, r_in - 0.02, radius + 0.06, 0.99, height, 48)
+
+
+def build_arc_low(bm, shelf, rng):
+    """微弧形古典书架 (low arc case): 2-3 book rows, thick overhanging top.
+
+    The unit stands free in the round study hall; its back is the arc at
+    `arc.radius_m` and its book spines face the atrium centre.
+    """
+    arc = shelf["arc"]
+    radius = float(arc["radius_m"])
+    depth = float(shelf["depth_m"])
+    bays = max(1, int(shelf["bays"]))
+    tiers = max(1, int(shelf["tiers"]))
+    height = float(shelf.get("height_m", 1.15))
+    span = math.radians(float(arc["span_deg"]))
+    half = span / 2.0
+    cx, cy = -radius, 0.0
+    r_back = radius
+    r_front = radius - depth
+    segments = max(8, 4 * bays)
+    walnut, dark, shelf_wood = MAT["wood_panel"], MAT["walnut_dark"], MAT["wood_shelf"]
+    # back panel and end cheeks
+    bm.arc_sector(dark, cx, cy, r_back - 0.02, r_back, -half, half, 0.0, height, segments)
+    for ang in (-half, half):
+        bm.arc_box(walnut, cx, cy, ang, r_front, r_back, -0.015, 0.015, 0.0, height)
+    # plinth: base rail, recessed panel, top rail
+    bm.arc_sector(walnut, cx, cy, r_front - 0.015, r_back, -half, half, 0.0, 0.06, segments)
+    bm.arc_sector(walnut, cx, cy, r_front + 0.02, r_back, -half, half, 0.06, 0.24, segments)
+    bm.arc_sector(walnut, cx, cy, r_front - 0.015, r_back, -half, half, 0.24, 0.28, segments)
+    for k in range(bays + 1):
+        ang = -half + span * k / bays
+        bm.arc_box(walnut, cx, cy, ang, r_front + 0.01, r_front + 0.05, -0.05, 0.05, 0.06, 0.24)
+    # book boards + top slab
+    step = (height - 0.28 - 0.06) / tiers
+    levels = []
+    for i in range(tiers):
+        z = 0.28 + i * step
+        levels.append(z)
+        bm.arc_sector(shelf_wood, cx, cy, r_front + 0.01, r_back - 0.02, -half, half, z - 0.022, z, segments)
+    bm.arc_sector(walnut, cx, cy, r_front - 0.055, r_back + 0.02, -half, half, height - 0.06, height - 0.02, segments)
+    bm.arc_sector(walnut, cx, cy, r_front - 0.065, r_back + 0.03, -half, half, height - 0.02, height, segments)
+    # bay pilasters with three reeded grooves on the face
+    for k in range(bays + 1):
+        ang = -half + span * k / bays
+        thickness = 0.025 if k in (0, bays) else 0.014
+        bm.arc_box(walnut, cx, cy, ang, r_front - 0.005, r_back - 0.01, -thickness, thickness, 0.28, height - 0.06)
+        bm.arc_box(walnut, cx, cy, ang, r_front - 0.02, r_front + 0.03, -0.032, 0.032, 0.28, height - 0.06)
+        for grooved in (-0.018, 0.0, 0.018):
+            bm.arc_box(dark, cx, cy, ang + grooved / max(0.6, radius - 0.2), r_front - 0.028,
+                       r_front - 0.02, -0.004, 0.004, 0.32, height - 0.10)
+    # books, spines at the open face
+    delta = span / bays
+    pad = 0.04 / max(0.6, radius - 0.2)
+    max_h = min(0.27, step - 0.05)
+    for k in range(bays):
+        a0 = -half + k * delta + pad
+        a1 = -half + (k + 1) * delta - pad
+        for z in levels:
+            add_book_row_arc(bm, rng, MAT["classic_books"], cx, cy, a0, a1, r_front + 0.03, 1.0, z, max_h)
+
+
+def build_arc_low_columns(shelf, rng):
+    """One ShelfMesh per bay of a low arc case (2F rings 1-3).
+
+    Splitting per column keeps the shelves editable/selectable by column like
+    the 5F units; neighbouring columns share the half-pilaster at the joint,
+    so the assembled case is watertight.
+    """
+    arc = shelf["arc"]
+    radius = float(arc["radius_m"])
+    depth = float(shelf["depth_m"])
+    bays = max(1, int(shelf["bays"]))
+    tiers = max(1, int(shelf["tiers"]))
+    height = float(shelf.get("height_m", 1.15))
+    span = math.radians(float(arc["span_deg"]))
+    half = span / 2.0
+    sub = span / bays
+    cx, cy = -radius, 0.0
+    r_back = radius
+    r_front = radius - depth
+    walnut, dark, shelf_wood = MAT["wood_panel"], MAT["walnut_dark"], MAT["wood_shelf"]
+    step = (height - 0.28 - 0.06) / tiers
+    levels = [0.28 + i * step for i in range(tiers)]
+    meshes = []
+    for k in range(bays):
+        bm = ShelfMesh()
+        a0 = -half + k * sub
+        a1 = a0 + sub
+        seg = max(3, int(round(20 / bays)))
+        bm.arc_sector(dark, cx, cy, r_back - 0.02, r_back, a0, a1, 0.0, height, seg)
+        bm.arc_sector(walnut, cx, cy, r_front - 0.015, r_back, a0, a1, 0.0, 0.06, seg)
+        bm.arc_sector(walnut, cx, cy, r_front + 0.02, r_back, a0, a1, 0.06, 0.24, seg)
+        bm.arc_sector(walnut, cx, cy, r_front - 0.015, r_back, a0, a1, 0.24, 0.28, seg)
+        for z in levels:
+            bm.arc_sector(shelf_wood, cx, cy, r_front + 0.01, r_back - 0.02, a0, a1,
+                          z - 0.022, z, seg)
+        bm.arc_sector(walnut, cx, cy, r_front - 0.055, r_back + 0.02, a0, a1,
+                      height - 0.06, height - 0.02, seg)
+        bm.arc_sector(walnut, cx, cy, r_front - 0.065, r_back + 0.03, a0, a1,
+                      height - 0.02, height, seg)
+        # half-pilaster at each end, one groove per half
+        for ang, t0, t1 in ((a0, 0.0, 0.0125), (a1, -0.0125, 0.0)):
+            bm.arc_box(walnut, cx, cy, ang, r_front - 0.005, r_back - 0.01, t0, t1,
+                       0.28, height - 0.06)
+            bm.arc_box(walnut, cx, cy, ang, r_front - 0.02, r_front + 0.03, t0, t1,
+                       0.28, height - 0.06)
+            bm.arc_box(dark, cx, cy, ang + (0.006 if t1 > 0 else -0.006) / max(0.6, radius - 0.2),
+                       r_front - 0.028, r_front - 0.02, -0.004, 0.004, 0.32, height - 0.10)
+        # plinth stile halves
+        for ang, t0, t1 in ((a0, 0.0, 0.025), (a1, -0.025, 0.0)):
+            bm.arc_box(walnut, cx, cy, ang, r_front + 0.01, r_front + 0.05, t0, t1, 0.06, 0.24)
+        pad = 0.04 / max(0.6, radius - 0.2)
+        max_h = min(0.27, step - 0.05)
+        for z in levels:
+            add_book_row_arc(bm, rng, MAT["classic_books"], cx, cy, a0 + pad, a1 - pad,
+                             r_front + 0.03, 1.0, z, max_h)
+        meshes.append(bm)
+    return meshes
+
+
+def build_arc_wall_columns(shelf, rng):
+    """One ShelfMesh per bay of the 5F-style wall case (2F outer ring)."""
+    arc = shelf["arc"]
+    radius = float(arc["radius_m"])
+    depth = float(shelf["depth_m"])
+    gap = float(shelf.get("wall_gap_mm", 10.0)) / 1000.0
+    bays = max(1, int(shelf["bays"]))
+    tiers = max(1, int(shelf["tiers"]))
+    height = float(shelf.get("height_m", 2.70))
+    span = math.radians(float(arc["span_deg"]))
+    half = span / 2.0
+    sub = span / bays
+    cx, cy = -radius, 0.0
+    r_back = radius - gap
+    r_front = r_back - depth
+    walnut, dark, shelf_wood = MAT["wood_panel"], MAT["walnut_dark"], MAT["wood_shelf"]
+    step = (height - 0.28 - 0.16) / tiers
+    levels = [0.16 + i * step for i in range(tiers)]
+    meshes = []
+    for k in range(bays):
+        bm = ShelfMesh()
+        a0 = -half + k * sub
+        a1 = a0 + sub
+        seg = max(4, int(round(28 / bays)))
+        bm.arc_sector(dark, cx, cy, r_back - 0.02, r_back, a0, a1, 0.0, height, seg)
+        bm.arc_sector(walnut, cx, cy, r_front - 0.03, r_back, a0, a1, 0.0, 0.06, seg)
+        bm.arc_sector(walnut, cx, cy, r_front, r_back, a0, a1, 0.06, 0.16, seg)
+        for z in levels:
+            bm.arc_sector(shelf_wood, cx, cy, r_front, r_back - 0.02, a0, a1,
+                          z - 0.02, z, seg)
+        for ang, t0, t1 in ((a0, 0.0, 0.01), (a1, -0.01, 0.0)):
+            bm.arc_box(walnut, cx, cy, ang, r_front, r_back - 0.01, t0, t1,
+                       0.16, height - 0.02)
+        for out, z0, z1 in ((0.02, height - 0.16, height - 0.10),
+                            (0.05, height - 0.10, height - 0.04),
+                            (0.08, height - 0.04, height)):
+            bm.arc_sector(walnut, cx, cy, r_front - out, r_back, a0, a1, z0, z1, seg)
+        bm.arc_sector(MAT["brass"], cx, cy, r_front + 0.12, r_front + 0.17, a0, a1,
+                      height - 0.26, height - 0.22, seg)
+        bm.arc_sector(MAT["picture_light"], cx, cy, r_front + 0.12, r_front + 0.155, a0, a1,
+                      height - 0.22, height - 0.205, seg)
+        pad = 0.035 / max(0.5, radius - 0.1)
+        max_h = min(0.27, step - 0.05)
+        for z in levels:
+            add_book_row_arc(bm, rng, MAT["grey_books"], cx, cy, a0 + pad, a1 - pad,
+                             r_front + 0.02, 1.0, z, max_h)
+        meshes.append(bm)
+    return meshes
+
+
+def build_arc_desk(desk):
+    """微弧形古典阅读桌 + 座椅: curved desk with a brass-railed book ledge."""
+    arc = desk["arc"]
+    radius = float(arc["radius_m"])  # outer edge of the desk top
+    depth = float(desk["depth_m"])
+    span = math.radians(float(arc["span_deg"]))
+    half = span / 2.0
+    seats = max(1, int(desk["seats"]))
+    cx, cy = -radius, 0.0
+    r_in = radius - depth
+    segments = max(10, 3 * seats)
+    wood, dark, brass = MAT["wood_panel"], MAT["walnut_dark"], MAT["brass"]
+    leather = MAT["leather"]
+    verts, faces, mats = [], [], []
+    bm = ShelfMesh()
+    # top, apron, panels, legs
+    bm.arc_sector(wood, cx, cy, r_in - 0.02, radius, -half, half, 0.74, 0.78, segments)
+    bm.arc_sector(dark, cx, cy, r_in, radius - 0.03, -half, half, 0.66, 0.74, segments)
+    bm.arc_sector(dark, cx, cy, r_in + 0.01, r_in + 0.04, -half, half, 0.18, 0.74, segments)
+    # pedestal legs at every seat division
+    for k in range(seats + 1):
+        ang = -half + 2.0 * half * k / seats
+        bm.arc_box(dark, cx, cy, ang, r_in + 0.03, radius - 0.05, -0.035, 0.035, 0.0, 0.74)
+        bm.arc_box(wood, cx, cy, ang, r_in - 0.005, radius, -0.04, 0.04, 0.60, 0.66)
+    # The bookcase behind the desk finishes flush; the brass reading-light bar
+    # stands directly on the desk edge against it (see the side-view photo):
+    # slim brass posts on dark base plates carry a round brass tube, with the
+    # warm linear light tucked underneath.
+    lamp_r = r_in + 0.075
+    lamp_z = 1.07
+    post_count = max(3, seats // 2 + 1)
+    for k in range(post_count):
+        ang = -half + 2.0 * half * (k + 0.5) / post_count
+        px = cx + lamp_r * math.cos(ang)
+        py = cy + lamp_r * math.sin(ang)
+        phi = ang - math.pi / 2.0
+        bm.rot_box(MAT["dark_metal"], px, py, phi, -0.080, -0.048, 0.080, 0.048, 0.777, 0.782)
+        bm.cylinder(brass, px, py, 0.782, lamp_z, 0.009, 8)
+    lamp_seg = max(10, 2 * segments)
+    prev = None
+    for k in range(lamp_seg + 1):
+        ang = -half + 2.0 * half * k / lamp_seg
+        point = (cx + lamp_r * math.cos(ang), cy + lamp_r * math.sin(ang), lamp_z)
+        if prev is not None:
+            bm.tube(brass, prev, point, 0.013, 8)
+        prev = point
+    bm.arc_sector(MAT["picture_light"], cx, cy, lamp_r - 0.008, lamp_r + 0.008,
+                  -half, half, lamp_z - 0.020, lamp_z - 0.013, segments)
+    # chairs on the outer side, backs outward, facing the desk
+    for k in range(seats):
+        ang = -half + 2.0 * half * (k + 0.5) / seats
+        rho = radius + 0.30
+        px = cx + rho * math.cos(ang)
+        py = cy + rho * math.sin(ang)
+        phi = ang - math.pi / 2.0
+        bm.rot_box(leather, px, py, phi, -0.23, -0.21, 0.23, 0.21, 0.44, 0.49)
+        bm.rot_box(leather, px, py, phi, -0.23, 0.18, 0.23, 0.225, 0.49, 0.99)
+        bm.rot_box(dark, px, py, phi, -0.235, 0.175, 0.235, 0.23, 0.30, 0.44)
+        bm.rot_box(dark, px, py, phi, -0.235, 0.215, 0.235, 0.235, 0.93, 0.99)
+        for lx in (-0.19, 0.19):
+            for ly in (-0.16, 0.16):
+                bm.rot_box(dark, px, py, phi, lx - 0.018, ly - 0.018, lx + 0.018, ly + 0.018, 0.0, 0.44)
+    return bm
+
+
+def _lerp_table(table, t):
+    if t <= table[0][0]:
+        return table[0][1]
+    for (t0, v0), (t1, v1) in zip(table, table[1:]):
+        if t <= t1:
+            f = 0.0 if t1 == t0 else (t - t0) / (t1 - t0)
+            return v0 + (v1 - v0) * f
+    return table[-1][1]
+
+
+HULL_BEAM = [
+    (0.00, 0.300), (0.05, 0.365), (0.14, 0.405), (0.28, 0.420), (0.42, 0.418),
+    (0.56, 0.395), (0.70, 0.345), (0.80, 0.270), (0.88, 0.190), (0.94, 0.115), (1.00, 0.020),
+]
+HULL_KEEL = [
+    (0.00, 0.315), (0.06, 0.235), (0.14, 0.130), (0.24, 0.045), (0.34, 0.010),
+    (0.48, 0.000), (0.62, 0.015), (0.74, 0.055), (0.84, 0.135), (0.92, 0.250), (1.00, 0.430),
+]
+HULL_SHEER = [
+    (0.00, 1.120), (0.06, 1.060), (0.14, 0.975), (0.24, 0.890), (0.36, 0.805),
+    (0.50, 0.760), (0.64, 0.775), (0.76, 0.825), (0.86, 0.905), (0.94, 1.000), (1.00, 1.090),
+]
+
+
+def add_junk_hull(bm, loa, beam, mats):
+    """Loft a simplified Ningbo junk hull; +X = bow, z measured from the keel."""
+    stations = 20
+    us = [0.0, 0.10, 0.22, 0.36, 0.52, 0.68, 0.84, 1.0]
+    grid = []
+    for i in range(stations + 1):
+        t = i / stations
+        x = -loa / 2.0 + loa * t
+        hb = _lerp_table(HULL_BEAM, t) * (beam / 0.84)
+        zk = _lerp_table(HULL_KEEL, t)
+        zs = _lerp_table(HULL_SHEER, t)
+        row = {"t": t, "x": x, "hb": hb, "zk": zk, "zs": zs, "port": [], "star": []}
+        for u in us:
+            w = hb * math.sin(math.pi / 2.0 * (u ** 0.72))
+            z = zk + (zs - zk) * u
+            row["port"].append((-w, z))
+            row["star"].append((w, z))
+        grid.append(row)
+    # hull skin, painted in bands (red bottom / black topsides / white sheer)
+    for i in range(stations):
+        a, b = grid[i], grid[i + 1]
+        for j in range(len(us) - 1):
+            for side in ("port", "star"):
+                p0 = (a["x"], a[side][j][0], a[side][j][1])
+                p1 = (a["x"], a[side][j + 1][0], a[side][j + 1][1])
+                p2 = (b["x"], b[side][j + 1][0], b[side][j + 1][1])
+                p3 = (b["x"], b[side][j][0], b[side][j][1])
+                zc = (p0[2] + p1[2] + p2[2] + p3[2]) / 4.0
+                # green topside panels at bow and stern, painted on the hull itself
+                if j >= len(us) - 2 and (i >= stations - 4 or i <= 2):
+                    mat = mats["green"]
+                elif zc < 0.165:
+                    mat = mats["red"]
+                else:
+                    mat = mats["black"]
+                bm.quad(mat, p0, p1, p2, p3)
+    # deck: one flat strip between the two deck edges
+    for i in range(stations):
+        a, b = grid[i], grid[i + 1]
+        w0 = max(0.01, a["hb"] - 0.055)
+        w1 = max(0.01, b["hb"] - 0.055)
+        zd0 = a["zs"] - 0.14
+        zd1 = b["zs"] - 0.14
+        bm.quad(mats["deck"], (a["x"], -w0, zd0), (a["x"], w0, zd0),
+                (b["x"], w1, zd1), (b["x"], -w1, zd1))
+    # smooth white sheer stripe following the hull surface
+    def sec_point(row, u, side):
+        w = row["hb"] * math.sin(math.pi / 2.0 * (u ** 0.72))
+        z = row["zk"] + (row["zs"] - row["zk"]) * u
+        return (row["x"], (-w if side == "port" else w) * 1.004, z)
+
+    for i in range(stations):
+        a, b = grid[i], grid[i + 1]
+        for side in ("port", "star"):
+            bm.quad(mats["white"], sec_point(a, 0.745, side), sec_point(a, 0.865, side),
+                    sec_point(b, 0.865, side), sec_point(b, 0.745, side))
+    # transom cap, painted green
+    stern = grid[0]
+    pts = [(stern["x"], y, z) for y, z in stern["port"]] + [
+        (stern["x"], y, z) for y, z in reversed(stern["star"])
+    ]
+    center = (stern["x"], 0.0, (stern["zk"] + stern["zs"]) / 2.0)
+    for k in range(len(pts) - 1):
+        bm.tri(mats["green"], center, pts[k], pts[k + 1])
+    return grid
+
+
+def add_battened_sail(bm, mat, mast_x, mast_z, chord, drop, peak_rise, camber=0.10, battens=9, yaw=0.0):
+    """One battened junk sail: a cambered quad grid with batten strips."""
+    tack = (mast_x + 0.26, 0.0, mast_z + 0.62)
+    throat = (mast_x + 0.03, 0.0, mast_z + drop)
+    peak = (mast_x - chord, 0.0, mast_z + drop + peak_rise)
+    clew = (mast_x - chord * 1.06, 0.0, mast_z + 0.34)
+    nu, nv = 8, 10
+    grid = []
+    for iu in range(nu + 1):
+        fu = iu / nu
+        luff = (tack[0] + (throat[0] - tack[0]) * fu, tack[2] + (throat[2] - tack[2]) * fu)
+        leech = (clew[0] + (peak[0] - clew[0]) * fu, clew[2] + (peak[2] - clew[2]) * fu)
+        row = []
+        for iv in range(nv + 1):
+            fv = iv / nv
+            x = luff[0] + (leech[0] - luff[0]) * fv
+            z = luff[1] + (leech[1] - luff[1]) * fv
+            y = camber * math.sin(math.pi * fv) * (0.35 + 0.65 * fu)
+            dx = x - mast_x
+            row.append((mast_x + dx * math.cos(yaw) - y * math.sin(yaw),
+                        y * math.cos(yaw) + dx * math.sin(yaw), z))
+        grid.append(row)
+    for iu in range(nu):
+        for iv in range(nv):
+            bm.quad(mat, grid[iu][iv], grid[iu][iv + 1], grid[iu + 1][iv + 1], grid[iu + 1][iv])
+    # battens run across the sail (port/starboard faces both get one strip)
+    for k in range(1, battens):
+        iu = min(nu, max(1, round(k * nu / battens)))
+        row = grid[iu]
+        for iv in range(nv):
+            x0, y0, z0 = row[iv]
+            x1, y1, z1 = row[iv + 1]
+            for sign in (-1.0, 1.0):
+                bm.quad(
+                    MAT["batten"],
+                    (x0, y0 + sign * 0.006, z0 - 0.016), (x1, y1 + sign * 0.006, z1 - 0.016),
+                    (x1, y1 + sign * 0.006, z1 + 0.016), (x0, y0 + sign * 0.006, z0 + 0.016),
+                )
+
+
+def _bl_angle(bearing_deg):
+    """Compass bearing -> Blender XY angle (bearing runs clockwise from +Y)."""
+    return math.pi / 2.0 - math.radians(bearing_deg)
+
+
+def add_arched_wall_bay(verts, faces, face_mats, material, cx, cy, a_center, r_in, r_out,
+                        half_pitch_m, spring_z, arch_radius_m, top_z, arch_segments=26):
+    """One arcade bay: full-pitch spandrel wall with a semicircular opening.
+
+    The 2D profile (arc-length, height) is tessellated and extruded between the
+    two wall radii, so the intrados stays smooth and the bay meets its
+    neighbours exactly.
+    """
+    from mathutils import Vector
+    from mathutils.geometry import tessellate_polygon
+
+    profile = [
+        (-half_pitch_m, spring_z),
+        (-half_pitch_m, top_z),
+        (half_pitch_m, top_z),
+        (half_pitch_m, spring_z),
+    ]
+    for k in range(arch_segments + 1):
+        phi = math.pi * k / arch_segments
+        profile.append((arch_radius_m * math.cos(phi), spring_z + arch_radius_m * math.sin(phi)))
+    pts = []
+    for point in profile:
+        if not pts or abs(point[0] - pts[-1][0]) > 1e-9 or abs(point[1] - pts[-1][1]) > 1e-9:
+            pts.append(point)
+    if abs(pts[0][0] - pts[-1][0]) < 1e-9 and abs(pts[0][1] - pts[-1][1]) < 1e-9:
+        pts.pop()
+    area = sum(
+        pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+        for i in range(len(pts))
+    )
+    if area < 0:
+        pts.reverse()
+    tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in pts]])
+    if not tris:
+        raise RuntimeError("arcade bay tessellation failed")
+    base = len(verts)
+    r_mid = (r_in + r_out) / 2.0
+    for x, y in pts:
+        ang = a_center + x / r_mid
+        verts.append((cx + r_in * math.cos(ang), cy + r_in * math.sin(ang), y))
+    for x, y in pts:
+        ang = a_center + x / r_mid
+        verts.append((cx + r_out * math.cos(ang), cy + r_out * math.sin(ang), y))
+    n = len(pts)
+    start = len(faces)
+    for a, b, c in tris:
+        faces.append((base + c, base + b, base + a))
+        faces.append((base + n + a, base + n + b, base + n + c))
+    for i in range(n):
+        j = (i + 1) % n
+        x0, _ = pts[i]
+        x1, _ = pts[j]
+        # the two vertical bay edges are shared with the neighbouring bays
+        if abs(abs(x0) - half_pitch_m) < 1e-6 and abs(abs(x1) - half_pitch_m) < 1e-6:
+            continue
+        faces.append((base + i, base + j, base + n + j, base + n + i))
+    face_mats.extend([material] * (len(faces) - start))
+
+
+def build_atrium_hall(collection, floor, mats):
+    """2F round study hall: inlay, 20-bay arcade, podium, junk, display books."""
+    hall = FLOOR["details"]["atrium_hall"]
+    cx, cy = 0.0, 0.0
+    R = float(hall["radius_mm"]) * SCALE
+    wall_t = float(hall["wall_thickness_mm"]) * SCALE
+    height = float(hall["wall_height_m"])
+    spring = float(hall["arch_spring_m"])
+    bays = int(hall["bays"])
+    pier_start = float(hall["pier_start_bearing_deg"])
+    pier_w = float(hall["pier_width_mm"]) * SCALE
+    r_in, r_out = R, R + wall_t
+    pitch = 2.0 * math.pi / bays
+    arch_r = (pitch * R - pier_w) / 2.0
+    half_pitch = pitch * R / 2.0
+    platform = hall["platform"]
+    r1 = float(platform["lower_radius_mm"]) * SCALE
+    h1 = float(platform["lower_height_m"])
+    r2 = float(platform["upper_radius_mm"]) * SCALE
+    h2 = float(platform["upper_height_m"])
+    boat = hall["boat"]
+    loa = float(boat["loa_mm"]) * SCALE
+    beam = float(boat["beam_mm"]) * SCALE
+
+    group = add_empty("Atrium_Hall", collection, extras={"kind": "atrium_hall", "floor_id": FLOOR_ID})
+    parent_to(group, floor)
+
+    # ---- floor inlay: stone bands + radial joints ------------------------
+    inlay = ShelfMesh()
+    for ring_mm in hall.get("inlay_rings_mm", [3100.0, 6475.0, 9850.0]):
+        radius_m = float(ring_mm) / 1000.0
+        inlay.ring(mats["stone"], radius_m - 0.05, radius_m + 0.05, 0.004, 0.012, 96)
+    # two extra bands framing the corridor: outside ring 3, inside ring 4
+    extra_half = float(hall.get("extra_ring_width_mm", 160.0)) / 2e3
+    for ring_mm in hall.get("extra_rings_mm", []):
+        radius_m = float(ring_mm) / 1000.0
+        inlay.ring(mats["stone"], radius_m - extra_half, radius_m + extra_half, 0.004, 0.012, 128)
+    # radial joints as thin wall boxes, out to the new floor edge
+    jv, jf = [], []
+    joint_outer = (float(hall.get("floor_radius_mm", 14350.0)) - 150.0) / 1000.0
+    if hall.get("show_floor_joints", True):
+        for k in range(36):
+            b = 10.0 * k
+            p0 = (3.2 * math.sin(math.radians(b)), 3.2 * math.cos(math.radians(b)))
+            p1 = (joint_outer * math.sin(math.radians(b)), joint_outer * math.cos(math.radians(b)))
+            add_wall_box(jv, jf, p0, p1, 0.014, 0.006, 0.0)
+    inlay_obj = add_mesh_object("Atrium_Hall_Inlay", inlay.verts, inlay.faces, None, collection,
+                                materials=inlay.materials, face_mats=inlay.face_mats)
+    parent_to(inlay_obj, group)
+    if jv:
+        joints_obj = add_mesh_object("Atrium_Hall_Joints", jv, jf, mats["joint"], collection,
+                                     {"kind": "floor_inlay", "floor_id": FLOOR_ID})
+        parent_to(joints_obj, group)
+
+    # ---- arcade -----------------------------------------------------------
+    arcade = add_empty("Atrium_Arcade", collection, extras={"kind": "arcade", "floor_id": FLOOR_ID})
+    parent_to(arcade, group)
+    niche_depth = 0.35
+    r_niche = r_in + niche_depth
+    # solid outer drum: the bay arches are 0.35 m deep niches, not through holes
+    if hall.get("show_arcade_backing", True):
+        outer_v, outer_f = [], []
+        add_ring(outer_v, outer_f, cx, cy, r_niche, r_out, 0.0, height, 72)
+        outer = add_mesh_object("Arcade_OuterWall", outer_v, outer_f, mats["stone_wall"],
+                                collection, {"kind": "arcade_wall", "floor_id": FLOOR_ID})
+        parent_to(outer, arcade)
+
+    piers_v, piers_f = [], []
+    pier_half = math.degrees((pier_w / 2.0) / r_in)
+    for k in range(bays):
+        b = pier_start + 360.0 * k / bays
+        add_arc_sector(piers_v, piers_f, cx, cy, r_in, r_niche,
+                       _bl_angle(b - pier_half), _bl_angle(b + pier_half), 0.0, spring, 10)
+    piers = add_mesh_object("Arcade_Piers", piers_v, piers_f, mats["stone_wall"], collection,
+                            {"kind": "arcade_pier", "floor_id": FLOOR_ID})
+    parent_to(piers, arcade)
+
+    arches_v, arches_f, arches_m = [], [], []
+    for k in range(bays):
+        b = 360.0 * k / bays
+        add_arched_wall_bay(arches_v, arches_f, arches_m, 0, cx, cy, _bl_angle(b), r_in, r_niche,
+                            half_pitch, spring, arch_r, height, 26)
+    arches = add_mesh_object("Arcade_Arches", arches_v, arches_f, mats["stone_wall"], collection,
+                             {"kind": "arcade_arch", "floor_id": FLOOR_ID})
+    parent_to(arches, arcade)
+
+    ent_v, ent_f = [], []
+    add_ring(ent_v, ent_f, cx, cy, r_in - 0.06, r_out + 0.06, height - 0.14, height, 72)
+    add_ring(ent_v, ent_f, cx, cy, r_in - 0.02, r_out + 0.02, height - 0.20, height - 0.14, 72)
+    ent = add_mesh_object("Arcade_Entablature", ent_v, ent_f, mats["stone_wall"], collection,
+                          {"kind": "arcade_entablature", "floor_id": FLOOR_ID})
+    parent_to(ent, arcade)
+
+    # ---- outermost ring: 5F-style continuous wood wall + infill panels ----
+    outer = hall.get("outer_ring")
+    if outer:
+        ring_group = add_empty("Outer_Ring", collection,
+                               extras={"kind": "outer_ring", "floor_id": FLOOR_ID})
+        parent_to(ring_group, group)
+        r_wall_in = float(outer["r_inner_mm"]) / 1000.0
+        r_wall_out = float(outer["r_outer_mm"]) / 1000.0
+        wall_h = float(outer["height_m"])
+        wall_v, wall_f = [], []
+        for band in outer["bands"]:
+            b0 = float(band["start"])
+            b1 = b0 + float(band["span"])
+            add_arc_sector(wall_v, wall_f, cx, cy, r_wall_in, r_wall_out,
+                           _bl_angle(b0), _bl_angle(b1), 0.0, wall_h, 32)
+        wall_obj = add_mesh_object("Outer_Ring_Wall", wall_v, wall_f, mats["wood_panel"],
+                                   collection, {"kind": "outer_ring_wall", "floor_id": FLOOR_ID})
+        parent_to(wall_obj, ring_group)
+        fill_front = float(outer["fill_front_mm"]) / 1000.0
+        fill_h = float(outer["shelf_height_m"])
+        fill_v, fill_f = [], []
+        for fill in outer["fills"]:
+            b0 = float(fill["start"])
+            b1 = b0 + float(fill["span"])
+            add_arc_sector(fill_v, fill_f, cx, cy, fill_front, r_wall_in,
+                           _bl_angle(b0), _bl_angle(b1), 0.0, fill_h, 16)
+        fill_obj = add_mesh_object("Outer_Ring_Fills", fill_v, fill_f, mats["wood_panel"],
+                                   collection, {"kind": "outer_ring_fill", "floor_id": FLOOR_ID})
+        parent_to(fill_obj, ring_group)
+        # dark skirting along the panel face
+        skirt_v, skirt_f = [], []
+        for fill in outer["fills"]:
+            b0 = float(fill["start"])
+            b1 = b0 + float(fill["span"])
+            add_arc_sector(skirt_v, skirt_f, cx, cy, fill_front - 0.01, fill_front + 0.02,
+                           _bl_angle(b0), _bl_angle(b1), 0.0, 0.10, 12)
+        skirt_obj = add_mesh_object("Outer_Ring_Skirting", skirt_v, skirt_f,
+                                    mats["walnut_dark"], collection,
+                                    {"kind": "outer_ring_fill", "floor_id": FLOOR_ID})
+        parent_to(skirt_obj, ring_group)
+
+    # ---- podium -----------------------------------------------------------
+    podium = add_empty("Podium", collection, extras={"kind": "podium", "floor_id": FLOOR_ID})
+    parent_to(podium, group)
+    base = ShelfMesh()
+    base.cylinder(mats["walnut_dark"], 0, 0, 0.0, 0.12, r1 - 0.14, 72)
+    add_obj = add_mesh_object("Podium_Base", base.verts, base.faces, None, collection,
+                              materials=base.materials, face_mats=base.face_mats)
+    parent_to(add_obj, podium)
+    body = ShelfMesh()
+    body.cylinder(mats["wood_panel"], 0, 0, 0.12, h1 - 0.10, r1 - 0.05, 72)
+    body.ring(mats["walnut_dark"], r1 - 0.052, r1 - 0.042, 0.26, 0.275, 72)
+    body.ring(mats["walnut_dark"], r1 - 0.052, r1 - 0.042, h1 - 0.30, h1 - 0.285, 72)
+    body_obj = add_mesh_object("Podium_Body", body.verts, body.faces, None, collection,
+                               materials=body.materials, face_mats=body.face_mats)
+    parent_to(body_obj, podium)
+    top = ShelfMesh()
+    top.cylinder(mats["wood_shelf"], 0, 0, h1 - 0.10, h1, r1, 72)
+    top.cylinder(mats["wood_shelf"], 0, 0, h1, h1 + 0.02, r1 - 0.03, 72)
+    top_obj = add_mesh_object("Podium_Top", top.verts, top.faces, None, collection,
+                              materials=top.materials, face_mats=top.face_mats)
+    parent_to(top_obj, podium)
+    upper = ShelfMesh()
+    upper.cylinder(mats["walnut_dark"], 0, 0, h1 + 0.02, h1 + 0.09, r2 - 0.10, 72)
+    upper.cylinder(mats["wood_panel"], 0, 0, h1 + 0.09, h2 - 0.08, r2 - 0.03, 72)
+    upper.cylinder(mats["wood_shelf"], 0, 0, h2 - 0.08, h2, r2, 72)
+    upper_obj = add_mesh_object("Podium_Upper", upper.verts, upper.faces, None, collection,
+                                materials=upper.materials, face_mats=upper.face_mats)
+    parent_to(upper_obj, podium)
+
+    # solid mahogany cradle, aligned with the hull centreline: a plinth plus a
+    # saddle whose top follows the keel, so the boat rests directly on it
+    keel_z = h2 + 0.26
+    cradle_phi = math.radians(90.0 - float(boat["bearing_deg"]))
+    cradle = ShelfMesh()
+    cradle.rot_box(mats["walnut_dark"], 0, 0, cradle_phi, -0.92, -0.30, 0.92, 0.30, h2, h2 + 0.08)
+    saddle_steps = 14
+    for i in range(saddle_steps):
+        x0 = -0.92 + 1.84 * i / saddle_steps
+        x1 = -0.92 + 1.84 * (i + 1) / saddle_steps
+        t = ((x0 + x1) / 2.0 + loa / 2.0) / loa
+        keel_local = _lerp_table(HULL_KEEL, max(0.0, min(1.0, t)))
+        cradle.rot_box(mats["wood_shelf"], 0, 0, cradle_phi, x0, -0.24, x1, 0.24,
+                       h2 + 0.08, keel_z + keel_local - 0.004)
+    cradle_obj = add_mesh_object("Boat_Cradle", cradle.verts, cradle.faces, None, collection,
+                                 materials=cradle.materials, face_mats=cradle.face_mats)
+    parent_to(cradle_obj, podium)
+
+    # ---- boat ------------------------------------------------------------
+    boat_group = add_empty(
+        "Boat", collection, location=(0.0, 0.0, keel_z),
+        rotation_z=math.radians(90.0 - float(boat["bearing_deg"])),
+        extras={"kind": "boat", "floor_id": FLOOR_ID, "loa_m": loa},
+    )
+    parent_to(boat_group, group)
+    hull_mats = {
+        "red": mats["hull_red"], "black": mats["hull_black"], "green": mats["hull_green"],
+        "white": mats["hull_white"], "deck": mats["deck"],
+    }
+    hull = ShelfMesh()
+    grid = add_junk_hull(hull, loa, beam, hull_mats)
+    hull_obj = add_mesh_object("Boat_Hull", hull.verts, hull.faces, None, collection,
+                               materials=hull.materials, face_mats=hull.face_mats)
+    parent_to(hull_obj, boat_group)
+
+    def deck_z_at(x):
+        t = (x + loa / 2.0) / loa
+        return _lerp_table(HULL_SHEER, max(0.0, min(1.0, t))) - 0.14
+
+    masts = ShelfMesh()
+    mast_specs = [
+        (float(boat.get("fore_x_m", 1.02)), float(boat["deck_mast_fore_m"]), 7.0),
+        (0.10, float(boat["deck_mast_main_m"]), 0.0),
+        (float(boat.get("mizzen_x_m", -1.28)), float(boat["deck_mast_mizzen_m"]), -8.0),
+    ]
+    mast_tops = []
+    for x, mast_h, rake in mast_specs:
+        deck = deck_z_at(x)
+        top = (x + math.sin(math.radians(rake)) * mast_h, 0.0, deck + math.cos(math.radians(rake)) * mast_h)
+        masts.tube(mats["walnut_dark"], (x, 0.0, deck - 0.05), top, 0.038, 8)
+        masts.tube(mats["walnut_dark"], (x, 0.0, deck + 0.05), (x, 0.0, deck + 0.10), 0.055, 8)
+        mast_tops.append(top)
+    for top in mast_tops:
+        masts.cylinder(mats["brass"], top[0], top[1], top[2] - 0.05, top[2] + 0.04, 0.035, 8)
+    masts_obj = add_mesh_object("Boat_Masts", masts.verts, masts.faces, None, collection,
+                                materials=masts.materials, face_mats=masts.face_mats)
+    parent_to(masts_obj, boat_group)
+
+    sails = ShelfMesh()
+    add_battened_sail(sails, mats["sail"], 0.10, deck_z_at(0.10), 1.95, 2.10, 0.55,
+                      battens=9, yaw=math.radians(-7.0))
+    add_battened_sail(sails, mats["sail"], 1.02, deck_z_at(1.02), 1.35, 1.50, 0.38,
+                      battens=8, yaw=math.radians(5.0))
+    add_battened_sail(sails, mats["sail"], -1.28, deck_z_at(-1.28), 0.92, 1.35, 0.30,
+                      battens=7, yaw=math.radians(-12.0))
+    sails_obj = add_mesh_object("Boat_Sails", sails.verts, sails.faces, None, collection,
+                                materials=sails.materials, face_mats=sails.face_mats)
+    parent_to(sails_obj, boat_group)
+
+    rig = ShelfMesh()
+    bow = (loa / 2.0 - 0.02, 0.0, _lerp_table(HULL_SHEER, 1.0) - 0.02)
+    stern_pt = (-loa / 2.0 + 0.02, 0.0, _lerp_table(HULL_SHEER, 0.0) - 0.02)
+    for top, target in (
+        (mast_tops[0], bow), (mast_tops[1], bow), (mast_tops[1], stern_pt),
+        (mast_tops[2], stern_pt),
+    ):
+        rig.tube(mats["dark_metal"], top, target, 0.006, 4)
+    for top, x, sign in (
+        (mast_tops[0], 1.02, 1), (mast_tops[0], 1.02, -1),
+        (mast_tops[1], 0.10, 1), (mast_tops[1], 0.10, -1),
+        (mast_tops[2], -1.28, 1), (mast_tops[2], -1.28, -1),
+    ):
+        w = _lerp_table(HULL_BEAM, (x + loa / 2.0) / loa) * (beam / 0.84) * 0.96
+        z = deck_z_at(x)
+        rig.tube(mats["dark_metal"], top, (x - 0.18 * sign, sign * w, z), 0.005, 4)
+    rig_obj = add_mesh_object("Boat_Rigging", rig.verts, rig.faces, None, collection,
+                              materials=rig.materials, face_mats=rig.face_mats)
+    parent_to(rig_obj, boat_group)
+
+    details = ShelfMesh()
+    blue = mats["blue_paint"]
+    # poop rail
+    for sign in (-1.0, 1.0):
+        for k in range(4):
+            x = -1.72 + k * 0.14
+            w = _lerp_table(HULL_BEAM, (x + loa / 2.0) / loa) * (beam / 0.84) * 0.92
+            z = deck_z_at(x)
+            details.rot_box(blue, 0, 0, 0.0, x - 0.02, sign * w - 0.02, x + 0.02, sign * w + 0.02, z, z + 0.34)
+        details.tube(blue,
+                     (-1.74, sign * (_lerp_table(HULL_BEAM, 0.06) * (beam / 0.84) * 0.92), deck_z_at(-1.74) + 0.33),
+                     (-1.26, sign * (_lerp_table(HULL_BEAM, 0.2) * (beam / 0.84) * 0.92), deck_z_at(-1.26) + 0.33),
+                     0.018, 6)
+    # winch frame and hatch coamings
+    for x in (0.52, 0.70):
+        details.rot_box(blue, 0, 0, 0.0, x - 0.03, -0.20, x + 0.03, -0.16, deck_z_at(x), deck_z_at(x) + 0.30)
+        details.rot_box(blue, 0, 0, 0.0, x - 0.03, 0.16, x + 0.03, 0.20, deck_z_at(x), deck_z_at(x) + 0.30)
+    details.rot_box(blue, 0, 0, 0.0, 0.50, -0.20, 0.72, 0.20, deck_z_at(0.6) + 0.28, deck_z_at(0.6) + 0.32)
+    for x, w in ((-0.55, 0.30), (0.55, 0.34)):
+        details.rot_box(mats["walnut_dark"], 0, 0, 0.0, x - 0.28, -w / 2, x + 0.28, w / 2,
+                        deck_z_at(x), deck_z_at(x) + 0.12)
+    # (rudder removed 2026-12-08: it read as a floating black piece behind the transom)
+    # flag
+    top = mast_tops[1]
+    flag_pole_h = 0.42
+    details.rot_box(mats["brass"], 0, 0, 0.0, top[0] - 0.012, -0.012, top[0] + 0.012, 0.012,
+                    top[2], top[2] + flag_pole_h)
+    details.rot_box(mats["hull_red"], 0, 0, 0.0, top[0], 0.0, top[0] + 0.30, 0.012,
+                    top[2] + flag_pole_h - 0.20, top[2] + flag_pole_h)
+    det_obj = add_mesh_object("Boat_Deck_Details", details.verts, details.faces, None, collection,
+                              materials=details.materials, face_mats=details.face_mats)
+    parent_to(det_obj, boat_group)
+    # Ningbo transom lettering
+    txt = add_text_mesh(
+        "Boat_Transom_Text", "寧波", mats["hull_white"], collection,
+        location=(-loa / 2.0 - 0.016, 0.0, 0.82),
+        rotation=(math.pi / 2, 0.0, -math.pi / 2), size=0.165, extrude=0.005,
+    )
+    parent_to(txt, boat_group)
+
+    # ---- open display books around the podium -----------------------------
+    books = ShelfMesh()
+    count = int(hall["open_books"]["count"])
+    book_r = float(hall["open_books"]["radius_mm"]) * SCALE
+    start_b = float(hall["open_books"]["bearing_start_deg"])
+    for k in range(count):
+        b = start_b + 360.0 * k / count
+        bx = book_r * math.sin(math.radians(b))
+        by = book_r * math.cos(math.radians(b))
+        angle = -math.radians(b)
+        books.rot_box(mats["dark_metal"], bx, by, angle, -0.24, -0.17, 0.24, 0.17, h1, h1 + 0.035)
+        cover = mats["cover_red"] if k % 2 == 0 else mats["cover_blue"]
+        books.rot_box(cover, bx, by, angle, -0.31, -0.22, 0.31, 0.22, h1 + 0.035, h1 + 0.055)
+        books.rot_box(mats["page"], bx, by, angle, -0.30, -0.205, -0.005, 0.205, h1 + 0.055, h1 + 0.075)
+        books.rot_box(mats["page"], bx, by, angle, 0.005, -0.205, 0.30, 0.205, h1 + 0.055, h1 + 0.075)
+        books.rot_box(cover, bx, by, angle, -0.012, -0.22, 0.012, 0.22, h1 + 0.055, h1 + 0.08)
+        books.rot_box(cover, bx, by, angle, -0.22, -0.13, -0.02, 0.13, h1 + 0.075, h1 + 0.077)
+    books_obj = add_mesh_object("Display_Books", books.verts, books.faces, None, collection,
+                                materials=books.materials, face_mats=books.face_mats)
+    parent_to(books_obj, group)
+    boxes = ShelfMesh()
+    for k, b in enumerate((22.5, 157.5, 247.5)):
+        bx = book_r * math.sin(math.radians(b))
+        by = book_r * math.cos(math.radians(b))
+        angle = -math.radians(b)
+        boxes.rot_box(mats["acrylic"], bx, by, angle, -0.21, -0.15, 0.21, 0.15, h1, h1 + 0.11)
+        boxes.rot_box(mats["cover_blue"], bx, by, angle, -0.17, -0.11, 0.17, 0.11, h1 + 0.02, h1 + 0.07)
+    boxes_obj = add_mesh_object("Display_Boxes", boxes.verts, boxes.faces, None, collection,
+                                materials=boxes.materials, face_mats=boxes.face_mats)
+    parent_to(boxes_obj, group)
+    # do-not-touch plaque facing south (2F hand edit 2026-12-08: removed)
+    if hall.get("podium_sign", True):
+        plaque = ShelfMesh()
+        plaque.rot_box(mats["sign_panel"], 0, -(r1 - 0.02), 0.0, -0.16, -0.012, 0.16, 0.012,
+                       h1 + 0.02, h1 + 0.12)
+        plaque_obj = add_mesh_object("Podium_Sign", plaque.verts, plaque.faces, None, collection,
+                                     materials=plaque.materials, face_mats=plaque.face_mats)
+        parent_to(plaque_obj, group)
+        plate_txt = add_text_mesh(
+            "Podium_Sign_Text", "请勿触摸展品", mats["sign_text"], collection,
+            location=(0.0, -(r1 - 0.04), h1 + 0.07), rotation=(math.pi / 2, 0.0, 0.0),
+            size=0.035, extrude=0.002,
+        )
+        parent_to(plate_txt, group)
+
+    # ---- curved reading desks ---------------------------------------------
+    desks_group = add_empty("Arc_Desks", collection, extras={"kind": "furniture", "floor_id": FLOOR_ID})
+    parent_to(desks_group, floor)
+    for desk in FLOOR["details"]["arc_desks"]:
+        bx, by = to_blender(desk["plan"])
+        node = add_empty(
+            desk["desk_id"], collection, location=(bx, by, 0.0),
+            rotation_z=-math.radians(desk["rotation_deg"]),
+            extras={
+                "kind": "furniture", "floor_id": FLOOR_ID, "desk_id": desk["desk_id"],
+                "seats": desk["seats"],
+            },
+        )
+        parent_to(node, desks_group)
+        bm = build_arc_desk(desk)
+        mesh = add_mesh_object(
+            f"{desk['desk_id']}_mesh", bm.verts, bm.faces, None, collection,
+            materials=bm.materials, face_mats=bm.face_mats,
+        )
+        parent_to(mesh, node)
 
 
 def build_ring_nook(shelf_id, collection, node):
@@ -1041,6 +1846,8 @@ TYPE_BUILDERS = {
     "classic": build_classic,
     "classic-long": build_classic,
     "curved-classic": build_curved_classic,
+    "arc-low": build_arc_low,
+    "arc-wall": build_curved_classic,
     "ring": build_ring,
 }
 
@@ -1051,18 +1858,27 @@ def build():
     collection = scene.collection
     is_top = FLOOR_ID == "5F"
     has_atrium = ATRIUM is not None
+    HALL = FLOOR.get("details", {}).get("atrium_hall")
 
     # ---- materials (classical rotunda + reading-zone palette) -------------
-    marble_mat = make_material("Marble", (0.90, 0.87, 0.80), roughness=0.25)
-    inlay_mat = make_material("StoneInlay", (0.22, 0.18, 0.15), roughness=0.3)
-    stone_wall = make_material("StoneWall", (0.84, 0.80, 0.72), roughness=0.45)
+    # 2F follows the hall photographs: warm-white arches/tiles, mahogany cases
+    warm_hall = FLOOR_ID == "2F"
+    marble_color = (0.972, 0.922, 0.792) if warm_hall else (0.90, 0.87, 0.80)
+    inlay_color = (0.35, 0.27, 0.19) if warm_hall else (0.22, 0.18, 0.15)
+    wall_stone_color = (0.958, 0.906, 0.778) if warm_hall else (0.84, 0.80, 0.72)
+    wood_panel_color = (0.185, 0.050, 0.030) if warm_hall else (0.34, 0.19, 0.11)
+    wood_shelf_color = (0.235, 0.065, 0.038) if warm_hall else (0.42, 0.24, 0.14)
+    walnut_color = (0.105, 0.028, 0.017) if warm_hall else (0.24, 0.13, 0.08)
+    marble_mat = make_material("Marble", marble_color, roughness=0.22)
+    inlay_mat = make_material("StoneInlay", inlay_color, roughness=0.32)
+    stone_wall = make_material("StoneWall", wall_stone_color, roughness=0.45)
     partition_mat = make_material("Partition", (0.88, 0.85, 0.78), roughness=0.5)
     facade_mat = make_material("Facade", (0.14, 0.15, 0.16), metallic=0.6, roughness=0.35)
     glass_mat = make_material("GlassPartition", (0.55, 0.72, 0.76), roughness=0.12)
-    wood_panel = make_material("WoodPanel", (0.34, 0.19, 0.11), roughness=0.35)
-    brass_mat = make_material("Brass", (0.45, 0.30, 0.12), metallic=0.55, roughness=0.4)
+    wood_panel = make_material("WoodPanel", wood_panel_color, roughness=0.34)
+    brass_mat = make_material("Brass", (0.72, 0.48, 0.17), metallic=0.9, roughness=0.25)
     dark_metal = make_material("DarkMetal", (0.10, 0.10, 0.11), metallic=0.75, roughness=0.4)
-    wood_shelf = make_material("ShelfWood", (0.42, 0.24, 0.14), roughness=0.45)
+    wood_shelf = make_material("ShelfWood", wood_shelf_color, roughness=0.42)
     black_shelf = make_material("ShelfBlack", (0.08, 0.08, 0.09), metallic=0.5, roughness=0.5)
     book_mats = [
         make_material("Book_Red", (0.48, 0.16, 0.14), roughness=0.7),
@@ -1078,7 +1894,7 @@ def build():
     label_white_mat = make_material("ShelfLabelWhite", (0.93, 0.93, 0.90), roughness=0.5)
     maroon_mat = make_material("ShelfNoticeMaroon", (0.36, 0.10, 0.10), roughness=0.55)
     bookend_mat = make_material("ShelfBookendMetal", (0.55, 0.56, 0.57), metallic=0.7, roughness=0.35)
-    walnut_dark = make_material("WalnutDark", (0.24, 0.13, 0.08), roughness=0.4)
+    walnut_dark = make_material("WalnutDark", walnut_color, roughness=0.4)
     plaster_mat = make_material("RoomPlaster", (0.80, 0.78, 0.74), roughness=0.85)
     nook_top_mat = make_material("NookTableTop", (0.45, 0.45, 0.46), roughness=0.5)
     nook_base_mat = make_material("NookTableBase", (0.86, 0.85, 0.82), roughness=0.6)
@@ -1088,6 +1904,25 @@ def build():
         "PictureLight", (0.95, 0.82, 0.55), roughness=0.5,
         emission=(1.0, 0.85, 0.60), strength=1.5,
     )
+    # 2F study-hall palette: stone paving, grey book sets, boat paint, leather
+    stone_joint_mat = make_material("StoneJoint", (0.58, 0.55, 0.48), roughness=0.4)
+    arcade_back_mat = make_material("ArcadeBacking", (0.66, 0.62, 0.55), roughness=0.7)
+    book_grey_mat = make_material("Book_Grey", (0.58, 0.57, 0.52), roughness=0.7)
+    book_slate_mat = make_material("Book_Slate", (0.42, 0.45, 0.46), roughness=0.7)
+    book_bone_mat = make_material("Book_Bone", (0.80, 0.78, 0.70), roughness=0.7)
+    leather_mat = make_material("Leather", (0.26, 0.13, 0.07), roughness=0.55)
+    page_mat = make_material("BookPage", (0.93, 0.90, 0.82), roughness=0.8)
+    cover_red_mat = make_material("BookCoverRed", (0.30, 0.09, 0.08), roughness=0.6)
+    cover_blue_mat = make_material("BookCoverBlue", (0.10, 0.14, 0.28), roughness=0.6)
+    acrylic_mat = make_material("Acrylic", (0.80, 0.88, 0.90), roughness=0.1)
+    hull_black_mat = make_material("Hull_Black", (0.045, 0.05, 0.05), roughness=0.32)
+    hull_red_mat = make_material("Hull_Red", (0.30, 0.06, 0.05), roughness=0.4)
+    hull_green_mat = make_material("Hull_Green", (0.05, 0.28, 0.15), roughness=0.4)
+    hull_white_mat = make_material("Hull_White", (0.86, 0.84, 0.78), roughness=0.45)
+    deck_mat = make_material("BoatDeck", (0.35, 0.22, 0.10), roughness=0.55)
+    sail_mat = make_material("BoatSail", (0.54, 0.42, 0.25), roughness=0.92)
+    batten_mat = make_material("BoatBatten", (0.18, 0.12, 0.07), roughness=0.7)
+    blue_paint_mat = make_material("BoatBlue", (0.09, 0.22, 0.42), roughness=0.45)
     MAT.update({
         "charcoal": charcoal_mat,
         "end_grey": end_grey_mat,
@@ -1107,9 +1942,29 @@ def build():
         "nook_chair": nook_chair_mat,
         "white_metal": white_metal_mat,
         "picture_light": picture_light_mat,
+        "desk_light": picture_light_mat,
         "books": book_mats,
         # antique reading palette for the classical cases
         "classic_books": [book_mats[0], book_mats[2], book_mats[4]],
+        "grey_books": [book_grey_mat, book_slate_mat, book_bone_mat],
+        "marble": marble_mat,
+        "stone": inlay_mat,
+        "joint": stone_joint_mat,
+        "stone_wall": stone_wall,
+        "arcade_back": arcade_back_mat,
+        "leather": leather_mat,
+        "page": page_mat,
+        "cover_red": cover_red_mat,
+        "cover_blue": cover_blue_mat,
+        "acrylic": acrylic_mat,
+        "hull_black": hull_black_mat,
+        "hull_red": hull_red_mat,
+        "hull_green": hull_green_mat,
+        "hull_white": hull_white_mat,
+        "deck": deck_mat,
+        "sail": sail_mat,
+        "batten": batten_mat,
+        "blue_paint": blue_paint_mat,
     })
     ceiling_mat = make_material("Ceiling", (0.95, 0.93, 0.88), roughness=0.85)
     cove_mat = make_material("CoveLight", (1.0, 0.88, 0.66), roughness=0.5, emission=(1.0, 0.86, 0.62), strength=0.8)
@@ -1128,6 +1983,8 @@ def build():
     sign_mat = make_material("SignPanel", (0.96, 0.95, 0.92), roughness=0.5)
     sign_text = make_material("SignText", (0.10, 0.10, 0.11), roughness=0.5)
     door_mat = wood_panel
+    MAT["sign_panel"] = sign_mat
+    MAT["sign_text"] = sign_text
 
     # optional herringbone wood floor material (top floor reading zones)
     herring_mat = make_texture_material("HerringboneFloor", herringbone_image()) if is_top else None
@@ -1191,6 +2048,10 @@ def build():
         offset += m
     slab = add_mesh_object("Slab", verts, faces, marble_mat, collection, {"kind": "slab", "floor_id": FLOOR_ID})
     parent_to(slab, floor)
+
+    # ---- 2F round study hall (inlay, arcade, podium, junk, desks) ---------
+    if HALL:
+        build_atrium_hall(collection, floor, MAT)
 
     # ---- wood floor finish in reading zones (top floor) ------------------
     if herring_mat is not None:
@@ -1537,18 +2398,32 @@ def build():
         )
         parent_to(parent, shelves_group)
         rng = random.Random(sum(ord(c) for c in shelf["shelf_id"]) * 7919)
-        bm = ShelfMesh()
-        builder = TYPE_BUILDERS.get(stype)
-        if builder is not None:
-            builder(bm, shelf, rng)
-        else:
-            build_legacy_shelf(bm, shelf)
-        if bm.verts:
-            mesh = add_mesh_object(
-                f"{shelf['shelf_id']}_mesh", bm.verts, bm.faces, None, collection,
-                materials=bm.materials, face_mats=bm.face_mats,
+        if shelf.get("columns") and stype in ("arc-low", "arc-wall"):
+            # split the case into one mesh per column (5F convention)
+            column_meshes = (
+                build_arc_low_columns(shelf, rng)
+                if stype == "arc-low"
+                else build_arc_wall_columns(shelf, rng)
             )
-            parent_to(mesh, parent)
+            for column_index, column in enumerate(column_meshes):
+                mesh = add_mesh_object(
+                    f"{shelf['shelf_id']}-C{column_index + 1}", column.verts, column.faces,
+                    None, collection, materials=column.materials, face_mats=column.face_mats,
+                )
+                parent_to(mesh, parent)
+        else:
+            bm = ShelfMesh()
+            builder = TYPE_BUILDERS.get(stype)
+            if builder is not None:
+                builder(bm, shelf, rng)
+            else:
+                build_legacy_shelf(bm, shelf)
+            if bm.verts:
+                mesh = add_mesh_object(
+                    f"{shelf['shelf_id']}_mesh", bm.verts, bm.faces, None, collection,
+                    materials=bm.materials, face_mats=bm.face_mats,
+                )
+                parent_to(mesh, parent)
         if stype == "ring" and shelf["shelf_id"] in RING_NOOKS:
             build_ring_nook(shelf["shelf_id"], collection, parent)
 
@@ -1745,7 +2620,7 @@ def build():
         sign("fiction", "英文小说", (36366, 72500), 1.55, 1.8, math.pi)
     elif FLOOR_ID == "3F":
         sign("floor", "3F", (25013, 49437), 2.30, 0.9, -math.pi / 2)
-    else:
+    elif not HALL:
         sign("floor", "2F", (43200, 18000), 2.30, 0.9, 0.0)
 
     scene.unit_settings.length_unit = "METERS"

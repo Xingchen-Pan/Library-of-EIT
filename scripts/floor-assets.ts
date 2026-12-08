@@ -504,6 +504,83 @@ export function planSvg(floor: FloorData["floors"][number]): string {
     );
   }
 
+  const hall = (floor as any).details?.atrium_hall;
+  if (hall) {
+    const hx = hall.center[0];
+    const hy = hall.center[1];
+    const hr = hall.radius_mm;
+    const ht = hall.wall_thickness_mm;
+    const stroke = round(height * 0.0012, 0);
+    lines.push(
+      `<circle cx="${hx}" cy="${hy}" r="${round(hr + ht / 2, 0)}" fill="none" stroke="#9c9c9c" stroke-width="${round(ht, 0)}"/>`,
+    );
+    for (let k = 0; k < hall.bays; k++) {
+      const bearing = hall.pier_start_bearing_deg + (360 / hall.bays) * k;
+      const a = ((bearing - 90) * Math.PI) / 180;
+      const px = hx + (hr + ht / 2) * Math.cos(a);
+      const py = hy + (hr + ht / 2) * Math.sin(a);
+      lines.push(
+        `<circle cx="${round(px, 0)}" cy="${round(py, 0)}" r="${round(hall.pier_width_mm / 2, 0)}" fill="#b5b5b5" stroke="none"/>`,
+      );
+    }
+    const inlayRings: number[] = hall.inlay_rings_mm ?? [3100, 6475, 9850];
+    const extraRings: number[] = hall.extra_rings_mm ?? [];
+    for (const rr of [...inlayRings, ...extraRings]) {
+      lines.push(
+        `<circle cx="${hx}" cy="${hy}" r="${rr}" fill="none" stroke="#8c7f70" stroke-width="${round(height * 0.0008, 0)}"/>`,
+      );
+    }
+    lines.push(
+      `<circle cx="${hx}" cy="${hy}" r="${hall.platform.lower_radius_mm}" fill="#d8bb92" stroke="#8a5a2b" stroke-width="${stroke}"/>`,
+    );
+    lines.push(
+      `<circle cx="${hx}" cy="${hy}" r="${hall.platform.upper_radius_mm}" fill="#c9a878" stroke="#7b4a2d" stroke-width="${stroke}"/>`,
+    );
+    const boat = hall.boat;
+    lines.push(
+      `<ellipse cx="${hx}" cy="${hy}" rx="${round(boat.loa_mm / 2, 0)}" ry="${round(boat.beam_mm / 2, 0)}" transform="rotate(${round(boat.bearing_deg - 90, 2)} ${hx} ${hy})" fill="#3a2a20" stroke="#1f1712" stroke-width="${stroke}"/>`,
+    );
+    for (let k = 0; k < hall.open_books.count; k++) {
+      const b = hall.open_books.bearing_start_deg + (360 / hall.open_books.count) * k;
+      const a = ((b - 90) * Math.PI) / 180;
+      const px = hx + hall.open_books.radius_mm * Math.cos(a);
+      const py = hy + hall.open_books.radius_mm * Math.sin(a);
+      lines.push(
+        `<rect x="${round(px - 310, 0)}" y="${round(py - 220, 0)}" width="620" height="440" fill="#f4eee0" stroke="#8a7f6a" stroke-width="${stroke}" transform="rotate(${round(-b, 2)} ${round(px, 0)} ${round(py, 0)})"/>`,
+      );
+    }
+    for (const desk of (floor as any).details?.arc_desks ?? []) {
+      const arc = desk.arc;
+      const r = arc.radius_m * 1000;
+      const d = desk.depth_m * 1000;
+      const steps = Math.max(6, Math.round(Math.abs(arc.span_deg) / 4));
+      const pts: string[] = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = ((arc.start_deg + (arc.span_deg * i) / steps) * Math.PI) / 180;
+        pts.push(
+          `${round(arc.center[0] + r * Math.cos(a), 0)},${round(arc.center[1] + r * Math.sin(a), 0)}`,
+        );
+      }
+      for (let i = steps; i >= 0; i--) {
+        const a = ((arc.start_deg + (arc.span_deg * i) / steps) * Math.PI) / 180;
+        pts.push(
+          `${round(arc.center[0] + (r - d) * Math.cos(a), 0)},${round(arc.center[1] + (r - d) * Math.sin(a), 0)}`,
+        );
+      }
+      lines.push(
+        `<polygon points="${pts.join(" ")}" fill="#e6d3b8" stroke="#a07850" stroke-width="${stroke}"/>`,
+      );
+      for (let k = 0; k < desk.seats; k++) {
+        const a = ((arc.start_deg + (arc.span_deg * (k + 0.5)) / desk.seats) * Math.PI) / 180;
+        const px = arc.center[0] + (r + 300) * Math.cos(a);
+        const py = arc.center[1] + (r + 300) * Math.sin(a);
+        lines.push(
+          `<circle cx="${round(px, 0)}" cy="${round(py, 0)}" r="230" fill="#8d6a4c" stroke="none"/>`,
+        );
+      }
+    }
+  }
+
   for (const wall of floor.walls) {
     const style = WALL_STYLE[wall.kind] ?? { color: "#444444", opacity: 1 };
     const strokeWidth = Math.max(30, wall.thickness_m * 1000);
@@ -524,6 +601,8 @@ export function planSvg(floor: FloorData["floors"][number]): string {
     classic: ["#e8d2bc", "#7b4a2d"],
     "classic-long": ["#f2e0c4", "#9a6a3a"],
     "curved-classic": ["#ead8c6", "#a05a3a"],
+    "arc-low": ["#f0dcc2", "#a8703c"],
+    "arc-wall": ["#e2c9ab", "#8a5626"],
     ring: ["#e2d8f0", "#6a4b8a"],
   };
   const typeCounts = new Map<string, { name: string; count: number }>();
@@ -545,13 +624,13 @@ export function planSvg(floor: FloorData["floors"][number]): string {
       for (let i = 0; i <= steps; i++) {
         const a = ((arc.start_deg + (arc.span_deg * i) / steps) * Math.PI) / 180;
         pts.push(
-          `${round(arc.center[0] + (r + depth / 2) * Math.cos(a), 0)},${round(arc.center[1] + (r + depth / 2) * Math.sin(a), 0)}`,
+          `${round(arc.center[0] + r * Math.cos(a), 0)},${round(arc.center[1] + r * Math.sin(a), 0)}`,
         );
       }
       for (let i = steps; i >= 0; i--) {
         const a = ((arc.start_deg + (arc.span_deg * i) / steps) * Math.PI) / 180;
         pts.push(
-          `${round(arc.center[0] + (r - depth / 2) * Math.cos(a), 0)},${round(arc.center[1] + (r - depth / 2) * Math.sin(a), 0)}`,
+          `${round(arc.center[0] + (r - depth) * Math.cos(a), 0)},${round(arc.center[1] + (r - depth) * Math.sin(a), 0)}`,
         );
       }
       lines.push(

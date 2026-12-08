@@ -9,7 +9,7 @@
 
 ## 样例资产
 
-`eit-cad-v1` 按上述约定交付 2F、3F、5F 三层。楼层清单 `manifest.json` 记录模型 URL、二维原点/比例/轴向、楼面标高、书架/入口/连接点映射和三个标定点的回算误差；GLB 节点按 `EIT-Library/层/分类/业务节点` 组织，书架节点 `extras` 含 `shelf_id` 和 `floor_id`，5F 另含 `type` / `type_name`（1/2/3 号书柜、古典、微弧形古典、环形），节点下挂可拾取网格。构建、优化和校验命令见[资产说明](../../../assets/models/eit-library/cad-v1/README.md)，验收记录见[003 记录](../../task/records/003-floor-assets.md)。
+`eit-cad-v1` 按上述约定交付 2F、3F、5F 三层。楼层清单 `manifest.json` 记录模型 URL、二维原点/比例/轴向、楼面标高、书架/入口/连接点映射和三个标定点的回算误差；GLB 节点按 `EIT-Library/层/分类/业务节点` 组织，书架节点 `extras` 含 `shelf_id` 和 `floor_id`，5F 另含 `type` / `type_name`（1/2/3 号书柜、古典、微弧形古典、环形），节点下挂可拾取网格。2F 只交付中庭研习大厅：`details.atrium_hall` 记录中庭半径、20 个拱券、两级圆台与帆船参数，书架类型为 `arc-low`（第一至三圈弧形矮架）与 `arc-wall`（贴墙弧形架），弧形书桌记录在 `details.arc_desks`。构建、优化和校验命令见[资产说明](../../../assets/models/eit-library/cad-v1/README.md)，验收记录见[003 记录](../../task/records/003-floor-assets.md)。
 
 ## 版本和异常
 
