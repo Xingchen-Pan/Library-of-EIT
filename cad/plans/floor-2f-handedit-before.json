@@ -1,0 +1,2631 @@
+{
+  "file": "C:\\Users\\Firstly\\eit-library\\Library-of-EIT\\assets\\models\\eit-library\\cad-v1\\floor-2f.blend1",
+  "scene": "Scene",
+  "unit_settings": {
+    "system": "METRIC",
+    "length_unit": "METERS",
+    "scale_length": 1.0
+  },
+  "collections": [],
+  "object_count": 115,
+  "mesh_count": 63,
+  "material_count": 28,
+  "materials": [
+    "Acrylic",
+    "BoatBatten",
+    "BoatBlue",
+    "BoatDeck",
+    "BoatSail",
+    "BookCoverBlue",
+    "BookCoverRed",
+    "BookPage",
+    "Book_Cream",
+    "Book_Ochre",
+    "Book_Red",
+    "Brass",
+    "DarkMetal",
+    "Hull_Black",
+    "Hull_Green",
+    "Hull_Red",
+    "Hull_White",
+    "Leather",
+    "Marble",
+    "PictureLight",
+    "ShelfWood",
+    "SignPanel",
+    "SignText",
+    "StoneInlay",
+    "StoneJoint",
+    "StoneWall",
+    "WalnutDark",
+    "WoodPanel"
+  ],
+  "objects": {
+    "2F": {
+      "type": "EMPTY",
+      "parent": "EIT-Library",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 5.4],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "floor_id": "2F",
+        "name": "二层中庭研习大厅",
+        "elevation_m": 5.4,
+        "kind": "floor"
+      }
+    },
+    "2F-D1-01": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [3.783, 3.783, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.497787],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 3.783, 0.707107, 0.707107, 0.0, 3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D1-01",
+        "seats": 6
+      }
+    },
+    "2F-D1-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-D1-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 3.783, 0.707107, 0.707107, 0.0, 3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.707794, 5.069417, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[1.161202, 1.161202, 5.4], [5.953413, 5.953413, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D1-02": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [3.783, -3.783, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.785398],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 3.783, -0.707107, 0.707107, 0.0, -3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D1-02",
+        "seats": 6
+      }
+    },
+    "2F-D1-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-D1-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 3.783, -0.707107, 0.707107, 0.0, -3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.707794, 5.069416, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[1.161202, -5.953413, 5.4], [5.953413, -1.161202, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D1-03": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [-3.783, -3.783, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.356194],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -3.783, -0.707107, -0.707107, 0.0, -3.783, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D1-03",
+        "seats": 6
+      }
+    },
+    "2F-D1-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-D1-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -3.783, -0.707107, -0.707107, 0.0, -3.783, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.707794, 5.069416, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.953413, -5.953413, 5.4], [-1.161202, -1.161202, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D1-04": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [-3.783, 3.783, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.926991],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -3.783, 0.707107, -0.707107, 0.0, 3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D1-04",
+        "seats": 6
+      }
+    },
+    "2F-D1-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-D1-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -3.783, 0.707107, -0.707107, 0.0, 3.783, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.707794, 5.069417, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.953413, 1.161202, 5.4], [-1.161202, 5.953413, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D2-01": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [5.2326, 5.2326, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.497787],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 5.2326, 0.707107, 0.707107, 0.0, 5.2326, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D2-01",
+        "seats": 6
+      }
+    },
+    "2F-D2-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-D2-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 5.2326, 0.707107, 0.707107, 0.0, 5.2326, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.481381, 4.602462, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[2.937269, 2.937269, 5.4], [7.239196, 7.239195, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D2-02": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [5.2326, -5.2326, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.785398],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 5.2326, -0.707107, 0.707107, 0.0, -5.2326, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D2-02",
+        "seats": 6
+      }
+    },
+    "2F-D2-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-D2-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 5.2326, -0.707107, 0.707107, 0.0, -5.2326, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.481381, 4.602461, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[2.937269, -7.239196, 5.4], [7.239196, -2.937269, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D2-03": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [-5.2326, -5.2326, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.356194],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -5.2326, -0.707107, -0.707107, 0.0, -5.2326, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D2-03",
+        "seats": 6
+      }
+    },
+    "2F-D2-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-D2-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -5.2326, -0.707107, -0.707107, 0.0, -5.2326, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.481381, 4.602461, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-7.239196, -7.239196, 5.4], [-2.937269, -2.937269, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-D2-04": {
+      "type": "EMPTY",
+      "parent": "Arc_Desks",
+      "collections": ["Scene Collection"],
+      "location": [-5.2326, 5.2326, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.926991],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -5.2326, 0.707107, -0.707107, 0.0, 5.2326, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F",
+        "desk_id": "2F-D2-04",
+        "seats": 6
+      }
+    },
+    "2F-D2-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-D2-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -5.2326, 0.707107, -0.707107, 0.0, 5.2326, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.481381, 4.602462, 1.18],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-7.239196, 2.937269, 5.4], [-2.937269, 7.239196, 6.58]],
+      "verts": 984,
+      "faces": 814,
+      "materials": ["WoodPanel", "WalnutDark", "Brass", "Leather"]
+    },
+    "2F-R1-01": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.3234, 3.3234, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.497787],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 3.3234, 0.707107, 0.707107, 0.0, 3.3234, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R1-01",
+        "section": "中庭研习大厅 · 第一圈书架",
+        "bays": 6,
+        "length_m": 5.7,
+        "depth_m": 0.45,
+        "rotation_deg": 315.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行6列）"
+      }
+    },
+    "2F-R1-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-R1-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 3.3234, 0.707107, 0.707107, 0.0, 3.3234, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.291124, 5.391247, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[0.525557, 0.525557, 5.4], [5.250707, 5.250707, 6.55]],
+      "verts": 3012,
+      "faces": 2466,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Red", "Book_Cream"]
+    },
+    "2F-R1-02": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.3234, -3.3234, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.785398],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 3.3234, -0.707107, 0.707107, 0.0, -3.3234, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R1-02",
+        "section": "中庭研习大厅 · 第一圈书架",
+        "bays": 6,
+        "length_m": 5.7,
+        "depth_m": 0.45,
+        "rotation_deg": 45.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行6列）"
+      }
+    },
+    "2F-R1-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-R1-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, 0.707107, 0.0, 3.3234, -0.707107, 0.707107, 0.0, -3.3234, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.291124, 5.391246, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[0.525557, -5.250707, 5.4], [5.250707, -0.525557, 6.55]],
+      "verts": 2996,
+      "faces": 2454,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Cream", "Book_Ochre", "Book_Red"]
+    },
+    "2F-R1-03": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.3234, -3.3234, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.356194],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -3.3234, -0.707107, -0.707107, 0.0, -3.3234, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R1-03",
+        "section": "中庭研习大厅 · 第一圈书架",
+        "bays": 6,
+        "length_m": 5.7,
+        "depth_m": 0.45,
+        "rotation_deg": 135.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行6列）"
+      }
+    },
+    "2F-R1-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-R1-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, 0.707107, 0.0, -3.3234, -0.707107, -0.707107, 0.0, -3.3234, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.291124, 5.391246, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.250707, -5.250707, 5.4], [-0.525557, -0.525557, 6.55]],
+      "verts": 3108,
+      "faces": 2538,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Cream", "Book_Ochre"]
+    },
+    "2F-R1-04": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.3234, 3.3234, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.926991],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -3.3234, 0.707107, -0.707107, 0.0, 3.3234, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R1-04",
+        "section": "中庭研习大厅 · 第一圈书架",
+        "bays": 6,
+        "length_m": 5.7,
+        "depth_m": 0.45,
+        "rotation_deg": 225.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行6列）"
+      }
+    },
+    "2F-R1-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-R1-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.707107, -0.707107, 0.0, -3.3234, 0.707107, -0.707107, 0.0, 3.3234, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.291124, 5.391247, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.250707, 0.525557, 5.4], [-0.525557, 5.250707, 6.55]],
+      "verts": 3052,
+      "faces": 2496,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Red", "Book_Cream"]
+    },
+    "2F-R2-01": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.0825, 6.0051, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.186635],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.456668, -0.889637, 0.0, 3.0825, 0.889637, 0.456668, 0.0, 6.0051, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-01",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 297.1723,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.456668, -0.889637, 0.0, 3.0825, 0.889637, 0.456668, 0.0, 6.0051, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[1.048287, 4.462684, 5.4], [4.783173, 6.897744, 6.55]],
+      "verts": 2004,
+      "faces": 1638,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Cream", "Book_Ochre", "Book_Red"]
+    },
+    "2F-R2-02": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [6.0051, 3.0825, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.808939],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.889637, -0.456668, 0.0, 6.0051, 0.456668, 0.889637, 0.0, 3.0825, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-02",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 332.8277,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.889637, -0.456668, 0.0, 6.0051, 0.456668, 0.889637, 0.0, 3.0825, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[4.462683, 1.048287, 5.4], [6.897745, 4.783172, 6.55]],
+      "verts": 2028,
+      "faces": 1656,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Cream", "Book_Ochre"]
+    },
+    "2F-R2-03": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [6.0051, -3.0825, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.474246],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.889637, 0.456668, 0.0, 6.0051, -0.456668, 0.889637, 0.0, -3.0825, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-03",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 27.1723,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.889637, 0.456668, 0.0, 6.0051, -0.456668, 0.889637, 0.0, -3.0825, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[4.462683, -4.783172, 5.4], [6.897744, -1.048287, 6.55]],
+      "verts": 2044,
+      "faces": 1668,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Red", "Book_Cream"]
+    },
+    "2F-R2-04": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.0825, -6.0051, 0.0],
+      "rotation_euler": [0.0, 0.0, -1.09655],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.456668, 0.889637, 0.0, 3.0825, -0.889637, 0.456668, 0.0, -6.0051, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-04",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 62.8277,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.456668, 0.889637, 0.0, 3.0825, -0.889637, 0.456668, 0.0, -6.0051, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[1.048287, -6.897744, 5.4], [4.783172, -4.462684, 6.55]],
+      "verts": 2084,
+      "faces": 1698,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Ochre", "Book_Cream"]
+    },
+    "2F-R2-05": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.0825, -6.0051, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.045043],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.456668, 0.889637, 0.0, -3.0825, -0.889637, -0.456668, 0.0, -6.0051, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-05",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 117.1723,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-05_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-05",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.456668, 0.889637, 0.0, -3.0825, -0.889637, -0.456668, 0.0, -6.0051, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-4.783172, -6.897744, 5.4], [-1.048287, -4.462683, 6.55]],
+      "verts": 2084,
+      "faces": 1698,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Ochre", "Book_Cream"]
+    },
+    "2F-R2-06": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-6.0051, -3.0825, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.667346],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.889637, 0.456668, 0.0, -6.0051, -0.456668, -0.889637, 0.0, -3.0825, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-06",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 152.8277,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-06_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-06",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.889637, 0.456668, 0.0, -6.0051, -0.456668, -0.889637, 0.0, -3.0825, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-6.897744, -4.783172, 5.4], [-4.462683, -1.048287, 6.55]],
+      "verts": 2020,
+      "faces": 1650,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Cream", "Book_Red"]
+    },
+    "2F-R2-07": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-6.0051, 3.0825, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.615839],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.889637, -0.456668, 0.0, -6.0051, 0.456668, -0.889637, 0.0, 3.0825, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-07",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 207.1723,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-07_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-07",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.889637, -0.456668, 0.0, -6.0051, 0.456668, -0.889637, 0.0, 3.0825, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-6.897744, 1.048287, 5.4], [-4.462683, 4.783172, 6.55]],
+      "verts": 2148,
+      "faces": 1746,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Cream", "Book_Red"]
+    },
+    "2F-R2-08": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.0825, 6.0051, 0.0],
+      "rotation_euler": [0.0, 0.0, -4.238143],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.456668, -0.889637, 0.0, -3.0825, 0.889637, -0.456668, 0.0, 6.0051, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R2-08",
+        "section": "中庭研习大厅 · 第二圈书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 242.8277,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（3行4列）"
+      }
+    },
+    "2F-R2-08_mesh": {
+      "type": "MESH",
+      "parent": "2F-R2-08",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.456668, -0.889637, 0.0, -3.0825, 0.889637, -0.456668, 0.0, 6.0051, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.790379, 3.792495, 1.15],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-4.783173, 4.462684, 5.4], [-1.048287, 6.897744, 6.55]],
+      "verts": 2068,
+      "faces": 1686,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Cream", "Book_Ochre", "Book_Red"]
+    },
+    "2F-R3-01": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [5.1431, 7.0789, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.340707],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.587785, -0.809017, 0.0, 5.1431, 0.809017, 0.587785, 0.0, 7.0789, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-01",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 306.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.587785, -0.809017, 0.0, 5.1431, 0.809017, 0.587785, 0.0, 7.0789, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[4.054817, 6.091969, 5.4], [5.947022, 7.674442, 6.35]],
+      "verts": 816,
+      "faces": 668,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Cream", "Book_Ochre"]
+    },
+    "2F-R3-02": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [7.0789, 5.1431, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.654867],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.809017, -0.587785, 0.0, 7.0789, 0.587785, 0.809017, 0.0, 5.1431, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-02",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 324.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.809017, -0.587785, 0.0, 7.0789, 0.587785, 0.809017, 0.0, 5.1431, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[6.091969, 4.054817, 5.4], [7.674443, 5.947022, 6.35]],
+      "verts": 880,
+      "faces": 716,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Red", "Book_Cream"]
+    },
+    "2F-R3-03": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [8.3217, 2.7039, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.969026],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.951057, -0.309017, 0.0, 8.3217, 0.309017, 0.951057, 0.0, 2.7039, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-03",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 342.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.951057, -0.309017, 0.0, 8.3217, 0.309017, 0.951057, 0.0, 2.7039, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[7.532728, 1.620795, 5.4], [8.650567, 3.637508, 6.35]],
+      "verts": 864,
+      "faces": 704,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Ochre", "Book_Cream"]
+    },
+    "2F-R3-04": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [8.3217, -2.7039, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.314159],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.951057, 0.309017, 0.0, 8.3217, -0.309017, 0.951057, 0.0, -2.7039, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-04",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 18.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.951057, 0.309017, 0.0, 8.3217, -0.309017, 0.951057, 0.0, -2.7039, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[7.532728, -3.637508, 5.4], [8.650567, -1.620795, 6.35]],
+      "verts": 872,
+      "faces": 710,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Ochre", "Book_Cream"]
+    },
+    "2F-R3-05": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [7.0789, -5.1431, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.628319],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.809017, 0.587785, 0.0, 7.0789, -0.587785, 0.809017, 0.0, -5.1431, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-05",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 36.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-05_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-05",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.809017, 0.587785, 0.0, 7.0789, -0.587785, 0.809017, 0.0, -5.1431, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[6.091969, -5.947022, 5.4], [7.674442, -4.054817, 6.35]],
+      "verts": 872,
+      "faces": 710,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Cream", "Book_Red"]
+    },
+    "2F-R3-06": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [5.1431, -7.0789, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.942478],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.587785, 0.809017, 0.0, 5.1431, -0.809017, 0.587785, 0.0, -7.0789, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-06",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 54.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-06_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-06",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.587785, 0.809017, 0.0, 5.1431, -0.809017, 0.587785, 0.0, -7.0789, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[4.054817, -7.674442, 5.4], [5.947022, -6.091969, 6.35]],
+      "verts": 872,
+      "faces": 710,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Cream", "Book_Red"]
+    },
+    "2F-R3-07": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-5.1431, -7.0789, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.199115],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.587785, 0.809017, 0.0, -5.1431, -0.809017, -0.587785, 0.0, -7.0789, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-07",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 126.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-07_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-07",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.587785, 0.809017, 0.0, -5.1431, -0.809017, -0.587785, 0.0, -7.0789, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.947022, -7.674442, 5.4], [-4.054817, -6.091969, 6.35]],
+      "verts": 864,
+      "faces": 704,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Cream", "Book_Ochre", "Book_Red"]
+    },
+    "2F-R3-08": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-7.0789, -5.1431, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.513274],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.809017, 0.587785, 0.0, -7.0789, -0.587785, -0.809017, 0.0, -5.1431, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-08",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 144.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-08_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-08",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.809017, 0.587785, 0.0, -7.0789, -0.587785, -0.809017, 0.0, -5.1431, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-7.674442, -5.947022, 5.4], [-6.091969, -4.054817, 6.35]],
+      "verts": 800,
+      "faces": 656,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Cream", "Book_Red"]
+    },
+    "2F-R3-09": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-8.3217, -2.7039, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.827433],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.951056, 0.309017, 0.0, -8.3217, -0.309017, -0.951056, 0.0, -2.7039, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-09",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 162.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-09_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-09",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.951056, 0.309017, 0.0, -8.3217, -0.309017, -0.951056, 0.0, -2.7039, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-8.650567, -3.637508, 5.4], [-7.532728, -1.620795, 6.35]],
+      "verts": 888,
+      "faces": 722,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Cream", "Book_Ochre"]
+    },
+    "2F-R3-10": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-8.3217, 2.7039, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.455752],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.951057, -0.309017, 0.0, -8.3217, 0.309017, -0.951057, 0.0, 2.7039, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-10",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 198.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-10_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-10",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.951057, -0.309017, 0.0, -8.3217, 0.309017, -0.951057, 0.0, 2.7039, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-8.650567, 1.620795, 5.4], [-7.532728, 3.637508, 6.35]],
+      "verts": 816,
+      "faces": 668,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Cream", "Book_Ochre"]
+    },
+    "2F-R3-11": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-7.0789, 5.1431, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.769911],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.809017, -0.587785, 0.0, -7.0789, 0.587785, -0.809017, 0.0, 5.1431, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-11",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 216.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-11_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-11",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.809017, -0.587785, 0.0, -7.0789, 0.587785, -0.809017, 0.0, 5.1431, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-7.674443, 4.054817, 5.4], [-6.091969, 5.947022, 6.35]],
+      "verts": 880,
+      "faces": 716,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Ochre", "Book_Red", "Book_Cream"]
+    },
+    "2F-R3-12": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-5.1431, 7.0789, 0.0],
+      "rotation_euler": [0.0, 0.0, -4.084071],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.587785, -0.809017, 0.0, -5.1431, 0.809017, -0.587785, 0.0, 7.0789, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-R3-12",
+        "section": "中庭研习大厅 · 第三圈书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.4,
+        "rotation_deg": 234.0,
+        "type": "arc-low",
+        "type_name": "微弧形古典书架（2行2列）"
+      }
+    },
+    "2F-R3-12_mesh": {
+      "type": "MESH",
+      "parent": "2F-R3-12",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.587785, -0.809017, 0.0, -5.1431, 0.809017, -0.587785, 0.0, 7.0789, 0.0, 0.0, 1.0, 5.4,
+        0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.543783, 1.943812, 0.95],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.947022, 6.091969, 5.4], [-4.054817, 7.674442, 6.35]],
+      "verts": 864,
+      "faces": 704,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood", "Book_Red", "Book_Ochre", "Book_Cream"]
+    },
+    "2F-W1-01": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.999, 9.6545, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.105088],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.382684, -0.923879, 0.0, 3.999, 0.923879, 0.382684, 0.0, 9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-01",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.45,
+        "rotation_deg": 292.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层2列）"
+      }
+    },
+    "2F-W1-01_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-01",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.382684, -0.923879, 0.0, 3.999, 0.923879, 0.382684, 0.0, 9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.57093, 1.933948, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[2.884085, 8.749593, 5.4], [4.889306, 10.017154, 8.1]],
+      "verts": 1476,
+      "faces": 1172,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Red",
+        "Book_Ochre",
+        "Book_Cream",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-02": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [9.6545, 3.999, 0.0],
+      "rotation_euler": [0.0, 0.0, -5.890486],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.92388, -0.382683, 0.0, 9.6545, 0.382683, 0.92388, 0.0, 3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-02",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 337.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-02_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-02",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.92388, -0.382683, 0.0, 9.6545, 0.382683, 0.92388, 0.0, 3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[8.277126, 1.969713, 5.4], [10.376489, 5.756818, 8.1]],
+      "verts": 2652,
+      "faces": 2132,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Ochre",
+        "Book_Cream",
+        "Book_Red",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-03": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [9.6545, -3.999, 0.0],
+      "rotation_euler": [0.0, 0.0, -0.392699],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.92388, 0.382683, 0.0, 9.6545, -0.382683, 0.92388, 0.0, -3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-03",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 22.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-03_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-03",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.92388, 0.382683, 0.0, 9.6545, -0.382683, 0.92388, 0.0, -3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[8.277126, -5.756818, 5.4], [10.376489, -1.969713, 8.1]],
+      "verts": 2796,
+      "faces": 2240,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Ochre",
+        "Book_Cream",
+        "Book_Red",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-04": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [3.999, -9.6545, 0.0],
+      "rotation_euler": [0.0, 0.0, -1.178097],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.382683, 0.92388, 0.0, 3.999, -0.92388, 0.382683, 0.0, -9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-04",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 67.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-04_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-04",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.382683, 0.92388, 0.0, 3.999, -0.92388, 0.382683, 0.0, -9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[1.969713, -10.376489, 5.4], [5.756818, -8.277126, 8.1]],
+      "verts": 2700,
+      "faces": 2168,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Cream",
+        "Book_Ochre",
+        "Book_Red",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-05": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.999, -9.6545, 0.0],
+      "rotation_euler": [0.0, 0.0, -1.963495],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.382683, 0.92388, 0.0, -3.999, -0.92388, -0.382683, 0.0, -9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-05",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 112.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-05_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-05",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.382683, 0.92388, 0.0, -3.999, -0.92388, -0.382683, 0.0, -9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-5.756818, -10.376489, 5.4], [-1.969713, -8.277126, 8.1]],
+      "verts": 2892,
+      "faces": 2312,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Ochre",
+        "Book_Cream",
+        "Book_Red",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-06": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-9.6545, -3.999, 0.0],
+      "rotation_euler": [0.0, 0.0, -2.748893],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.92388, 0.382683, 0.0, -9.6545, -0.382683, -0.92388, 0.0, -3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-06",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 157.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-06_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-06",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.92388, 0.382683, 0.0, -9.6545, -0.382683, -0.92388, 0.0, -3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-10.376489, -5.756818, 5.4], [-8.277126, -1.969713, 8.1]],
+      "verts": 2868,
+      "faces": 2294,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Red",
+        "Book_Cream",
+        "Book_Ochre",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-07": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-9.6545, 3.999, 0.0],
+      "rotation_euler": [0.0, 0.0, -3.534292],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.92388, -0.382683, 0.0, -9.6545, 0.382683, -0.92388, 0.0, 3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-07",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 4,
+        "length_m": 3.8,
+        "depth_m": 0.45,
+        "rotation_deg": 202.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层4列）"
+      }
+    },
+    "2F-W1-07_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-07",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.92388, -0.382683, 0.0, -9.6545, 0.382683, -0.92388, 0.0, 3.999, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.693383, 3.811924, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-10.376489, 1.969713, 5.4], [-8.277126, 5.756818, 8.1]],
+      "verts": 2780,
+      "faces": 2228,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Red",
+        "Book_Ochre",
+        "Book_Cream",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "2F-W1-08": {
+      "type": "EMPTY",
+      "parent": "Shelves",
+      "collections": ["Scene Collection"],
+      "location": [-3.999, 9.6545, 0.0],
+      "rotation_euler": [0.0, 0.0, -4.31969],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.382684, -0.92388, 0.0, -3.999, 0.92388, -0.382684, 0.0, 9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelf",
+        "floor_id": "2F",
+        "shelf_id": "2F-W1-08",
+        "section": "中庭研习大厅 · 贴墙书架",
+        "bays": 2,
+        "length_m": 1.9,
+        "depth_m": 0.45,
+        "rotation_deg": 247.5,
+        "type": "arc-wall",
+        "type_name": "贴墙微弧形古典书架（5层2列）"
+      }
+    },
+    "2F-W1-08_mesh": {
+      "type": "MESH",
+      "parent": "2F-W1-08",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        -0.382684, -0.92388, 0.0, -3.999, 0.92388, -0.382684, 0.0, 9.6545, 0.0, 0.0, 1.0, 5.4, 0.0,
+        0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.57093, 1.933948, 2.7],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-4.889306, 8.749593, 5.4], [-2.884085, 10.017154, 8.1]],
+      "verts": 1484,
+      "faces": 1178,
+      "materials": [
+        "WalnutDark",
+        "WoodPanel",
+        "ShelfWood",
+        "Book_Red",
+        "Book_Cream",
+        "Book_Ochre",
+        "Brass",
+        "PictureLight"
+      ]
+    },
+    "Arc_Desks": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "furniture",
+        "floor_id": "2F"
+      }
+    },
+    "Arcade_Arches": {
+      "type": "MESH",
+      "parent": "Atrium_Arcade",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [21.700001, 21.700001, 1.8],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "arcade_arch",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-10.85, -10.85, 6.4], [10.85, 10.85, 8.2]],
+      "verts": 1240,
+      "faces": 1720,
+      "materials": ["StoneWall"]
+    },
+    "Arcade_Entablature": {
+      "type": "MESH",
+      "parent": "Atrium_Arcade",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [22.02, 22.02, 0.2],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "arcade_entablature",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-11.01, -11.01, 8.0], [11.01, 11.01, 8.2]],
+      "verts": 576,
+      "faces": 576,
+      "materials": ["StoneWall"]
+    },
+    "Arcade_OuterWall": {
+      "type": "MESH",
+      "parent": "Atrium_Arcade",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [21.9, 21.9, 2.8],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "arcade_wall",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-10.95, -10.95, 5.4], [10.95, 10.95, 8.2]],
+      "verts": 288,
+      "faces": 288,
+      "materials": ["StoneWall"]
+    },
+    "Arcade_Piers": {
+      "type": "MESH",
+      "parent": "Atrium_Arcade",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [21.54038, 21.54038, 1.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "arcade_pier",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-10.77019, -10.77019, 5.4], [10.77019, 10.77019, 6.4]],
+      "verts": 880,
+      "faces": 840,
+      "materials": ["StoneWall"]
+    },
+    "Atrium_Arcade": {
+      "type": "EMPTY",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "arcade",
+        "floor_id": "2F"
+      }
+    },
+    "Atrium_Hall": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "atrium_hall",
+        "floor_id": "2F"
+      }
+    },
+    "Atrium_Hall_Inlay": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [19.799999, 19.799999, 0.008],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-9.9, -9.9, 5.404], [9.9, 9.9, 5.412]],
+      "verts": 768,
+      "faces": 768,
+      "materials": ["StoneInlay"]
+    },
+    "Atrium_Hall_Joints": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [20.714001, 20.714001, 0.006],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "floor_inlay",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-10.357, -10.357, 5.4], [10.357, 10.357, 5.406]],
+      "verts": 288,
+      "faces": 216,
+      "materials": ["StoneJoint"]
+    },
+    "Boat": {
+      "type": "EMPTY",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 1.16],
+      "rotation_euler": [0.0, 0.0, 0.785398],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "boat",
+        "floor_id": "2F",
+        "loa_m": 3.6
+      }
+    },
+    "Boat_Cradle": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [1.88, 0.58, 0.36],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-0.94, -0.29, 6.2], [0.94, 0.29, 6.56]],
+      "verts": 56,
+      "faces": 42,
+      "materials": ["WalnutDark"]
+    },
+    "Boat_Deck_Details": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [2.72, 0.792913, 4.502976],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.616769, -1.616769, 6.6], [0.867236, 0.867236, 11.102976]],
+      "verts": 180,
+      "faces": 126,
+      "materials": ["BoatBlue", "WalnutDark", "Hull_Black", "DarkMetal", "Brass", "Hull_Red"]
+    },
+    "Boat_Hull": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [3.6, 0.839428, 1.117857],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.569575, -1.569575, 6.562143], [1.569575, 1.569575, 7.68]],
+      "verts": 1405,
+      "faces": 355,
+      "materials": ["Hull_Black", "Hull_Green", "Hull_Red", "BoatDeck", "Hull_White"]
+    },
+    "Boat_Masts": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [2.996647, 0.11, 3.59],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.211711, -1.211711, 7.132976], [0.98502, 0.98502, 10.722977]],
+      "verts": 144,
+      "faces": 78,
+      "materials": ["WalnutDark", "Brass"]
+    },
+    "Boat_Rigging": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [3.571804, 0.788388, 3.503714],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.541619, -1.541619, 7.18243], [1.541503, 1.541503, 10.686145]],
+      "verts": 80,
+      "faces": 40,
+      "materials": ["DarkMetal"]
+    },
+    "Boat_Sails": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.707107, 0.0, 0.0, 0.707107, 0.707107, 0.0, 0.0, 0.0, 0.0, 1.0, 6.56, 0.0, 0.0,
+        0.0, 1.0
+      ],
+      "dimensions": [3.5129, 0.385959, 2.31],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.760704, -1.671407, 7.522976], [0.996206, 1.085502, 9.832976]],
+      "verts": 2640,
+      "faces": 660,
+      "materials": ["BoatSail", "BoatBatten"]
+    },
+    "Boat_Transom_Text": {
+      "type": "MESH",
+      "parent": "Boat",
+      "collections": ["Scene Collection"],
+      "location": [-1.816, 0.0, 0.82],
+      "rotation_euler": [1.570796, 0.0, -1.570796],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        0.707107, -0.0, -0.707107, -1.284106, -0.707107, -0.0, -0.707107, -1.284106, 0.0, 1.0, -0.0,
+        7.38, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.19411, 0.095708, 0.008],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.355563, -1.355563, 7.327361], [-1.212649, -1.212649, 7.423069]],
+      "verts": 2364,
+      "faces": 1769,
+      "materials": ["Hull_White"]
+    },
+    "Connectors": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "connectors",
+        "floor_id": "2F"
+      }
+    },
+    "Display_Books": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [4.54, 4.54, 0.08],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-2.27, -2.27, 5.95], [2.27, 2.27, 6.03]],
+      "verts": 384,
+      "faces": 288,
+      "materials": ["DarkMetal", "BookCoverRed", "BookPage", "BookCoverBlue"]
+    },
+    "Display_Boxes": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [3.148817, 4.225797, 0.11],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-2.112899, -2.112899, 5.95], [1.035918, 2.112899, 6.06]],
+      "verts": 48,
+      "faces": 36,
+      "materials": ["Acrylic", "BookCoverBlue"]
+    },
+    "EIT-Library": {
+      "type": "EMPTY",
+      "parent": null,
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "building_id": "eit-library",
+        "model_version": "eit-cad-v1",
+        "kind": "building"
+      }
+    },
+    "Entrances": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "entrances",
+        "floor_id": "2F"
+      }
+    },
+    "Podium": {
+      "type": "EMPTY",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "podium",
+        "floor_id": "2F"
+      }
+    },
+    "Podium_Base": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [4.52, 4.52, 0.12],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-2.26, -2.26, 5.4], [2.26, 2.26, 5.52]],
+      "verts": 144,
+      "faces": 74,
+      "materials": ["WalnutDark"]
+    },
+    "Podium_Body": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [4.716, 4.716, 0.33],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-2.358, -2.358, 5.52], [2.358, 2.358, 5.85]],
+      "verts": 720,
+      "faces": 650,
+      "materials": ["WoodPanel", "WalnutDark"]
+    },
+    "Podium_Sign": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.32, 0.024, 0.1],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-0.16, -2.392, 5.97], [0.16, -2.368, 6.07]],
+      "verts": 8,
+      "faces": 6,
+      "materials": ["SignPanel"]
+    },
+    "Podium_Sign_Text": {
+      "type": "MESH",
+      "parent": "Atrium_Hall",
+      "collections": ["Scene Collection"],
+      "location": [0.0, -2.36, 0.62],
+      "rotation_euler": [1.570796, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, -0.0, -1.0, -2.36, 0.0, 1.0, -0.0, 6.02, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.157222, 0.026001, 0.004],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-0.079142, -2.362, 6.005647], [0.07808, -2.358, 6.031647]],
+      "verts": 4836,
+      "faces": 3659,
+      "materials": ["SignText"]
+    },
+    "Podium_Top": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [4.8, 4.8, 0.12],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-2.4, -2.4, 5.85], [2.4, 2.4, 5.97]],
+      "verts": 288,
+      "faces": 148,
+      "materials": ["ShelfWood"]
+    },
+    "Podium_Upper": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [2.8, 2.8, 0.23],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.4, -1.4, 5.97], [1.4, 1.4, 6.2]],
+      "verts": 432,
+      "faces": 222,
+      "materials": ["WalnutDark", "WoodPanel", "ShelfWood"]
+    },
+    "Podium_Upper_Grain": {
+      "type": "MESH",
+      "parent": "Podium",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [2.740103, 2.740103, 0.002],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {},
+      "bbox_world": [[-1.370052, -1.370052, 6.2], [1.370052, 1.370052, 6.202]],
+      "verts": 128,
+      "faces": 96,
+      "materials": ["WalnutDark"]
+    },
+    "Shelves": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "shelves",
+        "floor_id": "2F"
+      }
+    },
+    "Signs": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "signs",
+        "floor_id": "2F"
+      }
+    },
+    "Slab": {
+      "type": "MESH",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [21.9, 21.9, 0.2],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "slab",
+        "floor_id": "2F"
+      },
+      "bbox_world": [[-10.95, -10.95, 5.2], [10.95, 10.95, 5.4]],
+      "verts": 144,
+      "faces": 212,
+      "materials": ["Marble"]
+    },
+    "Walls": {
+      "type": "EMPTY",
+      "parent": "2F",
+      "collections": ["Scene Collection"],
+      "location": [0.0, 0.0, 0.0],
+      "rotation_euler": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "matrix_world": [
+        1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 5.4, 0.0, 0.0, 0.0, 1.0
+      ],
+      "dimensions": [0.0, 0.0, 0.0],
+      "hide_render": false,
+      "hide_viewport": false,
+      "extras": {
+        "kind": "walls",
+        "floor_id": "2F"
+      }
+    }
+  }
+}

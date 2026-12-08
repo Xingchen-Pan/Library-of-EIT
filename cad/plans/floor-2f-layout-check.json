@@ -1,0 +1,587 @@
+{
+  "floor_id": "2F",
+  "rings_m": [3.1, 6.475, 9.85],
+  "ring1_shelf_back_m": 4.4275,
+  "ring2_shelf_back_m": 7.8025,
+  "ring3_shelf_back_m": 10.85,
+  "outer_shelf_back_m": 13.79,
+  "outer_wall_in_m": 13.79,
+  "outer_fill_front_m": 13.65,
+  "checks": [
+    {
+      "name": "ring1 assembly centre - zone centre",
+      "value_mm": -0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "ring2 assembly centre - zone centre",
+      "value_mm": -0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "corridor band count",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "2/2"
+    },
+    {
+      "name": "corridor band 1 inside the corridor",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "r=11.250 m"
+    },
+    {
+      "name": "corridor band 2 inside the corridor",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "r=12.960 m"
+    },
+    {
+      "name": "ring1 desk count (one per case)",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "4/4"
+    },
+    {
+      "name": "2F-D1-01 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-01 inner edge - 2F-R1-01 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-01 bearing - 2F-R1-01 bearing (deg)",
+      "value_mm": 0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-02 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-02 inner edge - 2F-R1-02 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-02 bearing - 2F-R1-02 bearing (deg)",
+      "value_mm": 0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-03 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-03 inner edge - 2F-R1-03 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-03 bearing - 2F-R1-03 bearing (deg)",
+      "value_mm": 0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-04 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-04 inner edge - 2F-R1-04 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D1-04 bearing - 2F-R1-04 bearing (deg)",
+      "value_mm": 0.0,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "ring1 seats per desk",
+      "value_mm": 6.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "6"
+    },
+    {
+      "name": "ring2 desk count (one per case)",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "8/8"
+    },
+    {
+      "name": "2F-D2-01 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-01 inner edge - 2F-R2-01 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-01 bearing - 2F-R2-01 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-02 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-02 inner edge - 2F-R2-02 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-02 bearing - 2F-R2-02 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-03 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-03 inner edge - 2F-R2-03 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-03 bearing - 2F-R2-03 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-04 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-04 inner edge - 2F-R2-04 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-04 bearing - 2F-R2-04 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-05 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-05 inner edge - 2F-R2-05 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-05 bearing - 2F-R2-05 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-06 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-06 inner edge - 2F-R2-06 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-06 bearing - 2F-R2-06 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-07 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-07 inner edge - 2F-R2-07 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-07 bearing - 2F-R2-07 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-08 has a matching shelf",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-08 inner edge - 2F-R2-08 back",
+      "value_mm": 10.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-D2-08 bearing - 2F-R2-08 bearing (deg)",
+      "value_mm": 0.3,
+      "limit_mm": 10.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "ring2 seats per desk",
+      "value_mm": 4.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "4"
+    },
+    {
+      "name": "ring3 case count",
+      "value_mm": 0.0,
+      "limit_mm": null,
+      "ok": true,
+      "note": "12/12"
+    },
+    {
+      "name": "2F-R3-01 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-01 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-02 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-02 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-03 back - arcade niche back",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-03 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-04 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-04 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-05 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-05 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-06 back - arcade niche back",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-06 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-07 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-07 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-08 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-08 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-09 back - arcade niche back",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-09 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-10 back - arcade niche back",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-10 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-11 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-11 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-R3-12 back - arcade niche back",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-R3-12 no desk",
+      "value_mm": 0.0,
+      "limit_mm": 0.0,
+      "ok": true,
+      "note": "ring 3 has no desks"
+    },
+    {
+      "name": "2F-W1-01 back - wood wall face",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-02 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-03 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-04 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-05 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-06 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-07 back - wood wall face",
+      "value_mm": 0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "2F-W1-08 back - wood wall face",
+      "value_mm": -0.0,
+      "limit_mm": 30.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "outer infill panel thickness",
+      "value_mm": -0.0,
+      "limit_mm": 5.0,
+      "ok": true,
+      "note": "target 140 mm"
+    },
+    {
+      "name": "outer infill panel back - wall face",
+      "value_mm": 0.0,
+      "limit_mm": 5.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "max angular gap between infill and shelf end (deg)",
+      "value_mm": 0.6,
+      "limit_mm": 20.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "outer wall open span (4 aisles + 2 cuts)",
+      "value_mm": 125.9,
+      "limit_mm": null,
+      "ok": true,
+      "note": "deg"
+    }
+  ],
+  "ok": true
+}

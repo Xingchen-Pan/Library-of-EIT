@@ -56,7 +56,26 @@ blender -b --python tools/cad/render_model.py -- \
   --out cad/plans/model-5f-atrium.png --view atrium --samples 16
 ```
 
-预设视角：`overview`（整体俯视）、`atrium`（中庭）、`tabletop`（阅览区俯视）、`north`、`top`（正交顶视）；也可用 `--eye=x,y,z --target=x,y,z` 指定任意相机。产物在 `cad/plans/`，用于和现场照片比较材质、比例与风格。
+预设视角：`overview`（整体俯视）、`atrium`（中庭）、`tabletop`（阅览区俯视）、`north`、`top`（正交顶视）；2F 另有 `hall_top`（中庭正交俯视，27.5 m 视野）、`hall_boat`、`hall_desk_top`、`hall_aisle` 等机位。也可用 `--eye=x,y,z --target=x,y,z` 指定任意相机（自定义机位为世界坐标，2F 楼面在 y=5.4，z 需自行加上标高）。产物在 `cad/plans/`，用于和现场照片比较材质、比例与风格。
+
+## 2F 中庭数据与二维图（refine_2f_atrium.py / render_2f_atrium_plan.py）
+
+`refine_2f_atrium.py` 只替换 `floor-data.json` 的 2F 记录：把 CAD 的设计稿楼面改成实馆中庭——R=14.35 m 圆板、三道等距石环 3.10/6.475/9.85、`details.atrium_hall`（R=10.5 m 中庭、20 拱券、外圈木环墙 R13.79–14.20 与 12 处补板、两级圆台、帆船、展书）、28 条弧形书架（`arc-low` 20 + `arc-wall` 8）、8 条 `details.arc_desks`、3 个书架标定点；墙体、门扇、入口、连接点、房间与桌椅清空。常量（第一/二圈背板 4.43/7.80、第三圈 10.85、外圈 13.79、列宽 0.95/1.05 m、圆台与船尺寸）集中在脚本顶部，改完重跑即可。
+
+```sh
+python tools/cad/refine_2f_atrium.py          # 写回 floor-data.json
+python tools/cad/refine_2f_atrium.py --check  # 只打印书架/书桌数量与半径
+python tools/cad/render_2f_atrium_plan.py     # cad/plans/floor-2f-atrium.png（带图例/指北针/比例尺）
+python tools/cad/check_2f.py                  # 环带居中与贴合自检 -> cad/plans/floor-2f-layout-check.json
+```
+
+`render_2f_atrium_plan.py` 从 `floor-data.json` 直接绘制中庭二维图：拱券圆墙与 20 根柱、三道石环、外圈木环墙/补板、书架（按类型着色并标编号）、弧形书桌与座椅、圆台、帆船与展书。`check_2f.py` 检查：两个环带内“书架+桌+椅”组合体是否居中（0.0 mm）、书架背板与书桌内边（10 mm）、第三圈与拱券壁龛内皮（0 mm）、外圈书架与木墙（0 mm）、补板与书架端缝（<0.02°）、外圈开口总角度。
+
+## 2F 手改对照（inspect_blend.py / measure_2f_ring.py / annotate_2f_top.py）
+
+- `inspect_blend.py`：把 .blend 的全部对象（父子、位置、旋转、尺寸、世界包围盒、顶点数、材质、extras）导出为 JSON，用于逐对象对比手改前后的文件。
+- `measure_2f_ring.py`：统计外圈环墙/补板/弧形书架的半径与方位角范围，核对缺口与标注位置。
+- `annotate_2f_top.py`：在 `render_model.py --view hand_top` 的正射俯视图上叠加半径环（4.70/6.75/…/13.8/14.2）、方位与 C93–C100 标签，便于用户圈选改动。
 
 ## 5F 精简与补全、书架重提（refine_5f.mjs）
 
@@ -215,6 +234,7 @@ blender -b --python tools/cad/check_round9_5f.py -- \
 
 - 墙体按图层语义给定厚度与高度（结构墙 0.24 m、幕墙 0.16 m、隔墙 0.10–0.12 m、玻璃隔断 0.05 m），与图纸双线轮廓近似，不重建精确墙厚；门洞按门扇图块宽度在墙段中断开。
 - 书架由平面图中 1000 × 450 mm 的书架底部矩形识别，按 1 m 间距聚合成书架排；阅览桌（1800×600）与座椅（450×400）按 layer 0 矩形落位。
-- 楼板取结构墙与幕墙点的凸包；3F/5F 按 `A-看线` 圆开出中庭洞口并设玻璃栏杆，2F 不开洞。
+- 楼板取结构墙与幕墙点的凸包；3F/5F 按 `A-看线` 圆开出中庭洞口并设玻璃栏杆，2F 不开洞（第十一轮后 2F 改为中庭圆板，见上节）。
+- 2F 中心区在 CAD 中是设计稿的成排阅览桌椅，与 2026-12-08 实馆照片不符：2F 只沿用 CAD 的 R=10.5 m 圆、20 根柱（方位 9°+18°k）与拱券尺寸，室内书架/书桌/圆台/帆船按照片与用户口述重建（`refine_2f_atrium.py`）。
 - 楼梯中心取图纸成对 r=1400 扶手弧的中点，Blender 端建模为螺旋踏步近似；电梯为井道内轿厢示意。
 - 原始图纸中另有多份未与主平面坐标对齐的家具/书架详图副本，本流程只使用与建筑主平面同坐标的矩形，避免把出图副本误当成实馆位置。
